@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>02 · La casa — NIXA</title>
+<link rel="stylesheet" href="fonts-local.css">
+<style>
+  :root{
+    --crema:#F2ECE1; --vino:#401F24; --vino-suave:#6B4A4E; --rosa:#C08A84; --oro:#B9924C;
+    --linea:rgba(64,31,36,.16); --serif:"Bodoni Moda",Georgia,serif; --sans:"Instrument Sans",system-ui,sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--crema);color:var(--vino);font-family:var(--sans);overflow-x:hidden}
+  .display{font-family:var(--serif);font-variation-settings:"opsz" 96;font-weight:400;line-height:.92;letter-spacing:-.02em}
+  .display-s{font-family:var(--serif);font-variation-settings:"opsz" 6;font-weight:400}
+  .rotulo{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--vino-suave)}
+  a{color:inherit}
+
+  header.top{position:fixed;top:0;left:0;right:0;z-index:40;display:flex;justify-content:space-between;
+    align-items:baseline;padding:22px 40px;background:var(--crema)}
+  header.top::after{content:"";position:absolute;left:0;right:0;top:100%;height:16px;
+    background:linear-gradient(var(--crema),rgba(242,236,225,0));pointer-events:none}
+  header.top .marca{font-size:13px;letter-spacing:.34em;text-transform:uppercase}
+  header.top .marca b{font-weight:500}
+
+  .portada{min-height:100svh;display:grid;grid-template-rows:1fr auto;padding:120px 40px 48px;position:relative;overflow:hidden}
+  .portada .caja-hero{position:absolute;right:2vw;top:50%;transform:translateY(-52%);width:min(46vw,560px);
+    filter:drop-shadow(0 40px 60px rgba(64,31,36,.16));pointer-events:none}
+  .portada h1{font-size:clamp(60px,14vw,176px);align-self:end;position:relative;z-index:2}
+  .portada h1 em{font-style:italic;color:var(--rosa)}
+  .portada .pie{display:flex;justify-content:space-between;gap:32px;align-items:end;
+    border-top:1px solid var(--linea);padding-top:18px;margin-top:44px;position:relative;z-index:2}
+  .portada .pie p{max-width:32ch;font-size:15px;line-height:1.5;color:var(--vino-suave)}
+  .portada .pie .num{font-family:var(--serif);font-variation-settings:"opsz" 6;font-size:clamp(38px,4.6vw,58px);letter-spacing:.04em}
+
+  .escena{position:relative;height:230vh}
+  .escena .fijo{position:sticky;top:0;height:100svh;overflow:hidden;display:flex;flex-direction:column;justify-content:center;gap:4.5vh;padding:92px 40px 40px}
+  .escena .cab{position:absolute;left:40px;right:40px;top:86px;display:flex;justify-content:space-between;align-items:baseline;gap:24px}
+  .escena .cab h2{font-family:var(--serif);font-variation-settings:"opsz" 6;font-weight:400;font-size:clamp(26px,3.4vw,40px);line-height:1.05}
+  .lienzo{position:relative;display:flex;align-items:center;justify-content:center;flex:0 1 auto}
+  .caja{width:min(24vw,260px);max-height:42vh;object-fit:contain;filter:drop-shadow(0 34px 46px rgba(64,31,36,.18));will-change:transform}
+  .piezas{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;align-items:stretch;flex:0 0 auto}
+  .pieza{will-change:transform,opacity;background:rgba(255,255,255,.42);border:1px solid var(--linea);
+    border-radius:2px;padding:18px 16px 20px;backdrop-filter:blur(2px)}
+  .pieza .n{font-size:10.5px;letter-spacing:.18em;color:var(--oro);margin-bottom:12px}
+  .pieza h3{font-family:var(--serif);font-variation-settings:"opsz" 6;font-size:clamp(17px,1.5vw,21px);font-weight:400;line-height:1.15;margin-bottom:8px}
+  .pieza p{font-size:13px;line-height:1.5;color:var(--vino-suave)}
+
+  .cierre{padding:130px 40px 120px;border-top:1px solid var(--linea);display:grid;grid-template-columns:1fr 1fr;gap:7vw;align-items:start}
+  .cierre h2{font-size:clamp(38px,6vw,78px)}
+  .cierre .lado p{font-size:16px;line-height:1.6;color:var(--vino-suave);margin-bottom:22px;max-width:40ch}
+  .precio{display:flex;align-items:baseline;gap:14px;margin-bottom:10px}
+  .precio .cifra{font-family:var(--serif);font-variation-settings:"opsz" 96;font-size:clamp(54px,7vw,92px);line-height:1}
+  .precio .cifra i{font-family:var(--sans);font-style:normal;font-size:.52em;vertical-align:.28em;margin-right:.05em}
+  .precio .mxn{font-size:12px;letter-spacing:.18em;color:var(--vino-suave)}
+  .envio{font-size:13.5px;color:var(--vino-suave);border-top:1px solid var(--linea);padding-top:14px;max-width:34ch}
+  .ir{display:inline-flex;align-items:center;gap:10px;margin-top:26px;text-decoration:none;
+    border-bottom:1px solid var(--vino);padding-bottom:4px;font-size:14px;letter-spacing:.02em}
+  .ir:hover{gap:16px}
+  .siguiente{display:flex;justify-content:space-between;align-items:baseline;gap:24px;padding:34px 40px;
+    border-top:1px solid var(--linea);text-decoration:none}
+  .siguiente .t{font-family:var(--serif);font-variation-settings:"opsz" 96;font-size:clamp(28px,4vw,48px);transition:transform .4s cubic-bezier(.2,.7,.2,1)}
+  .siguiente:hover .t{transform:translateX(6px)}
+
+  @media (max-width:900px){
+    .escena .fijo{padding:84px 20px 28px}
+    .piezas{grid-template-columns:1fr 1fr;gap:12px}
+    .caja{width:min(44vw,220px)}
+    .cierre{grid-template-columns:1fr;gap:30px;padding:84px 20px 80px}
+  }
+  @media (max-width:820px){
+    header.top{padding:16px 20px}
+    .portada{padding:96px 20px 32px}
+    .portada .caja-hero{width:64vw;right:-6vw;top:44%;opacity:.9}
+    .portada .pie{flex-direction:column;align-items:flex-start;gap:14px}
+    .escena{height:280vh}
+    .escena .cab{left:20px;right:20px;top:76px;flex-direction:column;align-items:center;justify-content:flex-start;text-align:center;gap:6px}
+    .escena .cab .rotulo:first-child{display:none}
+    .escena .cab h2{font-size:24px}
+    .pieza{padding:14px 12px 16px}
+    .pieza h3{font-size:15px}
+    .pieza p{font-size:11.5px}
+    .siguiente{padding:26px 20px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .escena{height:auto}
+    .escena .fijo{position:relative;height:auto;gap:40px}
+    .pieza{opacity:1!important;transform:none!important}
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <span class="marca"><b>NIXA</b> · Beauty</span>
+  <span class="rotulo">Estudio 02 / 05</span>
+</header>
+
+<section class="portada">
+  <img class="caja-hero" src="img/kit.webp" alt="Kit N°1 de NIXA">
+  <h1 class="display">La<br>casa<em>.</em></h1>
+  <div class="pie">
+    <p>Todo lo que necesitas para empezar, en una caja. Aquí la caja se abre sola: lo que sale de ella es lo que importa.</p>
+    <span class="num">02</span>
+  </div>
+</section>
+
+<section class="escena" id="escena">
+  <div class="fijo">
+    <div class="cab">
+      <span class="rotulo">Fig. 01 · Kit N°1</span>
+      <h2>Lo que abres.</h2>
+      <span class="rotulo" id="cuenta">Cuatro piezas</span>
+    </div>
+    <div class="lienzo"><img class="caja" id="caja" src="img/kit.webp" alt="Kit N°1"></div>
+    <div class="piezas" id="piezas">
+      <article class="pieza"><div class="n">01</div><h3>Diez brochas numeradas</h3><p>Con el oficio grabado en el mango. No vuelves a adivinar cuál era.</p></article>
+      <article class="pieza"><div class="n">02</div><h3>Estuche rígido con cierre</h3><p>Para que viajen sin doblarse ni soltar pelo.</p></article>
+      <article class="pieza"><div class="n">03</div><h3>Dos esponjas de maquillaje</h3><p>Para la base y el corrector, sin marcas.</p></article>
+      <article class="pieza"><div class="n">04</div><h3>El mapa del rostro impreso</h3><p>Qué brocha va en qué zona, en una tarjeta.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="cierre">
+  <h2 class="display">Ni una<br>más.</h2>
+  <div class="lado">
+    <p>Diez brochas, ni una más. La caja no trae relleno: trae lo que se usa, en el orden en que se usa, y una tarjeta que lo explica sin que tengas que buscar en internet.</p>
+    <div class="precio"><span class="cifra"><i>$</i>298</span><span class="mxn">MXN</span></div>
+    <p class="envio">Envío gratis desde $599 · en Guadalajara, el mismo día</p>
+    <a class="ir" href="https://nixa.mx" target="_blank" rel="noopener">Ver el Kit N°1 en la tienda <span>↗</span></a>
+  </div>
+</section>
+
+<a class="siguiente" href="../abrir.html">
+  <span class="rotulo">Siguiente · 03 · en obra</span>
+  <span class="t">El número</span>
+</a>
+
+<script>
+(function(){
+  var escena=document.getElementById('escena'), caja=document.getElementById('caja');
+  var piezas=[].slice.call(document.querySelectorAll('.pieza'));
+  var cuenta=document.getElementById('cuenta');
+  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var last=-1, offs=null;
+  function clamp(v,a,b){return v<a?a:v>b?b:v}
+  function ease(t){return 1-Math.pow(1-t,3)}
+  function medir(){
+    var r=caja.getBoundingClientRect();
+    var cx=r.left+r.width/2, cy=r.top+r.height/2;
+    offs=piezas.map(function(el){
+      var b=el.getBoundingClientRect();
+      return {x:cx-(b.left+b.width/2), y:cy-(b.top+b.height/2)};
+    });
+  }
+  function draw(){
+    if(!offs) medir();
+    var r=escena.getBoundingClientRect();
+    var total=r.height-window.innerHeight;
+    var p=total>0?clamp(-r.top/total,0,1):1;
+    if(Math.abs(p-last)<0.0008) return; last=p;
+    caja.style.transform='scale('+(1-.14*ease(clamp(p*1.6,0,1)))+') translateY('+(-4*ease(clamp(p*1.6,0,1)))+'vh)';
+    var n=0;
+    piezas.forEach(function(el,i){
+      var pi=ease(clamp((p-0.06-i*0.085)/0.28,0,1));
+      var o=offs[i];
+      el.style.opacity=pi;
+      el.style.transform='translate('+(o.x*(1-pi))+'px,'+(o.y*(1-pi))+'px) rotate('+((1-pi)*(i%2?7:-7))+'deg) scale('+(0.88+0.12*pi)+')';
+      if(pi>0.92) n++;
+    });
+    var w=['Dentro de la caja','Una de cuatro','Dos de cuatro','Tres de cuatro','Cuatro de cuatro'];cuenta.textContent=w[n];
+  }
+  if(reduce){ piezas.forEach(function(el){el.style.opacity=1}); cuenta.textContent='Cuatro piezas'; }
+  else{
+    var tick=false;
+    function onScroll(){ if(!tick){tick=true;requestAnimationFrame(function(){draw();tick=false})} }
+    window.addEventListener('scroll',onScroll,{passive:true});
+    window.addEventListener('resize',function(){offs=null;last=-1;draw()});
+    draw();
+  }
+})();
+</script>
+</body>
+</html>

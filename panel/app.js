@@ -1203,3 +1203,30 @@ async function cargarBitacora() {
 
 /* refresco suave al volver a la pestaña */
 document.addEventListener('visibilitychange', () => { if (!document.hidden && YO) irA(vista); });
+
+/* ============================================================
+   v4 · parches de la copia local (no cambian la lógica de negocio)
+   ============================================================ */
+/* Al abrir el panel directo en #margen, el simulador se pintaba antes de
+   que llegara el catálogo y se quedaba diciendo «sin productos activos».
+   Ahora espera a los productos y vuelve a pintar. */
+(function () {
+  const antes = pintaMargen;
+  pintaMargen = function () {
+    if (productos.length) return antes();
+    cargarProductos().then(() => { if (vista === 'margen') antes(); });
+  };
+})();
+
+/* Los rótulos de cada sección estaban escritos a mano y quedaron corridos
+   cuando se agregó Productos: la barra decía 05 y la sección 04. Ahora el
+   número de la sección sale del mismo índice que la navegación. */
+(function () {
+  VISTAS.forEach(([k], i) => {
+    const cab = document.querySelector('#v-' + k + ' .cab');
+    if (!cab) return;
+    let n = cab.querySelector('.n');
+    if (!n) { n = document.createElement('span'); n.className = 'n'; (cab.querySelector('.cab-t') || cab).appendChild(n); }
+    n.textContent = idx(i);
+  });
+})();

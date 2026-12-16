@@ -1,0 +1,45 @@
+/* ============================================================
+   PIEL v4 · el panel en la lengua de la marca (Abanico)
+   Crema, línea fina, Bodoni Moda para los titulares y
+   Instrument Sans para todo lo demás. Se carga después del
+   estilo propio: cambia los tokens y unos pocos remates.
+   ============================================================ */
+:root{
+  --crema:#F2ECE1; --crema2:#F7F2E9; --nude:#E3D8C8; --nude2:#EBE2D4; --nude3:#F1EADD;
+  --rosa:#C08A84; --rosa2:#DCC0B9; --cocoa:#401F24; --cocoa2:#6B4A4E;
+  --vino:#401F24; --vino2:#EFE0DE; --rosa3:#F6EAE6;
+  --verde:#4A5C43; --verde2:#E6E9DE; --ambar:#8A6A2F; --ambar2:#F0E6D3;
+  --pagina:#F2ECE1; --campo:#FBF7F0;
+  --borde:rgba(64,31,36,.14); --linea:rgba(64,31,36,.11);
+  --sombra:0 1px 2px rgba(64,31,36,.04),0 10px 28px -20px rgba(64,31,36,.35);
+  --sombra2:0 2px 4px rgba(64,31,36,.05),0 18px 40px -24px rgba(64,31,36,.4);
+  --serif:"Bodoni Moda",Georgia,"Times New Roman",serif;
+  --sans:"Instrument Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --r:3px; --r2:3px; --r3:2px;
+}
+body{background:var(--pagina);color:var(--cocoa);font-family:var(--sans);letter-spacing:.004em}
+h1,h2,h3,h4{font-family:var(--serif);font-weight:400;font-variation-settings:normal;letter-spacing:-.012em;line-height:1.06}
+h1 em,h2 em,h3 em{font-style:italic;font-weight:400}
+/* los rótulos: versalitas chicas y espaciadas, como los estudios de la marca */
+.ceja,.pt-ceja,.cab .n,.res,.kpi small,.kpi .txt,.chip,.tag,.estado,.firma .tg{letter-spacing:.12em;text-transform:uppercase;font-weight:500}
+.res{letter-spacing:.02em;text-transform:none;font-weight:400}
+.chip,.tag,.estado{letter-spacing:.08em}
+/* cifras: sans tabular, nada de serif para números chicos */
+.imp,.cant,.mg,.kpi b,.kpi .v{font-variant-numeric:tabular-nums}
+.kpi b,.kpi .v,.cifra{font-family:var(--serif);font-weight:400}
+/* tarjetas y bloques: borde fino, casi sin radio, sin sombra dura */
+.bloque,.card,.kpi,.prod,.pedido,.msj,.hallazgo,.nota,.fila,.pieza{box-shadow:none;border:1px solid var(--linea);background:var(--campo);border-radius:var(--r)}
+.kpi,.bloque{background:transparent;border-color:var(--linea)}
+.btn{border-radius:var(--r3)}
+.btn,.btn.linea,.chip{box-shadow:none}
+.chip{border-radius:999px}
+/* la barra superior: crema sólido y una línea, nada de sombra */
+.top{background:var(--pagina);border-bottom:1px solid var(--linea);box-shadow:none;backdrop-filter:none}
+/* filetes un poco más marcados entre filas para que la lista respire */
+.fila,.pieza,.prod,.pedido,.msj{border:0;border-bottom:1px solid var(--linea);background:transparent;border-radius:0}
+.hallazgo,.nota{border:1px solid var(--linea);background:var(--campo)}
+/* el abanico y las líneas de la marca, sin tocar el layout */
+.aviso-prueba{font-family:var(--sans)}
+/* el nombre del proveedor elegido es largo: que quepa, no que se corte */
+#kProv{font-size:clamp(15px,1.5vw,22px);line-height:1.1;overflow-wrap:anywhere}
+#kProv span{font-size:.58em!important;letter-spacing:0}

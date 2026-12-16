@@ -1,0 +1,38 @@
+NIXA · entrega del 16 de diciembre de 2026
+
+QUÉ HAY AQUÍ
+- abrir.html        La portada de esta carpeta. Empieza por aquí.
+- index.html        Copia de la tienda publicada en nixa.mx (respaldo para trabajar sin conexión).
+- css/, js/         Lo que necesita esa copia.
+- icon.svg, icon.png, manifest-tienda.webmanifest
+
+CÓMO SE VE
+La tienda se ve en línea, en https://nixa.mx. La copia de index.html que va en esta
+carpeta no se abre con doble clic: la tienda carga el catálogo desde la base y sus
+animaciones de entrada piden internet y un servidor local, así que en local se queda
+en el fondo vino. Para verla, usa el enlace de abrir.html.
+
+LAS CINCO PÁGINAS
+En cinco/ hay cinco estudios de diseño con movimiento, en la lengua de la marca
+(crema, arcos, Instrument Sans, objetos de la tienda). Abren con doble clic, sin
+internet: las tipografías y las fotos de los objetos van dentro de la carpeta.
+- cinco/01-gesto.html   El gesto. La brocha recorre un arco y el trazo se dibuja al bajar.
+- cinco/02-casa.html    La casa. El Kit N°1 se abre y sus cuatro piezas salen de la caja.
+- cinco/03-numero.html  El número. Las diez, una por una, con su zona y su truco.
+- cinco/04-pelo.html    El pelo. La brocha entra desenfocada y se enfoca al bajar.
+- cinco/05-compra.html  La compra. El pedido recorre tres estaciones: bolsa, envío y entrega.
+Las cinco están.
+
+- panel/index.html       El panel (EN AVANCE). Once secciones con la lengua de la marca.
+                         Abre en modo prueba: datos inventados, nada se guarda. La franja
+                         de arriba lo dice siempre. Con ?real=1 intenta la base de verdad
+                         y ahí sí pide usuario y contraseña.
+
+QUÉ FALTA
+Las cinco páginas de diseño con movimiento y el panel v4 se estaban probando en el
+entorno de trabajo y se perdieron al reiniciarse la máquina anoche. No están en esta
+carpeta. Se rehacen sobre las fotos y los textos reales de la tienda.
+
+LO QUE NO SE TOCÓ
+Precios, catálogo, pedidos y los datos de Majo. Esta carpeta es una copia para
+revisar; nada de aquí está publicado ni cambia la tienda.

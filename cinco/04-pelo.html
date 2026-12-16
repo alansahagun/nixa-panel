@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>04 · El pelo — NIXA</title>
+<link rel="stylesheet" href="fonts-local.css">
+<style>
+  :root{
+    --crema:#F2ECE1; --vino:#401F24; --vino-suave:#6B4A4E; --rosa:#C08A84; --oro:#B9924C;
+    --linea:rgba(64,31,36,.16); --serif:"Bodoni Moda",Georgia,serif; --sans:"Instrument Sans",system-ui,sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--crema);color:var(--vino);font-family:var(--sans);overflow-x:hidden}
+  .display{font-family:var(--serif);font-variation-settings:"opsz" 96;font-weight:400;line-height:.92;letter-spacing:-.02em}
+  .display-s{font-family:var(--serif);font-variation-settings:"opsz" 6;font-weight:400}
+  .rotulo{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--vino-suave)}
+
+  header.top{position:fixed;top:0;left:0;right:0;z-index:40;display:flex;justify-content:space-between;
+    align-items:baseline;padding:22px 40px;background:var(--crema)}
+  header.top::after{content:"";position:absolute;left:0;right:0;top:100%;height:16px;
+    background:linear-gradient(var(--crema),rgba(242,236,225,0));pointer-events:none}
+  header.top .marca{font-size:13px;letter-spacing:.34em;text-transform:uppercase}
+  header.top .marca b{font-weight:500}
+
+  .portada{min-height:100svh;display:grid;grid-template-columns:1fr .9fr;align-items:end;
+    padding:120px 40px 48px;gap:4vw;position:relative;overflow:hidden}
+  .portada .lado{display:flex;flex-direction:column;justify-content:flex-end;height:100%}
+  .portada h1{font-size:clamp(56px,12.5vw,164px)}
+  .portada h1 em{font-style:italic;color:var(--rosa)}
+  .portada .pie{border-top:1px solid var(--linea);padding-top:18px;margin-top:40px;display:flex;
+    justify-content:space-between;align-items:end;gap:24px}
+  .portada .pie p{max-width:30ch;font-size:15px;line-height:1.5;color:var(--vino-suave)}
+  .portada .pie .num{font-family:var(--serif);font-variation-settings:"opsz" 6;font-size:clamp(38px,4.6vw,58px);letter-spacing:.04em}
+  .portada .macro{position:relative;height:76vh;align-self:end;overflow:hidden}
+  .portada .macro img{width:100%;height:100%;object-fit:contain;object-position:50% 60%;
+    transform:scale(1.02);filter:drop-shadow(0 30px 40px rgba(64,31,36,.14))}
+
+  .escena{position:relative;height:300vh;background:var(--crema)}
+  .escena .fijo{position:sticky;top:0;height:100svh;overflow:hidden;display:grid;grid-template-columns:1fr 1fr;align-items:center;padding:104px 40px 48px;gap:3vw}
+  .foco{height:70vh;width:auto;max-width:100%;justify-self:center;object-fit:contain;will-change:filter,transform;
+    filter:blur(22px) saturate(.9);transform:scale(1.08);
+    filter:blur(var(--blur,22px)) saturate(.92);transform:scale(var(--esc,1.08))}
+  .arco-fondo{position:absolute;left:74%;top:50%;transform:translate(-50%,-50%);
+    width:min(86vh,720px);height:min(86vh,720px);border-radius:50%;
+    border:1px solid rgba(64,31,36,.10);pointer-events:none}
+  .arco-fondo::before{content:"";position:absolute;inset:9%;border-radius:50%;border:1px solid rgba(64,31,36,.07)}
+  .escena .texto{position:relative;z-index:5;max-width:min(430px,42vw);padding:0}
+  .escena .texto .n{font-size:11px;letter-spacing:.18em;color:var(--oro);margin-bottom:10px}
+  .escena .texto h2{font-family:var(--serif);font-variation-settings:"opsz" 6;font-weight:400;
+    font-size:clamp(24px,3vw,34px);line-height:1.08;margin-bottom:10px}
+  .escena .texto p{font-size:14px;line-height:1.55;color:var(--vino-suave)}
+  .escena .pista{position:absolute;right:40px;top:96px;z-index:5;display:flex;align-items:center;gap:10px}
+  .escena .pista .punto{width:7px;height:7px;border-radius:50%;background:var(--oro)}
+
+  .tres{padding:120px 40px;display:grid;grid-template-columns:repeat(3,1fr);gap:5vw;border-top:1px solid var(--linea)}
+  .tres article h3{font-family:var(--serif);font-variation-settings:"opsz" 6;font-weight:400;
+    font-size:clamp(22px,2.6vw,30px);margin-bottom:12px;line-height:1.1}
+  .tres article .n{font-size:10.5px;letter-spacing:.18em;color:var(--oro);margin-bottom:14px}
+  .tres article p{font-size:14.5px;line-height:1.6;color:var(--vino-suave)}
+
+  .cierre{padding:120px 40px 110px;border-top:1px solid var(--linea);display:grid;grid-template-columns:1fr 1fr;gap:7vw}
+  .cierre h2{font-size:clamp(34px,5.4vw,72px)}
+  .cierre p{font-size:16px;line-height:1.6;color:var(--vino-suave);margin-bottom:16px;max-width:40ch}
+  .cierre .pasos{counter-reset:p;margin-top:10px}
+  .cierre .pasos div{display:flex;gap:14px;padding:14px 0;border-top:1px solid var(--linea);font-size:14px;line-height:1.5}
+  .cierre .pasos div span:first-child{color:var(--oro);font-size:11px;letter-spacing:.16em;padding-top:3px}
+  .ir{display:inline-flex;gap:10px;align-items:center;margin-top:20px;text-decoration:none;border-bottom:1px solid var(--vino);
+    padding-bottom:4px;font-size:14px}
+  .siguiente{display:flex;justify-content:space-between;align-items:baseline;gap:24px;padding:34px 40px;
+    border-top:1px solid var(--linea);text-decoration:none;color:inherit}
+  .siguiente .t{font-family:var(--serif);font-variation-settings:"opsz" 96;font-size:clamp(28px,4vw,48px);transition:transform .4s cubic-bezier(.2,.7,.2,1)}
+  .siguiente:hover .t{transform:translateX(6px)}
+
+  @media (max-width:900px){
+    .portada{grid-template-columns:1fr;padding:96px 20px 32px;gap:24px}
+    .portada .macro{height:44vh;order:-1}
+    .portada .pie{flex-direction:column;align-items:flex-start;gap:12px}
+    .escena{height:240vh}
+    .escena .fijo{grid-template-columns:1fr;align-content:center;padding:96px 20px 32px;gap:18px}
+    .escena .texto{max-width:none;padding:0}
+    .escena .arco-fondo{left:50%;top:38%;width:min(60vh,420px);height:min(60vh,420px)}
+    .foco{height:40vh;order:-1}
+    .escena .texto p{font-size:12.5px}
+    .escena .pista{right:20px;top:76px}
+    .tres{grid-template-columns:1fr;gap:30px;padding:80px 20px}
+    .cierre{grid-template-columns:1fr;gap:26px;padding:80px 20px 70px}
+    .siguiente{padding:26px 20px}
+  }
+  @media (max-width:820px){
+    header.top{padding:16px 20px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .escena{height:auto}
+    .escena .fijo{position:relative;height:70vh}
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <span class="marca"><b>NIXA</b> · Beauty</span>
+  <span class="rotulo">Estudio 04 / 05</span>
+</header>
+
+<section class="portada">
+  <div class="lado">
+    <h1 class="display">El<br>pelo<em>.</em></h1>
+    <div class="pie">
+      <p>De cerca se ve lo que no se ve a un metro: si la fibra es pareja, si está bien puesta, si va a soltar.</p>
+      <span class="num">04</span>
+    </div>
+  </div>
+  <div class="macro"><img src="img/brocha-dorada.webp" alt="Cerdas de una brocha NIXA de cerca"></div>
+</section>
+
+<section class="escena" id="escena">
+  <div class="fijo" id="fijo">
+    <div class="arco-fondo"></div>
+    <img class="foco" id="foco" src="img/brocha-rosa.webp" alt="Brocha NIXA vista de cerca">
+    <div class="texto">
+      <div class="n" id="pasoN">01 · La fibra</div>
+      <h2 id="pasoT">Suave al tacto,<br>densa al usar.</h2>
+      <p id="pasoP">La fibra sintética bien puesta se siente suave y no se abre en dos a la tercera pasada. La que se abre, se nota de inmediato.</p>
+    </div>
+  </div>
+</section>
+
+<section class="tres">
+  <article>
+    <div class="n">01</div>
+    <h3>No suelta pelo</h3>
+    <p>La prueba es simple: se pasa por la mano antes de salir. Si suelta, no se envía. Si suelta después, entra la garantía.</p>
+  </article>
+  <article>
+    <div class="n">02</div>
+    <h3>No raya</h3>
+    <p>La punta se corta y se pule, no se deja en bruto. Una punta en bruto deja surcos en la base y en el polvo.</p>
+  </article>
+  <article>
+    <div class="n">03</div>
+    <h3>No se abre</h3>
+    <p>La virola va prensada, no pegada. Si la virola se afloja, la brocha empieza a girar en la mano y ya no sirve para nada.</p>
+  </article>
+</section>
+
+<section class="cierre">
+  <h2 class="display-s">Lavarla bien<br>es la mitad.</h2>
+  <div>
+    <p>Agua tibia y jabón neutro, una vez a la semana. Dos pasadas por el tapete, enjuagas hasta que el agua salga clara.</p>
+    <div class="pasos">
+      <div><span>01</span><span>Mojar solo la fibra. El agua en el mango afloja la virola.</span></div>
+      <div><span>02</span><span>Dos pasadas por los relieves, sin apretar ni retorcer.</span></div>
+      <div><span>03</span><span>Secar acostada, con la cabeza fuera de la mesa.</span></div>
+    </div>
+    <a class="ir" href="https://nixa.mx" target="_blank" rel="noopener">Ver las brochas en la tienda <span>↗</span></a>
+  </div>
+</section>
+
+<a class="siguiente" href="../abrir.html">
+  <span class="rotulo">Siguiente · 05 · en obra</span>
+  <span class="t">La compra</span>
+</a>
+
+<script>
+(function(){
+  var escena=document.getElementById('escena'), foco=document.getElementById('foco');
+  var pasoN=document.getElementById('pasoN'), pasoT=document.getElementById('pasoT'), pasoP=document.getElementById('pasoP');
+  var P=[
+    {n:'01 · La fibra',t:'Suave al tacto,<br>densa al usar.',p:'La fibra sintética bien puesta se siente suave y no se abre en dos a la tercera pasada. La que se abre, se nota de inmediato.'},
+    {n:'02 · La punta',t:'Se corta y se pule,<br>no se deja en bruto.',p:'Una punta en bruto deja surcos en la base y en el polvo. Se nota al tercer uso, cuando ya no hay devolución que valga.'},
+    {n:'03 · La virola',t:'Prensada,<br>no pegada.',p:'La virola es el anillo de metal. Si va pegada se afloja con el agua; si va prensada, aguanta años de lavados.'}
+  ];
+  var last=-1,curPaso=-1;
+  function clamp(v,a,b){return v<a?a:v>b?b:v}
+  function ease(t){return 1-Math.pow(1-t,3)}
+  function draw(){
+    var b=escena.getBoundingClientRect();
+    var total=b.height-window.innerHeight;
+    var p=total>0?clamp(-b.top/total,0,1):1;
+    if(Math.abs(p-last)<0.001) return; last=p;
+    var f=ease(clamp(p/0.55,0,1));
+    foco.style.setProperty('--blur',(22*(1-f))+'px');
+    foco.style.setProperty('--esc',(1.08-0.08*f).toFixed(3));
+    var i=p<0.34?0:(p<0.68?1:2);
+    if(i!==curPaso){curPaso=i;pasoN.textContent=P[i].n;pasoT.innerHTML=P[i].t;pasoP.textContent=P[i].p;}
+  }
+  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(reduce){ foco.style.setProperty('--blur','0px'); foco.style.setProperty('--esc','1'); }
+  else{
+    var tick=false;
+    window.addEventListener('scroll',function(){ if(!tick){tick=true;requestAnimationFrame(function(){draw();tick=false})} },{passive:true});
+    window.addEventListener('resize',function(){last=-1;draw()});
+    draw();
+  }
+})();
+</script>
+</body>
+</html>

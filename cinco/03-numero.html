@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>03 · El número — NIXA</title>
+<link rel="stylesheet" href="fonts-local.css">
+<style>
+  :root{
+    --crema:#F2ECE1; --vino:#401F24; --vino-suave:#6B4A4E; --rosa:#C08A84; --oro:#B9924C;
+    --linea:rgba(64,31,36,.16); --serif:"Bodoni Moda",Georgia,serif; --sans:"Instrument Sans",system-ui,sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--crema);color:var(--vino);font-family:var(--sans);overflow-x:hidden}
+  .display{font-family:var(--serif);font-variation-settings:"opsz" 96;font-weight:400;line-height:.92;letter-spacing:-.02em}
+  .display-s{font-family:var(--serif);font-variation-settings:"opsz" 6;font-weight:400}
+  .rotulo{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--vino-suave)}
+
+  header.top{position:fixed;top:0;left:0;right:0;z-index:40;display:flex;justify-content:space-between;
+    align-items:baseline;padding:22px 40px;background:var(--crema)}
+  header.top::after{content:"";position:absolute;left:0;right:0;top:100%;height:16px;
+    background:linear-gradient(var(--crema),rgba(242,236,225,0));pointer-events:none}
+  header.top .marca{font-size:13px;letter-spacing:.34em;text-transform:uppercase}
+  header.top .marca b{font-weight:500}
+
+  .portada{min-height:100svh;display:grid;grid-template-rows:1fr auto;padding:120px 40px 48px;position:relative;overflow:hidden}
+  .portada .diez{position:absolute;right:-2vw;bottom:-6vh;font-family:var(--serif);font-variation-settings:"opsz" 96;
+    font-size:min(46vw,600px);line-height:.7;color:rgba(64,31,36,.055);pointer-events:none}
+  .portada h1{font-size:clamp(58px,13.5vw,170px);align-self:end;position:relative;z-index:2}
+  .portada h1 em{font-style:italic;color:var(--rosa)}
+  .portada .pie{display:flex;justify-content:space-between;gap:32px;align-items:end;
+    border-top:1px solid var(--linea);padding-top:18px;margin-top:44px;position:relative;z-index:2}
+  .portada .pie p{max-width:32ch;font-size:15px;line-height:1.5;color:var(--vino-suave)}
+  .portada .pie .num{font-family:var(--serif);font-variation-settings:"opsz" 6;font-size:clamp(38px,4.6vw,58px);letter-spacing:.04em}
+
+  .escena{position:relative;height:520vh}
+  .escena .fijo{position:sticky;top:0;height:100svh;overflow:hidden;display:grid;
+    grid-template-columns:1.25fr .75fr;gap:5vw;padding:104px 40px 56px;align-items:center}
+  .cifra{position:relative;display:flex;align-items:center;gap:3vw}
+  .cifra .num{font-family:var(--serif);font-variation-settings:"opsz" 96;font-size:clamp(120px,20vw,300px);
+    line-height:.8;letter-spacing:-.03em;transition:none;font-variant-numeric:lining-nums}
+  .cifra .flecha{width:clamp(26px,3vw,44px);height:1px;background:var(--oro);flex:0 0 auto}
+  .texto{max-width:44ch}
+  .texto .zona{display:inline-block;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--oro);margin-bottom:16px}
+  .texto h2{font-family:var(--serif);font-variation-settings:"opsz" 6;font-weight:400;
+    font-size:clamp(28px,3.6vw,46px);line-height:1.04;margin-bottom:18px;min-height:1.1em}
+  .texto p{font-size:15.5px;line-height:1.6;color:var(--vino-suave);margin-bottom:16px;min-height:4.4em}
+  .texto .truco{font-size:13.5px;line-height:1.55;color:var(--vino);border-left:1px solid var(--rosa);padding-left:14px;min-height:3.2em}
+  .texto .truco b{font-weight:500;letter-spacing:.02em}
+
+  .indice{display:flex;flex-direction:column;gap:0;border-top:1px solid var(--linea)}
+  .indice .fila{display:flex;align-items:center;gap:14px;padding:9px 0;border-bottom:1px solid var(--linea);
+    color:rgba(64,31,36,.34);transition:color .3s,padding .3s}
+  .indice .fila .n{font-family:var(--serif);font-variation-settings:"opsz" 6;font-size:15px;width:26px}
+  .indice .fila .nom{font-size:12.5px;letter-spacing:.04em}
+  .indice .fila .pt{flex:1;height:1px;background:currentColor;opacity:.25}
+  .indice .fila.on{color:var(--vino);padding-left:10px}
+  .indice .fila.on .pt{opacity:.9;background:var(--oro);height:1.5px}
+  .indice .fila.hecho{color:rgba(64,31,36,.6)}
+
+  .medidor{position:absolute;left:40px;right:40px;bottom:28px;display:flex;align-items:center;gap:14px}
+  .medidor .barra{flex:1;height:1px;background:var(--linea);position:relative}
+  .medidor .barra i{position:absolute;left:0;top:-1px;height:3px;background:var(--oro);width:0}
+
+  .cierre{padding:130px 40px 120px;border-top:1px solid var(--linea);display:grid;grid-template-columns:1fr 1fr;gap:7vw}
+  .cierre h2{font-size:clamp(36px,5.6vw,74px)}
+  .cierre p{font-size:16px;line-height:1.6;color:var(--vino-suave);margin-bottom:18px;max-width:40ch}
+  .ir{display:inline-flex;gap:10px;align-items:center;margin-top:14px;text-decoration:none;border-bottom:1px solid var(--vino);
+    padding-bottom:4px;font-size:14px}
+  .ir:hover{gap:16px}
+  .siguiente{display:flex;justify-content:space-between;align-items:baseline;gap:24px;padding:34px 40px;
+    border-top:1px solid var(--linea);text-decoration:none;color:inherit}
+  .siguiente .t{font-family:var(--serif);font-variation-settings:"opsz" 96;font-size:clamp(28px,4vw,48px);transition:transform .4s cubic-bezier(.2,.7,.2,1)}
+  .siguiente:hover .t{transform:translateX(6px)}
+
+  @media (max-width:900px){
+    .escena .fijo{grid-template-columns:1fr;gap:26px;align-content:center;padding:96px 20px 72px}
+    .indice{display:none}
+    .cifra .num{font-size:clamp(96px,26vw,160px)}
+    .texto h2{font-size:clamp(26px,7vw,34px);margin-bottom:12px}
+    .texto p{font-size:14px;min-height:5.4em}
+    .texto .truco{font-size:12.5px;min-height:3.6em}
+    .cierre{grid-template-columns:1fr;gap:26px;padding:84px 20px 80px}
+    .medidor{left:20px;right:20px;bottom:24px}
+    .siguiente{padding:26px 20px}
+  }
+  @media (max-width:820px){
+    header.top{padding:16px 20px}
+    .portada{padding:96px 20px 32px}
+    .portada .pie{flex-direction:column;align-items:flex-start;gap:14px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .escena{height:auto}
+    .escena .fijo{position:relative;height:auto}
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <span class="marca"><b>NIXA</b> · Beauty</span>
+  <span class="rotulo">Estudio 03 / 05</span>
+</header>
+
+<section class="portada">
+  <span class="diez" aria-hidden="true">10</span>
+  <h1 class="display">El<br>número<em>.</em></h1>
+  <div class="pie">
+    <p>Diez brochas, diez números. El número no es adorno: es cómo encuentras la que necesitas sin abrir la caja entera.</p>
+    <span class="num">03</span>
+  </div>
+</section>
+
+<section class="escena" id="escena">
+  <div class="fijo">
+    <div class="cifra"><span class="num" id="cifra">01</span><span class="flecha"></span></div>
+    <div class="texto">
+      <span class="zona" id="zona">Rostro</span>
+      <h2 id="nombre">Polvo</h2>
+      <p id="desc">La grande y esponjosa. Sella el maquillaje con un velo de polvo, sin apelmazar ni apagar la piel.</p>
+      <div class="truco"><b>El truco:</b> <span id="truco">sacude el exceso en el dorso de la mano antes de tocar la cara.</span></div>
+    </div>
+    <nav class="indice" id="indice" aria-label="Las diez brochas"></nav>
+    <div class="medidor"><span class="rotulo" id="marca">01 / 10</span><span class="barra"><i id="barra"></i></span></div>
+  </div>
+</section>
+
+<section class="cierre">
+  <h2 class="display-s">Del 01 al 10,<br>en orden.</h2>
+  <div>
+    <p>La rutina se lee de arriba a abajo: la piel primero, la mirada después. Por eso van numeradas y no sueltas: cuando el mango dice 06, ya sabes qué toca.</p>
+    <p>Las diez vienen juntas en el <b>Kit N°1</b>, con el mapa del rostro impreso en una tarjeta.</p>
+    <a class="ir" href="https://nixa.mx" target="_blank" rel="noopener">Ver las diez en la tienda <span>↗</span></a>
+  </div>
+</section>
+
+<a class="siguiente" href="../abrir.html">
+  <span class="rotulo">Siguiente · 04 · en obra</span>
+  <span class="t">El pelo</span>
+</a>
+
+<script>
+(function(){
+  var B=[
+    {n:"01",nom:"Polvo",zona:"Rostro",desc:"La grande y esponjosa. Sella el maquillaje con un velo de polvo, sin apelmazar ni apagar la piel.",tip:"sacude el exceso en el dorso de la mano antes de tocar la cara."},
+    {n:"02",nom:"Base",zona:"Rostro",desc:"Plana y densa. Reparte la base en círculos hasta que no se vea dónde empieza ni dónde termina.",tip:"empieza por el centro de la cara y estira hacia afuera."},
+    {n:"03",nom:"Rubor",zona:"Mejillas",desc:"Redonda y suave. Toma poco producto y lo lleva de la mejilla hacia la sien, en diagonal.",tip:"sonríe para encontrar la manzana de la mejilla y suelta ahí."},
+    {n:"04",nom:"Difuminar",zona:"Párpado",desc:"Pequeña y mullida. Borra los bordes de la sombra para que todo se lea como un solo tono.",tip:"muévela en ochos, sin producto nuevo, solo para fundir."},
+    {n:"05",nom:"Contorno",zona:"Pómulo",desc:"Angulada. Marca el hueco debajo del pómulo y difumina hacia arriba, nunca hacia la boca.",tip:"si se ve la línea, te faltó difuminar, no te sobró producto."},
+    {n:"06",nom:"Sombra",zona:"Párpado",desc:"La pala. Deposita el color en el párpado móvil con presión ligera y sin arrastrar.",tip:"toca y levanta; arrastrar es lo que borra el color."},
+    {n:"07",nom:"Cuenca",zona:"Ojo",desc:"Lápiz cónico. Define la cuenca del ojo con un tono más oscuro y le da profundidad a la mirada.",tip:"mira al frente en el espejo para ver dónde cae tu pliegue real."},
+    {n:"08",nom:"Corrector",zona:"Ojeras",desc:"Chica y plana. Coloca el corrector en ojeras, aletas de la nariz y comisuras, y lo asienta.",tip:"menos producto y más golpecitos: la ojera se marca por exceso."},
+    {n:"09",nom:"Delinear",zona:"Pestañas",desc:"Fina y angulada. Delinea pegado a la línea de las pestañas, con sombra o con gel.",tip:"apoya el meñique en la mejilla para que no te tiemble el pulso."},
+    {n:"10",nom:"Cejas y pestañas",zona:"Cejas",desc:"El cepillo en espiral. Peina la ceja hacia arriba y separa las pestañas después del rímel.",tip:"péinala antes de rellenar: a veces ya no hace falta rellenar."}
+  ];
+  var escena=document.getElementById('escena');
+  var cifra=document.getElementById('cifra'), zona=document.getElementById('zona'), nombre=document.getElementById('nombre');
+  var desc=document.getElementById('desc'), truco=document.getElementById('truco');
+  var marca=document.getElementById('marca'), barra=document.getElementById('barra'), indice=document.getElementById('indice');
+  B.forEach(function(b,i){
+    var f=document.createElement('div'); f.className='fila'; f.dataset.i=i;
+    f.innerHTML='<span class="n">'+b.n+'</span><span class="nom">'+b.nom+'</span><span class="pt"></span>';
+    indice.appendChild(f);
+  });
+  var filas=[].slice.call(indice.children);
+  var cur=-1, last=-1;
+  function clamp(v,a,b){return v<a?a:v>b?b:v}
+  function pintar(i){
+    if(i===cur) return; cur=i;
+    var b=B[i];
+    cifra.textContent=b.n; zona.textContent=b.zona; nombre.textContent=b.nom;
+    desc.textContent=b.desc; truco.textContent=b.tip;
+    marca.textContent=b.n+' / 10';
+    filas.forEach(function(f,k){ f.classList.toggle('on',k===i); f.classList.toggle('hecho',k<i); });
+  }
+  function draw(){
+    var r=escena.getBoundingClientRect();
+    var total=r.height-window.innerHeight;
+    var p=total>0?clamp(-r.top/total,0,1):1;
+    if(Math.abs(p-last)<0.0006) return; last=p;
+    barra.style.width=(p*100)+'%';
+    var i=clamp(Math.floor(p*10),0,9);
+    pintar(i);
+    var sub=(p*10)-i;
+    cifra.style.transform='translateY('+((0.5-sub)*10)+'px)';
+    cifra.style.opacity=String(0.55+0.45*Math.sin(Math.PI*clamp(sub*1.2,0,1)));
+  }
+  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(reduce){ pintar(0); }
+  else{
+    var tick=false;
+    window.addEventListener('scroll',function(){ if(!tick){tick=true;requestAnimationFrame(function(){draw();tick=false})} },{passive:true});
+    window.addEventListener('resize',function(){last=-1;draw()});
+    draw();
+  }
+})();
+</script>
+</body>
+</html>
