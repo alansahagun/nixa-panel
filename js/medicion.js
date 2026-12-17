@@ -144,7 +144,14 @@
         return;
       }
 
+      /* El botón de WhatsApp no siempre es un enlace: el del kit abre la
+         ventana con JavaScript y su href es "#". Por eso, si no es enlace a
+         wa.me, cuenta cualquier botón o enlace que diga WhatsApp. */
       var wa = t.closest('a[href*="wa.me"]');
+      if (!wa) {
+        var cta = t.closest("a,button");
+        if (cta && /whatsapp/i.test(cta.textContent || "")) wa = cta;
+      }
       if (wa) {
         ga("contact", { method: "whatsapp" });
         meta("Contact", {});

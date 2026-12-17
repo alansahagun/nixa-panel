@@ -32,6 +32,22 @@
   font-display:swap;
 }
 @font-face{
+  font-family:"Bricolage Grotesque";
+  src:url("../fonts/bricolage-latin.woff2") format("woff2-variations"),
+      url("../fonts/bricolage-latin.woff2") format("woff2");
+  font-weight:200 800;
+  font-style:normal;
+  font-display:swap;
+}
+@font-face{
+  font-family:"Fraunces";
+  src:url("../fonts/fraunces-italic-latin.woff2") format("woff2-variations"),
+      url("../fonts/fraunces-italic-latin.woff2") format("woff2");
+  font-weight:100 900;
+  font-style:italic;
+  font-display:swap;
+}
+@font-face{
   font-family:"Hanken Grotesk";
   src:url("../fonts/hanken-latin.woff2") format("woff2-variations"),
       url("../fonts/hanken-latin.woff2") format("woff2");
@@ -42,12 +58,13 @@
 
 :root{
   /* ---- familias ---- */
-  --ff-display:"Fraunces","Iowan Old Style",Georgia,"Times New Roman",serif;
+  --ff-display:"Bricolage Grotesque","Helvetica Neue",Arial,system-ui,sans-serif;
+  --ff-serif:"Fraunces","Iowan Old Style",Georgia,serif;
   --ff-text:"Hanken Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;
 
   /* alias heredados: cualquier regla vieja que pida --serif/--sans/--label
      cae en la familia nueva sin tocarla */
-  --serif:var(--ff-display);
+  --serif:var(--ff-serif);
   --sans:var(--ff-text);
   --label:var(--ff-text);
 
@@ -118,7 +135,10 @@ h4{font-size:var(--d4);font-weight:var(--w-ui);line-height:1.16;letter-spacing:-
 /* El acento de la casa no es cursiva falsa: es color y tamaño óptico.
    El rosa de marca solo aguanta sobre las superficies oscuras. Sobre marfil
    se cambia al vino, que pasa AA en las dos y no inventa un color nuevo. */
-h1 em,h2 em,h3 em,.display em,.display-s em{font-style:normal;color:var(--acento,var(--vino))}
+/* El acento: una sola palabra en Fraunces cursiva dentro de un titular de
+   grotesca. La serifa no compite con la display: la firma. */
+h1 em,h2 em,h3 em,.display em,.display-s em{font-family:var(--ff-serif);font-style:italic;font-weight:400;
+  font-variation-settings:"SOFT" 60,"WONK" 1;letter-spacing:-.01em;color:var(--acento,var(--vino))}
 .portada,.noche,.placa--noche,.placa--vino,.placa--cafe,.pie,.menu,.telon-entrada{--acento:var(--rosa);--foco:#E8CCC2}
 /* La cabecera cambia de superficie: sobre la portada y sobre las secciones
    oscuras el anillo tiene que ser claro, o se pierde (1.66:1). */
@@ -131,13 +151,13 @@ body.arriba .top,.top--noche,.top--noche *{--foco:#E8CCC2}
 .lede,.portada__lede{font-family:var(--ff-text);font-size:var(--lead);font-weight:var(--w-texto);line-height:1.5;letter-spacing:var(--tr-txt)}
 .display{font-family:var(--ff-display);font-weight:var(--w-display);line-height:var(--lh-d1);letter-spacing:var(--tr-d1);font-variation-settings:var(--vs-d1)}
 .display-s{font-family:var(--ff-display);font-weight:var(--w-titulo);line-height:var(--lh-d2);letter-spacing:var(--tr-d2);font-variation-settings:var(--vs-d2)}
-.precio,.num{font-family:var(--ff-display);font-variation-settings:var(--vs-num);font-variant-numeric:tabular-nums lining-nums;letter-spacing:-.01em}
+.precio,.num{font-family:var(--ff-serif);font-variation-settings:var(--vs-num);font-variant-numeric:tabular-nums lining-nums;letter-spacing:-.01em}
 .precio{font-size:var(--d4);font-weight:var(--w-titulo)}
 
 /* ---------- piezas de interfaz que traían su propio tamaño ---------- */
 .btn,.link,.ayudar{font-family:var(--ff-text);font-size:var(--body);font-weight:var(--w-ui);letter-spacing:.005em}
 .sello{font-family:var(--ff-text);font-size:var(--micro);font-weight:var(--w-rotulo);letter-spacing:var(--tr-micro);text-transform:uppercase}
-.aviso{font-family:var(--ff-text);font-size:var(--micro);font-weight:var(--w-ui);letter-spacing:.10em;text-transform:uppercase}
+.aviso{font-family:var(--ff-text);font-size:12.5px;font-weight:var(--w-ui);letter-spacing:.14em;text-transform:uppercase}
 .nav a,.menu a{font-family:var(--ff-text);font-size:var(--small);font-weight:var(--w-ui);letter-spacing:.005em}
 .placa__fig,.aba__pista,.portada__pie{font-family:var(--ff-text);font-size:var(--micro);font-weight:var(--w-rotulo);letter-spacing:var(--tr-micro);text-transform:uppercase}
 .portada__confia{font-family:var(--ff-text);font-size:var(--micro);font-weight:var(--w-rotulo);letter-spacing:var(--tr-micro);text-transform:uppercase}

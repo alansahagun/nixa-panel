@@ -1,273 +1,399 @@
 /* =====================================================================
-   NIXA · PORTADA v3 "el abanico abierto"
+   NIXA · PORTADA v4 "Madera Café"
    ---------------------------------------------------------------------
-   Se carga después de tienda.css, tipo.css y motion.css.
+   Una sola columna, centrada, sobre crema. Referencias que se usaron y
+   qué se tomó de cada una:
+     · Aesop (paleta crema cálida, cero sombras en el cromo, filetes de
+       1px, una sola familia) → el fondo y la disciplina del cromo.
+     · Rhode (una pieza por pantalla, una línea de copy, display de
+       grotesca con curvas algo cuadradas) → el titular grande y solo.
+     · Typologie (cabecera mínima, una composición de producto grande,
+       fondo apagado) → la escala del objeto.
+   Lo que NO se copia: la mecánica de drops de Rhode (NIXA vende un kit
+   permanente, no lanzamientos) y la austeridad sin display de Aesop
+   (aquí el producto es táctil y la voz tiene que notarse).
 
-   Composición en tres zonas, medidas sobre el alto real del hero:
-     · riel  ·  rótulo vertical en el margen izquierdo (solo escritorio)
-     · texto ·  columna izquierda al 52% del ancho, arrancando al 24% del
-                alto. Antes: 43% de ancho y arranque al 36%.
-     · objeto ·  abanico de las diez brochas, 48% del alto del hero
-                (antes el objeto ocupaba 12.7%), sangrando por el borde
-                derecho.
-
-   Contraste por construcción: el texto nunca se apoya en el objeto. La
-   luz vive detrás del abanico, a la derecha, y el tercio izquierdo lleva
-   un velo opaco de laca. Cualquier render que llegue después entra en
-   .portada__objeto, que está recortado (overflow:hidden) y no puede
-   pintar sobre la columna de texto.
+   Los círculos son un sistema, no un adorno: responden al scroll, al
+   filtro activo y al puntero, con las duraciones y curvas de motion.css.
    ===================================================================== */
 
-/* ---------- el campo ---------- */
 .portada{
   position:relative;
   display:grid;
-  grid-template-rows:1fr auto;
-  grid-template-columns:minmax(0,1fr);   /* columna definida: los % de dentro resuelven */
-  min-height:calc(100svh - var(--alto-cab,122px));
-  padding:0;
-  background:var(--noche);
-  color:var(--marfil-noche);
-  --acento:#E9CDC3;
-  --foco:#E8CCC2;
+  grid-template-rows:minmax(0,1fr) auto auto;
+  justify-content:stretch;
+  justify-items:stretch;
+  min-height:calc(100svh - var(--alto-cab,111px));
+  padding-block:0;row-gap:0;align-content:start;
+  background:var(--marfil);
+  color:var(--texto);
   overflow:clip;
   isolation:isolate;
-}
-.portada__fondo{
-  position:absolute;inset:0;z-index:0;pointer-events:none;
-  background:
-    radial-gradient(64% 66% at 76% 50%,rgba(207,165,155,.28),rgba(207,165,155,0) 70%),
-    linear-gradient(180deg,#2E161A 0%,#2A1417 46%,#241114 100%);
-}
-/* el velo que garantiza el contraste: opaco donde hay texto, se abre a la derecha */
-.portada__fondo::after{
-  content:"";position:absolute;inset:0;
-  background:linear-gradient(90deg,var(--noche) 0%,var(--noche) 44%,rgba(42,20,23,.72) 58%,rgba(42,20,23,0) 78%);
+  --an-s:1;          /* escala de los anillos (la mueve el scroll) */
+  --an-o:.85;        /* presencia de los anillos */
 }
 
-/* ---------- riel vertical ---------- */
-.portada__riel{
-  position:absolute;left:18px;top:50%;z-index:2;
-  writing-mode:vertical-rl;transform:translateY(-50%) rotate(180deg);
-  font-family:var(--ff-text);font-size:var(--micro);font-weight:var(--w-rotulo);
-  letter-spacing:var(--tr-micro);text-transform:uppercase;color:rgba(241,228,220,.42);
-  white-space:nowrap;pointer-events:none;
+/* ---------- anillos ---------- */
+.portada__anillos{
+  position:absolute;left:50%;top:60%;translate:-50% -50%;
+  width:min(1320px,150vw);aspect-ratio:1;z-index:0;pointer-events:none;
+  transform:scale(var(--an-s));
+  transition:transform var(--m-3) var(--e-salida),opacity var(--m-3) var(--e-salida);
+  opacity:var(--an-o);
 }
+.portada__anillos svg{width:100%;height:100%;display:block}
+.portada__anillos circle{fill:none;stroke:var(--filete);stroke-width:1;vector-effect:non-scaling-stroke}
+.portada__anillos circle:nth-child(2){stroke:var(--arena-2)}
+.portada__anillos circle:nth-child(3){stroke:var(--filete)}
+.portada__anillos circle:nth-child(4){stroke:var(--arena-2);opacity:.7}
 
-/* ---------- rejilla ---------- */
-.portada__w{
-  position:relative;z-index:1;
-  width:min(var(--w),100% - var(--pad)*2);
-  margin-inline:auto;
-  display:grid;
-  grid-template-columns:minmax(0,1fr);
-  align-content:start;
-}
+/* ---------- columna ---------- */
+.portada__w{position:relative;z-index:1}
 
-/* ---------- texto ---------- */
-.portada__txt{
-  display:flex;flex-direction:column;align-items:flex-start;
-  gap:clamp(12px,1.9vh,18px);
-  max-width:min(680px,100%);
-  padding-block:clamp(36px,15svh,130px) clamp(20px,3vh,32px);
-}
 .portada__antetitulo{
-  display:inline-flex;align-items:center;gap:12px;
-  color:#F1E4DC;margin:0;            /* 13.5:1 sobre el lacón */
+  font-family:var(--ff-text);font-size:var(--micro);font-weight:var(--w-rotulo);
+  letter-spacing:.20em;text-transform:uppercase;color:var(--vino);margin:0;
 }
-.portada__antetitulo::before{content:"";width:26px;height:1px;background:var(--acento);opacity:1;flex:0 0 auto}
 
 .portada h1{
-  color:var(--marfil-noche);
-  font-size:var(--d1);
-  font-weight:var(--w-display);
-  line-height:var(--lh-d1);
-  letter-spacing:var(--tr-d1);
-  font-variation-settings:var(--vs-d1);
-  margin:0;
-  max-width:12ch;
+  color:var(--vino);
+  font-size:clamp(2.4rem, 1.0rem + 4.4vw, 4.5rem);
+  font-weight:500;
+  line-height:.94;
+  letter-spacing:-.035em;
+  font-variation-settings:"wdth" 96;
+  margin:0;max-width:16ch;
 }
-.portada h1 em{color:var(--acento)}
+.portada h1 em{color:var(--vino)}
 
 .portada__lede{
-  color:#F0E3DC;               /* medido en píxeles sobre el lacón, 390 y 1440 */
-  max-width:34ch;
+  color:var(--gris);
+  max-width:min(62ch,600px);
   margin:0;
+  font-size:var(--body);
+  line-height:1.55;
 }
 
-/* acciones */
-.portada__acciones{
-  display:flex;flex-wrap:wrap;align-items:center;gap:14px 26px;
-  margin-top:clamp(6px,1.4vh,14px);
-}
-.portada .btn--rosa{background:var(--rosa);color:var(--tinta);border-radius:var(--r-pill)}
-.portada .btn--rosa::before{background:var(--marfil-noche)}
-.portada .btn--rosa:hover{color:var(--tinta)}
-.portada .link--claro{color:var(--marfil-noche);border-bottom:0;padding-bottom:0;min-height:44px;align-items:center}
-.portada .link--claro::before{content:"";position:absolute;left:0;right:0;bottom:9px;height:1px;
-  background:currentColor;opacity:.45;transition:opacity var(--m-2) var(--e-salida)}
-.portada .link--claro:hover{color:var(--rosa)}
-.portada .link--claro:hover::before{opacity:1}
-
-/* precio: una línea, sin caja. El número manda. */
-.portada__precio{
-  display:flex;align-items:baseline;flex-wrap:wrap;gap:6px 14px;
-  margin-top:clamp(4px,1.2vh,12px);
-  padding-top:clamp(12px,2vh,18px);
-  border-top:1px solid rgba(241,228,220,.16);
-  width:100%;
-}
-.portada__precio-nom{
-  font-family:var(--ff-text);font-size:var(--micro);font-weight:var(--w-rotulo);
-  letter-spacing:var(--tr-micro);text-transform:uppercase;color:rgba(241,228,220,.72);
-}
-.portada__precio b{
-  font-family:var(--ff-display);font-variation-settings:var(--vs-num);
-  font-size:var(--d3);font-weight:var(--w-titulo);line-height:1;
-  color:var(--marfil-noche);font-variant-numeric:tabular-nums lining-nums;
-}
-.portada__precio-nota{
-  font-family:var(--ff-text);font-size:var(--micro);font-weight:var(--w-ui);
-  letter-spacing:.04em;color:#EDD9D0;margin-left:auto;
+/* ---------- el objeto ---------- */
+.portada__objeto{position:relative;display:flex;align-items:center;justify-content:center}
+.portada__objeto img,
+.portada__objeto svg{
+  height:100%;width:auto;max-width:100%;object-fit:contain;
+  filter:drop-shadow(0 26px 30px rgba(63,42,34,.16));
+  transform:translateY(0);
+  transition:transform var(--m-3) var(--e-salida),filter var(--m-3) var(--e-salida),opacity var(--m-3) var(--e-salida);
 }
 
-/* ---------- la escena ---------- */
-.portada__escena{
-  position:relative;
-  min-height:clamp(240px,34svh,320px);
-  display:block;
-}
-.portada__objeto{
-  position:absolute;right:-14%;top:50%;translate:0 -50%;
-  height:34svh;width:auto;
-  overflow:hidden;                    /* el render nunca sale de su caja */
-  will-change:transform,opacity;
-}
-.portada__fan{
-  display:block;width:auto;height:100%;overflow:visible;
-  filter:drop-shadow(0 26px 34px rgba(0,0,0,.42));
-}
-/* pie del objeto: etiqueta de lámina arriba a la derecha, alineada con el
-   antetítulo. Abajo chocaba con la base del abanico. */
-.portada__pie{
-  position:absolute;right:0;top:0;
-  display:inline-flex;align-items:center;gap:10px;
-  color:rgba(241,228,220,.62);
-  margin:0;text-align:right;white-space:nowrap;
-}
-.portada__pie::after{content:"";width:26px;height:1px;background:currentColor;opacity:.6;flex:0 0 auto}
 
-/* ---------- las tres promesas ---------- */
-.portada__confia{
+/* ---------- chips de forma ---------- */
+.portada__filtros{
+  display:flex;flex-wrap:wrap;gap:8px;
+}
+.chip{
+  appearance:none;border:1px solid var(--arena-2);background:transparent;color:var(--vino);
+  font-family:var(--ff-text);font-size:var(--small);font-weight:var(--w-ui);
+  letter-spacing:.01em;padding:0 16px;min-height:44px;border-radius:999px;cursor:pointer;
+  transition:background var(--m-2) var(--e-salida),color var(--m-2) var(--e-salida),border-color var(--m-2) var(--e-salida);
+}
+.chip:hover{border-color:var(--vino)}
+.chip[aria-pressed="true"]{background:var(--vino);border-color:var(--vino);color:var(--marfil-noche)}
+
+/* ---------- pie del pliegue ---------- */
+.portada__barra{
   position:relative;z-index:2;
-  display:flex;flex-wrap:wrap;gap:10px 34px;align-items:center;
-  width:min(var(--w),100% - var(--pad)*2);
-  margin:0 auto;
-  padding-block:18px 22px;
-  border-top:1px solid rgba(241,228,220,.16);
-  color:rgba(241,228,220,.78);
-  list-style:none;
+  width:min(1280px,100% - var(--pad)*2);
+  margin:clamp(10px,2vh,22px) auto 0;
+  display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:6px 20px;
+  padding-block:clamp(5px,.7vh,8px) clamp(3px,.5vh,6px);
+  border-top:1px solid var(--filete);
 }
-.portada__confia li{display:inline-flex;align-items:center;gap:10px}
-.portada__confia .num{color:var(--rosa);font-size:var(--micro);font-weight:var(--w-ui);letter-spacing:.08em}
-.portada__confia .cue{margin-left:auto;color:var(--rosa)}
-.portada__confia .cue i{width:1px;height:20px;background:currentColor;display:block;animation:cae 2.4s var(--e-suave) infinite}
+.portada__filtros{grid-area:1/1/2/4;justify-content:center;margin:0}
+.portada__cuenta{grid-area:2/1;justify-self:start}
+.portada__cerca{grid-area:2/2;justify-self:center}
+.portada__explora{grid-area:2/3;justify-self:end}
+.portada__cuenta{
+  font-family:var(--ff-text);font-size:var(--micro);font-weight:var(--w-rotulo);
+  letter-spacing:var(--tr-micro);text-transform:uppercase;color:var(--tenue);
+  justify-self:start;
+}
+.portada__cerca{
+  display:inline-flex;align-items:center;gap:10px;justify-self:end;min-height:44px;
+  font-size:var(--small);color:var(--vino);text-decoration:none;
+  transition:gap var(--m-2) var(--e-salida),color var(--m-2) var(--e-salida);
+}
+.portada__cerca svg{width:13px;height:13px;stroke:currentColor;stroke-width:1.6;fill:none;transition:transform var(--m-2) var(--e-salida)}
+.portada__cerca:hover{gap:14px}
+.portada__cerca:hover svg{transform:translate(2px,-2px)}
+.portada__explora{
+  justify-self:center;
+  display:inline-flex;align-items:center;gap:10px;
+  font-size:var(--small);color:var(--vino);text-decoration:none;
+  min-height:44px;
+}
+.portada__explora svg{width:11px;height:13px;stroke:currentColor;stroke-width:1.6;fill:none;flex:none}
+.portada__explora:hover svg{transform:translateY(3px)}
+.portada__explora svg{transition:transform var(--m-2) var(--e-salida)}
 
-/* ---------- abanico: geometría y movimiento ---------- */
-.portada__fan .br{
-  transform-box:view-box;
-  transform-origin:500px 790px;
-  transform:rotate(calc(var(--a) * 1deg));      /* por defecto: abierto, sin JS también */
-  transition:transform var(--m-4) var(--e-salida);
-  transition-delay:calc(var(--i) * var(--stg,40ms));
-}
-/* con JS, el abanico nace cerrado y se abre: eso es la entrada */
-.nx-js .portada__fan:not(.abierto) .br{transform:rotate(0deg)}
-.nx-js .portada__fan.abierto .br{transform:rotate(calc((var(--a) + var(--abre,0)) * 1deg))}
-/* el abanico respira; el contenedor de arriba es quien sigue al scroll */
-.portada__objeto .portada__fan{
-  animation:nx-respira var(--m-6) var(--e-suave) infinite alternate;
-}
-@keyframes nx-respira{
-  from{transform:translateY(0) rotate(0deg)}
-  to{transform:translateY(-6px) rotate(.5deg)}
-}
-/* el foco del suelo: le da peso al objeto */
-.portada__piso{
-  position:absolute;left:50%;bottom:6%;translate:-50% 0;
-  width:64%;height:16px;border-radius:50%;
-  background:radial-gradient(50% 50% at 50% 50%,rgba(0,0,0,.55),rgba(0,0,0,0) 70%);
-  filter:blur(2px);pointer-events:none;
-}
-
-/* ---------- entrada: cada pieza, su tiempo ---------- */
+/* ---------- entrada ---------- */
 .nx-js .portada [data-nx]{opacity:0;transform:translateY(var(--p-3))}
 .nx-js .portada.nx-listo [data-nx]{
   opacity:1;transform:none;
   transition:opacity var(--m-3) var(--e-salida) var(--nx-d,0ms),
              transform var(--m-3) var(--e-salida) var(--nx-d,0ms);
 }
-.nx-js .portada [data-nx="escena"]{transform:translateY(var(--p-4)) scale(.97)}
-.nx-js .portada.nx-listo [data-nx="escena"]{
-  opacity:1;transform:none;
-  transition:opacity var(--m-4) var(--e-salida) 240ms,
-             transform var(--m-4) var(--e-salida) 240ms;
-}
-/* el titular entra por líneas, con máscara */
 .nx-js .portada h1 .l{display:block;overflow:hidden}
 .nx-js .portada h1 .l > span{display:block;transform:translateY(102%)}
 .nx-js .portada.nx-listo h1 .l > span{
-  transform:none;
-  transition:transform var(--m-4) var(--e-salida) var(--nx-d,0ms);
+  transform:none;transition:transform var(--m-4) var(--e-salida) var(--nx-d,0ms);
+}
+.nx-js .portada [data-nx="objeto"]{opacity:0;transform:translateY(var(--p-4)) scale(.97)}
+.nx-js .portada.nx-listo [data-nx="objeto"]{
+  opacity:1;transform:none;
+  transition:opacity var(--m-4) var(--e-salida) 240ms,transform var(--m-4) var(--e-salida) 240ms;
+}
+/* el objeto respira: vive en el img, debajo del contenedor que mueve el scroll */
+.portada__objeto img,.portada__objeto svg{animation:nx-respira var(--m-6) var(--e-suave) infinite alternate}
+@keyframes nx-respira{from{transform:translateY(0)}to{transform:translateY(-7px)}}
+
+/* ---------- filtro activo: el objeto responde ---------- */
+/* El filtro no apaga el abanico: el chip cambia el contador y el abanico de abajo.
+   Poner el producto en gris al filtrar se lee como "deshabilitado", no como "filtrado". */
+
+
+/* ---------- pantallas bajas ---------- */
+@media (min-width:1024px) and (max-height:840px){
+  .portada h1{font-size:clamp(2.2rem,4.6vw,3.6rem)}
+  .portada__lede{font-size:15px;line-height:1.45;max-width:min(60ch,560px)}
+  .portada__objeto{height:auto;min-height:120px;max-height:min(39vh,340px);margin-block:6px 10px}
+  .portada__w{gap:6px;padding-block:8px 0}
+  .portada__barra{padding-block:5px 3px;margin-top:8px}
+  .portada__explora{min-height:44px}
 }
 
-/* ---------- escritorio ---------- */
-@media (min-width:1024px){
-  .portada__w{
-    grid-template-columns:minmax(0,58%) minmax(0,42%);
-    align-items:stretch;
-    min-height:calc(100svh - var(--alto-cab,122px) - 74px);   /* hero menos la banda de promesas */
-  }
-  .portada__txt{padding-block:clamp(40px,20.8svh,200px) clamp(12px,1.5vh,18px);max-width:min(720px,100%);align-self:start;padding-bottom:8px}
-  .portada__escena{min-height:0;align-self:stretch}
-  .portada__objeto{right:-8%;height:64%;top:auto;bottom:1%;translate:0 0}
-  .portada__pie{top:calc(20.8svh - 2px)}
+/* ---------- tableta y teléfono ---------- */
+@media (max-width:1023px){
+  .portada__w{padding-block:12px 0}
+  .portada__objeto{height:clamp(200px,28vh,300px)}
+  .portada__barra{grid-template-columns:1fr auto;gap:8px 12px}
+  .portada__filtros{grid-area:1/1/2/3;justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;
+    scrollbar-width:none;-webkit-overflow-scrolling:touch;
+    margin-inline:calc(var(--pad) * -1);padding-inline:var(--pad);scroll-padding-inline:var(--pad)}
+  .portada__filtros::-webkit-scrollbar{display:none}
+  .portada__filtros .chip{flex:0 0 auto}
+  .portada__cuenta{grid-area:2/1;justify-self:start}
+  .portada__explora{grid-area:2/2;justify-self:end}
+  .portada__cerca{grid-area:3/1/4/3;justify-self:start}
 }
-
-/* ---------- pantallas bajas (portátil de 800 px de alto) ----------
-   El titular baja de cuerpo para que la fila de precio y la banda de
-   promesas quepan sin scroll. La escala sigue siendo la misma: solo
-   cambia el extremo superior de la pista de display. */
-@media (min-width:1024px) and (max-height:820px){
-  .portada h1{font-size:clamp(2.5rem, 5.2vw, 4.75rem)}
-  .portada__txt{padding-block:clamp(30px,13svh,110px) 12px;gap:clamp(10px,1.5vh,14px)}
-  .portada__precio{padding-top:10px}
-  .portada__confia{padding-block:14px 16px}
-}
-
-/* ---------- tableta ---------- */
-@media (min-width:640px) and (max-width:1023px){
-  .portada__w{grid-template-columns:minmax(0,1fr)}
-  .portada__txt{padding-block:clamp(40px,12svh,110px) 0}
-  .portada__objeto{right:-18%;height:40svh;top:auto;bottom:-6%;translate:0 0}
-  .portada__pie{display:none}
-}
-
-/* ---------- teléfono ---------- */
 @media (max-width:639px){
-  :root{--alto-cab:108px}
-  .portada__riel{display:none}
-  .portada__w{grid-template-columns:minmax(0,1fr)}
-  .portada__txt{padding-block:clamp(24px,8svh,60px) 0;gap:11px}
-  .portada h1{max-width:11ch}
-  .portada__lede{font-size:var(--body);max-width:32ch}
-  .portada__acciones{gap:12px 20px;width:100%}
-  .portada__acciones .btn{flex:1 1 auto;justify-content:center}
-  .portada__precio{gap:4px 10px;padding-top:9px}
-  .portada__precio-nota{margin-left:0;width:100%}
-  .portada__escena{min-height:0;height:clamp(180px,26svh,228px);margin-top:4px}
-  .portada__objeto{right:-18%;top:auto;bottom:0;translate:0 0;height:clamp(180px,26svh,228px)}
-  .portada__pie{display:none}
-  .portada__confia{gap:5px 12px;padding-block:10px 11px;line-height:1.25}
-  .portada__confia .cue{display:none}
+  :root{--alto-cab:111px}
+  .portada h1{font-size:clamp(2.3rem, 9.6vw, 3.1rem);max-width:12ch}
+  .portada__lede{font-size:var(--body);max-width:44ch;line-height:1.45}
+  .portada__w{padding-block:8px 0;gap:5px}
+  .portada__objeto{height:clamp(150px,25vh,240px);min-height:0;max-height:25vh;margin-block:4px 6px}
+  .portada__barra{padding-block:4px 2px;gap:4px 12px}
+  .portada__filtros{gap:6px}
+  .chip{padding:0 12px;font-size:var(--micro)}
+  .portada__anillos{width:min(760px,190vw)}
+}
+
+
+/* ---------- cabecera de la portada ---------- */
+.top .w{grid-template-columns:auto 1fr auto;grid-template-rows:72px;height:72px;gap:16px}
+.top__izq{grid-column:2;grid-row:1;justify-content:flex-end}
+.marca-top{grid-column:1;grid-row:1;justify-self:start;display:inline-flex;align-items:center;min-height:44px}
+.top__der{grid-column:3;grid-row:1;justify-self:end}
+.marca-top svg{height:26px}
+.top.pegada .marca-top svg{height:24px}
+.nav{gap:26px}
+.nav a{font-size:var(--micro);font-weight:var(--w-rotulo);letter-spacing:.16em}
+.top__wa{
+  font-family:var(--ff-text);font-size:var(--micro);font-weight:var(--w-rotulo);
+  letter-spacing:.12em;text-transform:uppercase;text-decoration:none;
+  color:var(--marfil);background:var(--vino);
+  padding:0 15px;min-height:40px;border-radius:999px;
+  display:inline-flex;align-items:center;gap:8px;
+  border-bottom:0;
+}
+.top__wa svg{width:15px;height:15px;flex:none}
+.top__wa:hover{background:var(--vino-2);color:var(--marfil)}
+@media (max-width:1000px){
+  .top .w{grid-template-columns:auto 1fr auto;height:64px}
+  .top__izq{grid-column:1;justify-content:flex-start}
+  .marca-top{grid-column:2;justify-self:center}
+  .top__der{grid-column:3}
+  .top__wa{padding:0 11px;min-height:38px;font-size:10px;letter-spacing:.08em;gap:6px}
+  .top__wa svg{width:14px;height:14px}
+}
+
+/* el abanico de la sección: las brochas que no pasan el filtro se apagan */
+.aba__b{transition:opacity var(--m-3) var(--e-salida),filter var(--m-3) var(--e-salida)}
+.aba__b.apagada{opacity:.16;filter:saturate(.15)}
+
+
+/* ---------- la cabecera sobre la portada clara ----------
+   El sitio oscurecía la cabecera al estar arriba porque la portada era
+   oscura. Ahora la portada es crema: arriba la cabecera va clara. */
+body.arriba .top::before{opacity:0 !important}
+body.arriba .top{background:color-mix(in srgb,var(--marfil) 90%,transparent)}
+body.arriba .top .nav a,
+body.arriba .top .marca-top,
+body.arriba .top .ayudar,
+body.arriba .top .hamb{color:var(--vino)}
+.top--noche .nav a,.top--noche .marca-top{color:var(--vino)}
+body.arriba .top .nav a::after{background:var(--vino)}
+.top .w{height:72px}
+
+/* una sola fila: logo a la izquierda, navegación a la derecha, WhatsApp al final */
+.top__izq{justify-content:flex-end}
+.top__izq .nav{margin-left:auto;margin-right:clamp(14px,2vw,34px)}
+.top .w{grid-template-columns:auto 1fr auto}
+.top__izq{width:100%;justify-content:flex-end}
+.top__izq .nav{margin-left:auto}
+.top__izq .nav{flex:0 0 auto}
+.top__izq{display:flex;align-items:center}
+
+@media (max-width:359px){
+  /* 320x568: el pliegue tiene que cerrar. Aquí solo se aprieta lo justo. */
+  .portada h1{font-size:clamp(1.9rem,9vw,2.4rem)}
+  .portada__w{padding-block:0;gap:3px}
+  .portada__objeto{margin-block:2px}
+  .portada__cuenta{font-size:9.5px;letter-spacing:.06em;white-space:nowrap}
+  .portada__barra{gap:3px 8px;padding-block:2px}
+}
+
+/* ---------- portada: texto a la izquierda, producto a la derecha ---------- */
+.portada__grid{
+  position:relative;z-index:1;
+  display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.02fr);
+  height:100%;width:100%;
+  align-items:stretch;
+}
+.portada__txt{
+  align-self:center;justify-self:start;
+  width:100%;max-width:720px;
+  padding-left:max(var(--pad), calc((100vw - 1280px) / 2));
+  padding-right:clamp(20px,3vw,56px);
+  display:flex;flex-direction:column;align-items:flex-start;text-align:left;
+  gap:clamp(10px,1.6vh,18px);
+}
+.portada__txt h1{max-width:14ch}
+.portada__accion{
+  display:flex;align-items:center;gap:clamp(16px,2vw,28px);flex-wrap:wrap;
+  margin-top:clamp(6px,1.4vh,16px);
+}
+.portada__diez{
+  font-size:var(--small);color:var(--gris);text-decoration:none;
+  border-bottom:1px solid currentColor;padding-bottom:3px;min-height:44px;
+  display:inline-flex;align-items:center;
+}
+.portada__diez:hover{opacity:.7}
+
+.portada__foto{
+  position:relative;z-index:1;margin:0;align-self:end;justify-self:end;
+  height:100%;width:100%;display:flex;align-items:flex-end;justify-content:flex-end;
+  padding-top:clamp(16px,4vh,64px);
+}
+.portada__foto img{
+  display:block;height:100%;width:auto;max-width:100%;
+  object-fit:contain;object-position:bottom right;
+  filter:drop-shadow(-16px 22px 44px rgba(63,42,34,.18));
+}
+.portada__pico{
+  position:absolute;right:clamp(18px,3vw,48px);top:clamp(24px,6vh,96px);
+  display:flex;flex-direction:column;align-items:flex-end;gap:8px;
+  margin:0;text-align:right;
+}
+.portada__n1{
+  font-family:var(--ff-display);font-size:var(--d3);line-height:1;color:var(--vino);
+  letter-spacing:-.02em;opacity:.55;
+}
+.portada__pico .fig{color:var(--tenue)}
+
+/* la barra del pliegue, ahora sin chips */
+.portada__barra{grid-template-columns:1fr auto auto;gap:6px 24px}
+.portada__cuenta{grid-area:1/1;justify-self:start;align-self:center}
+.portada__cerca{grid-area:1/2;justify-self:end;align-self:center}
+.portada__explora{grid-area:1/3;justify-self:end;align-self:center}
+
+/* ---------- filtros, ahora con las diez ---------- */
+.aba__filtros{
+  display:flex;align-items:center;gap:clamp(10px,1.6vw,22px);flex-wrap:wrap;
+  margin:clamp(16px,3vh,34px) 0 clamp(6px,1.2vh,14px);
+  padding-top:clamp(12px,2vh,20px);border-top:1px solid var(--filete);
+}
+.aba__filtros__rot{color:var(--tenue);white-space:nowrap}
+.aba__filtros__fila{display:flex;flex-wrap:wrap;gap:8px;min-width:0}
+.aba__cuenta{
+  font-family:var(--ff-text);font-size:var(--micro);font-weight:var(--w-rotulo);
+  letter-spacing:var(--tr-micro);text-transform:uppercase;color:var(--tenue);
+  margin-left:auto;white-space:nowrap;
+}
+
+
+
+/* ---------- portada por anchos ---------- */
+@media (max-width:1023px){
+  .portada__grid{
+    grid-template-columns:minmax(0,1fr);
+    grid-template-rows:auto minmax(0,1fr);
+    height:auto;min-height:0;
+  }
+  .portada__txt{
+    max-width:none;padding-left:var(--pad);padding-right:var(--pad);
+    padding-top:clamp(18px,4.4vh,42px);gap:clamp(8px,1.4vh,14px);
+  }
+  .portada__txt h1{max-width:100%}
+  .portada__foto{
+    height:clamp(230px,38vh,420px);
+    justify-self:stretch;justify-content:flex-end;
+    padding-top:clamp(8px,2vh,22px);
+  }
+  .portada__foto img{object-position:bottom right}
+  /* en el telefono la etiqueta no puede caer sobre las brochas: se va al
+     angulo de arriba a la izquierda, que es crema limpia, y pierde el N°1 */
+  .portada__pico{
+    right:auto;left:var(--pad);top:10px;
+    flex-direction:row;align-items:baseline;gap:8px;text-align:left;
+  }
+  .portada__n1,.portada__pico .f2{display:none}
+  .portada__barra{
+    grid-template-columns:1fr auto;gap:6px 16px;
+    padding-block:10px 8px;
+  }
+  .portada__cuenta{grid-area:1/1;justify-self:start}
+  .portada__cerca{grid-area:1/2;justify-self:end}
+  .portada__explora{grid-area:2/1/3/3;justify-self:start;min-height:44px}
+}
+@media (max-width:639px){
+  .portada__foto{height:clamp(200px,33vh,320px)}
+  .portada__accion{gap:12px}
+  .portada__accion .btn--grande{width:100%;justify-content:center;padding-inline:16px;font-size:15px;gap:8px}
+  .portada__accion .btn--grande .flecha{display:none}
+  .portada__diez{min-height:40px}
+  .portada__barra{grid-template-columns:1fr auto;gap:2px 12px;padding-block:8px 4px}
+  .portada__cuenta{grid-area:1/1/2/3;justify-self:start;margin-bottom:2px}
+  .portada__cerca{grid-area:2/1;justify-self:start}
+  .portada__explora{grid-area:2/2;justify-self:end}
+}
+@media (max-width:359px){
+  .portada__txt{padding-top:10px;gap:6px}
+  .portada h1{font-size:clamp(1.9rem,9.2vw,2.6rem)}
+  .portada__lede{font-size:14px;line-height:1.4}
+  .portada__diez{display:none}
+  .portada__accion{margin-top:4px}
+  .portada__foto{height:clamp(140px,26vh,240px)}
+  .portada__barra{padding-block:6px 3px}
+}
+
+@media (max-width:1023px){
+  .aba__filtros{gap:8px 14px;margin-top:clamp(12px,2.4vh,24px)}
+  .aba__filtros__fila{
+    flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;
+    scrollbar-width:none;-webkit-overflow-scrolling:touch;
+    margin-inline:calc(var(--pad) * -1);padding-inline:var(--pad);scroll-padding-inline:var(--pad);
+    width:calc(100% + var(--pad)*2);
+  }
+  .aba__filtros__fila::-webkit-scrollbar{display:none}
+  .aba__filtros__fila .chip{flex:0 0 auto}
+  .aba__cuenta{margin-left:0;order:3;width:100%}
 }

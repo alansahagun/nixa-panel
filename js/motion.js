@@ -17,6 +17,22 @@
 (function () {
   "use strict";
 
+  /* La altura de la cabecera la mide este bloque y la escribe en --alto-cab.
+     Asi el hero y la cabecera no pueden desincronizarse: hay un solo numero y
+     sale de la cabecera de verdad, no de una constante escrita a mano. */
+  function mideCabecera() {
+    var a = document.querySelector(".aviso");
+    var t = document.querySelector(".top");
+    if (!a || !t) return;
+    var h = Math.round(a.getBoundingClientRect().height + t.getBoundingClientRect().height);
+    if (h > 40) document.documentElement.style.setProperty("--alto-cab", h + "px");
+  }
+  mideCabecera();
+  window.addEventListener("resize", mideCabecera);
+  window.addEventListener("load", mideCabecera);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(mideCabecera);
+
+
   var raiz = document.documentElement;
   var consulta = window.matchMedia ? matchMedia("(prefers-reduced-motion: reduce)") : null;
   var reducido = !!(consulta && consulta.matches);
@@ -48,29 +64,95 @@
   }
 
   /* ---------------------------------------------------------------- 2 */
-  function abanicoVivo() {
-    var escena = document.querySelector(".portada__escena");
-    var fan = escena && escena.querySelector(".portada__fan");
-    if (!fan || reducido) return;
+  /* Los anillos son sistema: responden al scroll, al puntero y al filtro.
+     Una sola propiedad por capa: el scroll mueve --an-s, el filtro mueve
+     --an-o, el puntero mueve el img. */
+  function anillos() {
+    var portada = document.querySelector(".portada");
+    if (!portada) return;
+    var an = portada.querySelector(".portada__anillos");
+    var foto = portada.querySelector(".portada__foto");
+    if (!an || !foto || reducido) return;
 
     var pendiente = false;
-    var valor = 0;
+    function pinta() {
+      pendiente = false;
+      var r = portada.getBoundingClientRect();
+      var k = Math.min(1, Math.max(0, -r.top / (r.height || 1)));
+      an.style.setProperty("--an-s", (1 + k * 0.09).toFixed(3));
+    }
+    function pide() { if (pendiente) return; pendiente = true; rAF(pinta); }
+    addEventListener("scroll", pide, { passive: true });
+    addEventListener("resize", pide, { passive: true });
+    pinta();
 
-    escena.addEventListener("pointermove", function (e) {
-      if (e.pointerType && e.pointerType !== "mouse") return;
-      var r = escena.getBoundingClientRect();
-      if (!r.width) return;
-      valor = ((e.clientX - r.left) / r.width - 0.5) * 12;   /* ±6° */
-      if (pendiente) return;
-      pendiente = true;
-      rAF(function () {
-        pendiente = false;
-        fan.style.setProperty("--abre", valor.toFixed(2));
+    foto.addEventListener("pointerenter", function () { an.style.setProperty("--an-o", "1"); });
+    foto.addEventListener("pointerleave", function () { an.style.setProperty("--an-o", ".85"); });
+  }
+
+  /* Los filtros filtran de verdad: el hero cambia de estado y el abanico
+     de abajo apaga las brochas que no son. El reparto sale de la ficha de
+     cada brocha en los datos del sitio, no de una lista inventada. */
+  function filtros() {
+    var portada = document.querySelector(".portada");
+    /* Los chips ya no viven en la portada: estan en la seccion del abanico,
+       pegados a las diez brochas que filtran. Se buscan en el documento. */
+    var fila = document.getElementById("filtrosForma");
+    if (!fila) return;
+    var chips = [].slice.call(fila.querySelectorAll(".chip"));
+    if (!chips.length) return;
+    var cuenta = document.getElementById("cuentaForma");
+    var fan = document.getElementById("abaFan");
+    /* El reparto sale de BROCHAS (js/tienda.js), que publica cada brocha con su
+       forma. Asi, el dia que entre una brocha nueva, el chip no miente. */
+    function grupos() {
+      var B = window.NX_BROCHAS || [];
+      var g = {};
+      for (var i = 0; i < B.length; i++) {
+        var f = B[i].forma;
+        if (!f) continue;
+        (g[f] || (g[f] = [])).push(i);
+      }
+      return g;
+    }
+
+    chips.forEach(function (ch) {
+      ch.addEventListener("click", function () {
+        var f = ch.dataset.forma || "todas";
+        var GRUPOS = grupos();
+        chips.forEach(function (o) { o.setAttribute("aria-pressed", o === ch ? "true" : "false"); });
+        /* La fila se desliza hasta el chip elegido: si el dedo elige uno que
+           quedo cortado por el borde, el filtro se aplicaba fuera de la vista. */
+        if (fila && fila.scrollWidth > fila.clientWidth + 1) {
+          var fr = fila.getBoundingClientRect(), cr = ch.getBoundingClientRect();
+          if (cr.right > fr.right) fila.scrollLeft += cr.right - fr.right + 12;
+          else if (cr.left < fr.left) fila.scrollLeft -= fr.left - cr.left + 12;
+        }
+        if (portada) portada.dataset.forma = f;
+        var aba = document.getElementById("abanico");
+        if (aba) aba.dataset.forma = f;
+        if (cuenta) {
+          cuenta.textContent = (f === "todas" || !GRUPOS[f])
+            ? "4 grandes · 6 pequeñas"
+            : GRUPOS[f].length + (GRUPOS[f].length === 1 ? " brocha" : " brochas") + " · de diez";
+        }
+        if (fan) {
+          var g = (f === "todas" || !GRUPOS[f]) ? null : GRUPOS[f];
+          [].slice.call(fan.children).forEach(function (b, i) {
+            var on = !g || g.indexOf(i) > -1;
+            b.classList.toggle("apagada", !on);
+            b.setAttribute("aria-hidden", on ? "false" : "true");
+            b.tabIndex = on ? 0 : -1;
+          });
+        }
+        var an = portada ? portada.querySelector(".portada__anillos") : null;
+        if (an) {
+          an.style.setProperty("--an-o", f === "todas" ? ".85" : "1");
+          an.animate
+            ? an.animate([{ transform: "scale(1.06)" }, { transform: "scale(1)" }], { duration: 480, easing: "cubic-bezier(.16,1,.3,1)" })
+            : null;
+        }
       });
-    }, { passive: true });
-
-    escena.addEventListener("pointerleave", function () {
-      fan.style.setProperty("--abre", "0");
     });
   }
 
@@ -78,7 +160,7 @@
   function salidaHero() {
     var portada = document.querySelector(".portada");
     if (!portada) return;
-    var objeto = portada.querySelector(".portada__objeto");
+    var objeto = portada.querySelector(".portada__foto");
     var texto = portada.querySelector(".portada__txt");
     if (!objeto || reducido) return;
 
@@ -112,9 +194,24 @@
       els.forEach(function (el) { el.classList.add("visto"); });
       return;
     }
+    /* solo se esconde lo que aún no se ve; lo que ya está en pantalla no se toca */
+    els = els.filter(function (el) {
+      var r = el.getBoundingClientRect();
+      if (r.top > innerHeight - 40) { el.classList.add("nx-pre"); return true; }
+      el.classList.add("visto");
+      return false;
+    });
+    /* red de seguridad: pase lo que pase, a los 3 s todo está visible */
+    setTimeout(function () {
+      [].slice.call(document.querySelectorAll(".nx-rev.nx-pre")).forEach(function (el) {
+        el.classList.remove("nx-pre"); el.classList.add("visto");
+      });
+    }, 3000);
+    if (!els.length) return;
     var io = new IntersectionObserver(function (entradas) {
       entradas.forEach(function (e) {
         if (!e.isIntersecting) return;
+        e.target.classList.remove("nx-pre");
         e.target.classList.add("visto");
         io.unobserve(e.target);
       });
@@ -125,7 +222,8 @@
   /* ---------------------------------------------------------------- 5 */
   function arranca() {
     entrada();
-    abanicoVivo();
+    anillos();
+    filtros();
     salidaHero();
     revela();
   }
@@ -144,7 +242,7 @@
         raiz.classList.remove("nx-js");
         var fan = document.querySelector(".portada__fan");
         if (fan) { fan.classList.add("abierto"); fan.style.setProperty("--abre", "0"); }
-        var obj = document.querySelector(".portada__objeto");
+        var obj = document.querySelector(".portada__foto");
         if (obj) { obj.style.transform = ""; obj.style.opacity = ""; }
         var txt = document.querySelector(".portada__txt");
         if (txt) txt.style.transform = "";

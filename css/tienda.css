@@ -42,13 +42,14 @@
 /* ---------- piezas de texto compartidas ---------- */
 .precio{font-family:var(--serif);font-weight:500;color:var(--cafe);white-space:nowrap}
 .precio span{font:400 var(--micro)/1 var(--label);letter-spacing:.22em;color:var(--tenue);margin-left:6px;vertical-align:middle}
+.placa__txt .sello{align-self:flex-start;margin-top:12px}
 .sello{display:inline-flex;align-items:center;height:30px;padding:0 14px;border-radius:var(--r-pill);background:var(--vino);color:var(--marfil-noche);
   font:400 var(--micro)/1 var(--label);letter-spacing:.24em;text-transform:uppercase;white-space:nowrap}
 .sello--nuevo{background:var(--cafe)}
 
 /* ---------- telón de entrada ---------- */
-.telon-entrada{position:fixed;inset:0;z-index:200;background:var(--noche);display:grid;place-items:center;pointer-events:none}
-.telon-entrada svg{width:clamp(48px,6vw,78px);color:var(--rosa);opacity:0}
+.telon-entrada{position:fixed;inset:0;z-index:200;background:var(--marfil);display:grid;place-items:center;pointer-events:none}
+.telon-entrada svg{width:clamp(120px,13vw,180px);color:var(--vino);opacity:0}
 body.sin-telon .telon-entrada{display:none}
 
 /* ---------- objetos recortados: tres capas, tres animaciones ---------- */
@@ -135,24 +136,30 @@ body.arriba .bolsa-btn .chip{background:var(--marfil-noche);color:var(--noche)}
 .aba__caja{display:grid;gap:clamp(20px,3vw,40px);align-items:center}
 @media(min-width:1000px){.aba__caja{grid-template-columns:1.1fr .9fr}}
 
-.aba__esc{position:relative;height:clamp(304px,38vw,448px);border-radius:var(--r-placa);background:var(--arena);
+.aba__esc{position:relative;height:clamp(304px,38vw,448px);border-radius:2px;background:var(--hueso);
+  box-shadow:inset 0 0 0 1px var(--filete);
   overflow:hidden;isolation:isolate;touch-action:pan-y;cursor:grab;contain:layout paint}
 .aba__esc:active{cursor:grabbing}
-.aba__esc::before{content:"";position:absolute;inset:0;background:radial-gradient(120% 76% at 50% 4%,rgba(255,255,255,.34),rgba(255,255,255,0) 62%);pointer-events:none}
-.aba__no{position:absolute;left:clamp(14px,3vw,30px);top:clamp(8px,2vw,20px);font-family:var(--serif);font-weight:500;
-  font-size:var(--d0);line-height:.78;color:var(--cafe);opacity:.22;pointer-events:none;
-  ;letter-spacing:-.035em}
+.aba__esc::before{display:none}
+.aba__fig{position:absolute;left:clamp(14px,3vw,22px);bottom:clamp(12px,2vw,18px);color:var(--vino);opacity:.85;pointer-events:none;z-index:2}
+/* en el telefono el pie no cabe abajo sin tocar los mangos: sube al renglon del numero */
+@media(max-width:999px){
+  .aba__fig{left:auto;right:clamp(16px,2.4vw,24px);bottom:auto;top:clamp(16px,2.4vw,24px);text-align:right}
+}
+.aba .aba__no{position:absolute;left:clamp(16px,3vw,30px);top:clamp(10px,2vw,22px);font-family:var(--serif);font-weight:500;
+  font-size:var(--d0);line-height:.78;color:var(--vino);opacity:.42;pointer-events:none;
+  letter-spacing:-.035em;z-index:2}
 .aba__fan{position:absolute;inset:0}
 .aba__b{position:absolute;left:50%;bottom:-5%;width:clamp(68px,10.4vw,132px);height:89%;transform-origin:50% 100%;
   background:none;padding:0;border:0;cursor:pointer}
 .aba__b svg{width:100%;height:100%;display:block;pointer-events:none}
 .aba__b::after{content:"";position:absolute;inset:-4px -8px;border-radius:999px}
-.aba__pista{position:absolute;right:clamp(14px,2.4vw,24px);bottom:clamp(12px,2vw,20px);
+.aba__pista{position:absolute;right:clamp(16px,2.4vw,24px);top:clamp(14px,2vw,24px);
   font:400 var(--micro)/1 var(--label);letter-spacing:.2em;text-transform:uppercase;color:var(--cafe);opacity:.5;pointer-events:none;
   display:inline-flex;align-items:center;gap:8px}
 .aba__pista i{width:16px;height:1px;background:currentColor;display:block}
-.aba__piso{position:absolute;left:50%;bottom:4%;width:46%;height:16px;transform:translateX(-50%);
-  background:radial-gradient(ellipse at center,rgba(42,20,23,.26),rgba(42,20,23,0) 70%);pointer-events:none}
+.aba__piso{position:absolute;left:50%;bottom:5%;width:44%;height:14px;transform:translateX(-50%);
+  background:radial-gradient(ellipse at center,rgba(42,20,23,.18),rgba(42,20,23,0) 70%);pointer-events:none}
 
 .aba__info{display:grid;gap:22px;align-content:center}
 .aba__rostro{width:clamp(74px,11vw,132px)}
@@ -188,7 +195,14 @@ body.arriba .bolsa-btn .chip{background:var(--marfil-noche);color:var(--noche)}
 .aba__riel button.activo{color:var(--vino)}
 .aba__riel button.activo i::after{transform:none}
 @media(min-width:860px){.aba__riel button span{display:block;font-size:var(--micro)}}
-@media(max-width:600px){.aba__riel{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding-bottom:6px;scroll-padding-left:2px}.aba__riel::-webkit-scrollbar{display:none}.aba__riel button{flex:0 0 auto;width:auto;min-width:44px;min-height:44px;scroll-snap-align:start;padding-right:2px}.aba__riel button b{font-size:var(--micro)}}
+/* En el telefono las diez no caben en un renglon: dos de cinco, sin scroll.
+   Con el carril deslizante la sexta cifra se cortaba a la mitad y se leia
+   como un defecto, no como "sigue". */
+@media(max-width:600px){
+  .aba__riel{display:grid;grid-template-columns:repeat(5,1fr);gap:16px 10px;overflow:visible;scroll-snap-type:none;padding-bottom:0}
+  .aba__riel button{width:100%;min-width:0;min-height:0;padding:8px 0 0}
+  .aba__riel button b{font-size:var(--micro)}
+}
 .aba__cierre{margin-top:22px;color:var(--gris);font-size:var(--body)}
 .aba__cierre .link{font-size:var(--body)}
 
@@ -202,7 +216,7 @@ body.arriba .bolsa-btn .chip{background:var(--marfil-noche);color:var(--noche)}
 @media(min-width:1000px){.kit__grid{grid-template-columns:1.05fr .95fr}}
 .kit__escena{position:relative}
 .kit__placa{aspect-ratio:4/3.4;position:relative}
-@media(max-width:700px){.kit__placa .placa__fig{display:none}.mapa-card{bottom:8%;width:82px}}
+@media(max-width:700px){.mapa-card{bottom:8%;width:82px}.kit__placa .placa__fig{left:14px;bottom:10px;font-size:9px;letter-spacing:.24em}}
 .obj--kit{width:76%;left:50%;top:44%;translate:-50% -50%}
 .obj--esp2{width:16%;left:84%;top:66%;translate:-50% -50%}
 .mapa-card{position:absolute;left:6%;bottom:14%;width:clamp(84px,11vw,120px);background:var(--hueso);border:1px solid var(--filete);
@@ -211,7 +225,7 @@ body.arriba .bolsa-btn .chip{background:var(--marfil-noche);color:var(--noche)}
 .mapa-card .z{fill:var(--rosa);opacity:.55}
 .mapa-card .l{fill:none;stroke:currentColor;stroke-width:1.2;stroke-linecap:round;stroke-linejoin:round}
 .mapa-card b{font:400 var(--micro)/1 var(--label);letter-spacing:.18em;text-transform:uppercase;color:var(--cafe)}
-.pin{position:absolute;left:var(--x);top:var(--y);width:30px;height:30px;border-radius:50%;display:grid;place-items:center;
+.pin{display:none!important;position:absolute;left:var(--x);top:var(--y);width:30px;height:30px;border-radius:50%;display:grid;place-items:center;
   background:var(--marfil);color:var(--cafe);font:500 var(--micro)/1 var(--label);box-shadow:0 6px 18px -8px rgba(42,20,23,.55);
   transform:translate(-50%,-50%);transition:background var(--m-2) var(--e-salida), color var(--m-2) var(--e-salida), scale var(--m-2) var(--ease);z-index:3}
 .pin::before{content:"";position:absolute;inset:-6px;border-radius:50%;border:1px solid var(--rosa);opacity:0;transition:opacity var(--m-2) var(--e-salida), scale var(--m-3) var(--ease)}
@@ -340,8 +354,8 @@ body.arriba .bolsa-btn .chip{background:var(--marfil-noche);color:var(--noche)}
 .pasos3 span{color:var(--rosa-2);font-size:var(--body)}
 
 /* ---------- 7. PREGUNTAS ---------- */
-.faq{padding-block:clamp(64px,8vw,120px) var(--seccion)}
-.faq__cab{display:grid;gap:26px;margin-bottom:clamp(28px,3.4vw,46px)}
+.faq{padding-block:clamp(72px,9vw,132px) var(--seccion)}
+.faq__cab{display:grid;gap:clamp(22px,2.6vw,34px);margin-bottom:clamp(34px,4vw,56px)}
 .faq__cab .ced{margin-bottom:16px}
 @media(min-width:860px){.faq__cab{grid-template-columns:1fr auto;align-items:end}}
 .faq__filtros{display:flex;flex-wrap:wrap;gap:8px}
@@ -352,20 +366,21 @@ body.arriba .bolsa-btn .chip{background:var(--marfil-noche);color:var(--noche)}
 .preg{border-top:1px solid var(--filete);columns:1}
 .preg details{border-bottom:1px solid var(--filete);break-inside:avoid}
 .preg details[hidden]{display:none}
-.preg summary{min-height:44px;list-style:none;cursor:pointer;display:grid;grid-template-columns:auto 1fr 44px;gap:20px;align-items:center;padding:22px 0;
+.preg summary{min-height:44px;list-style:none;cursor:pointer;display:grid;grid-template-columns:auto 1fr 44px;gap:clamp(14px,2vw,24px);align-items:center;padding:clamp(24px,3vw,34px) 0;
   font-family:var(--serif);font-weight:500;font-size:var(--d4);color:var(--cafe);line-height:1.2;transition:color var(--m-2) var(--e-salida)}
 .preg summary:hover{color:var(--vino)}
 .preg summary::-webkit-details-marker{display:none}
-.preg summary .qn{font:400 var(--micro)/1 var(--label);letter-spacing:.2em;color:var(--gris);align-self:center}
-.preg summary i{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;box-shadow:inset 0 0 0 1px var(--filete);transition:background var(--m-2) var(--e-salida), transform var(--m-3) var(--ease)}
+.preg summary .qn{font:400 var(--micro)/1 var(--label);letter-spacing:.2em;color:var(--vino);opacity:.55;align-self:center;min-width:2.2em}
+.preg summary i{width:40px;height:40px;border-radius:2px;display:grid;place-items:center;box-shadow:inset 0 0 0 1px var(--filete);transition:background var(--m-2) var(--e-salida), transform var(--m-3) var(--ease)}
 .preg summary i svg{width:14px;height:14px;stroke:var(--cafe);stroke-width:1.4;fill:none;stroke-linecap:round}
-.preg details[open] summary i{background:var(--vino);transform:rotate(45deg)}
-.preg details[open] summary i svg{stroke:var(--marfil)}
+.preg details[open] summary i{background:var(--vino)}
+.preg summary i svg{transition:transform var(--m-3) var(--ease)}
+.preg details[open] summary i svg{stroke:var(--marfil);transform:rotate(45deg)}
 .preg summary:hover i{background:var(--rosa-2)}
-.preg .resp{padding:0 60px 26px 46px;color:var(--gris);max-width:66ch}
+.preg .resp{padding:0 clamp(40px,7vw,64px) clamp(26px,3vw,34px) calc(2.2em + clamp(14px,2vw,24px));color:var(--gris);max-width:66ch;font-size:var(--body);line-height:1.62}
 .preg .resp .link{font-size:inherit}
 @media(max-width:600px){.preg .resp{padding-left:0;padding-right:10px}.preg summary{grid-template-columns:auto 1fr 36px;gap:14px}.preg summary i{width:36px;height:36px}}
-.faq__mas{margin-top:clamp(30px,4vw,50px);padding:clamp(22px,3vw,34px);background:var(--arena);border-radius:var(--r-placa);
+.faq__mas{margin-top:clamp(34px,4.4vw,56px);padding:clamp(24px,3vw,36px);background:var(--hueso);border-radius:2px;box-shadow:inset 0 0 0 1px var(--filete);
   display:grid;gap:18px;align-items:center}
 .faq__mas p{color:var(--cafe);margin-top:6px;max-width:48ch}
 @media(min-width:760px){.faq__mas{grid-template-columns:1fr auto}}
@@ -377,7 +392,7 @@ body.arriba .bolsa-btn .chip{background:var(--marfil-noche);color:var(--noche)}
 .somos__placa{aspect-ratio:4/4.4}
 /* Fig. 02 · La fibra: detalle real del kit, enmarcado dentro de la placa */
 .placa__toma{position:absolute;left:50%;top:46%;translate:-50% -50%;width:82%;aspect-ratio:4/4.4;margin:0;overflow:hidden;background:var(--hueso)}
-.placa__toma img{display:block;width:100%;height:100%;object-fit:cover}
+.placa__toma img{display:block;width:100%;height:100%;object-fit:cover;mix-blend-mode:multiply}
 .somos__txt{display:flex;flex-direction:column;gap:20px}
 .somos__txt p{color:var(--gris);max-width:56ch;font-size:var(--body)}
 .firma{font-family:var(--serif);font-style:italic;font-size:var(--lead);color:var(--cafe);display:flex;flex-wrap:wrap;align-items:baseline;gap:14px}
@@ -516,7 +531,7 @@ section[id]{scroll-margin-top:96px}
 
 /* ---------- aviso + cabecera ---------- */
 .aviso{background:var(--vino);color:var(--marfil-noche);height:38px;display:flex;align-items:center;justify-content:center;
-  font:400 var(--micro)/1 var(--label);letter-spacing:.26em;text-transform:uppercase;overflow:hidden}
+  font:400 12.5px/1 var(--label);letter-spacing:.18em;text-transform:uppercase;overflow:hidden}
 .aviso span{display:inline-flex;gap:26px;align-items:center;white-space:nowrap}
 .aviso b{font-weight:400}
 @media(max-width:760px){.aviso b:not(:first-child),.aviso i{display:none}}
@@ -658,7 +673,8 @@ section[id]{scroll-margin-top:96px}
   .barra-mov .btn{min-height:50px}
   .barra-mov .wa{width:50px;height:50px;border-radius:50%;display:grid;place-items:center;background:var(--cafe);color:var(--marfil-noche)}
   .barra-mov .wa svg{width:22px;height:22px;fill:currentColor}
-  body{padding-bottom:80px}
+  body{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
+  html{scroll-padding-bottom:calc(96px + env(safe-area-inset-bottom))}
 }
 
 /* ---------- ficha (modal) ---------- */
@@ -750,6 +766,7 @@ section[id]{scroll-margin-top:96px}
 .ayuda-fab.visible{transform:none;opacity:1}
 .ayuda-fab svg{width:20px;height:20px;stroke:currentColor;stroke-width:1.5;fill:none}
 @media(max-width:999px){.ayuda-fab{display:none}}
+.ayuda-fab{display:none!important}
 .hoja-tel{position:fixed;inset:0;z-index:95;background:rgba(42,20,23,.42);display:grid;place-items:end center;opacity:0;pointer-events:none;transition:opacity var(--m-2) var(--e-salida)}
 .hoja-tel.abierta{opacity:1;pointer-events:auto}
 .hoja{width:min(100%,560px);background:var(--marfil);padding:28px 28px 40px;border-radius:24px 24px 0 0;transform:translateY(40px);transition:transform var(--m-3) var(--ease)}
@@ -808,3 +825,33 @@ h2.rev.lineas{opacity:1;transform:none}
 .pronto{display:flex;flex-direction:column;align-items:flex-end;gap:4px;text-align:right}
 .pronto span{font:500 var(--micro)/1 var(--label);letter-spacing:.18em;text-transform:uppercase;color:var(--gris)}
 .pronto .link{font-size:var(--body)}
+
+
+/* ---------- garantia: la foto real en la columna del titular ---------- */
+.garantia__col{display:flex;flex-direction:column;gap:clamp(22px,3.4vw,40px)}
+.garantia__foto{margin:0;width:100%;max-width:360px;aspect-ratio:auto}
+.garantia__foto .placa__toma{position:relative;inset:auto;width:100%;height:auto;translate:none;top:auto;left:auto;aspect-ratio:4/4.7;background:none;display:block}
+.garantia__foto .placa__toma img{width:100%;height:100%;object-fit:cover;object-position:50% 42%;mix-blend-mode:multiply}
+.garantia__foto .placa__fig{position:static;margin:14px 0 0;padding:0 0 2px 14px;color:var(--vino);opacity:.9}
+@media (max-width:999px){
+  /* en el telefono el pie no puede caer sobre los mangos: baja debajo de la foto */
+  .garantia__foto{max-width:100%;aspect-ratio:auto}
+  .garantia__foto .placa__toma{position:relative;inset:auto;width:100%;height:auto;aspect-ratio:4/3.9}
+}
+
+
+/* ---------- tienda con dos piezas: dos columnas, sin hueco ---------- */
+@media(min-width:1100px){
+  .placas.placas--2{grid-template-columns:repeat(2,1fr);grid-auto-rows:auto}
+  .placas.placas--2 .placa-p{min-height:clamp(500px,42vw,620px)}
+  .placas.placas--2 .placa-p[data-grande]{grid-row:auto}
+  .placas.placas--2 .placa-p .placa__foto{inset:0;width:100%;height:100%;top:0;left:0;translate:none;display:block;mix-blend-mode:normal}
+  .placas.placas--2 .placa-p .placa__foto img{width:100%;height:100%;object-fit:cover;object-position:center 44%}
+  .placas.placas--2 .placa-p .placa__txt{position:relative;z-index:3;background:inherit;padding-top:12px}
+  .placas.placas--2 .placa-p h3{font-size:var(--d3)}
+  .placas.placas--1{grid-template-columns:minmax(0,760px);justify-content:start}
+}
+/* la foto respira al pasar el puntero, sin mover la tarjeta */
+.placa-p .placa__foto img{transition:transform var(--m-4) var(--e-salida)}
+.placa-p:hover .placa__foto img{transform:scale(1.035)}
+@media (prefers-reduced-motion:reduce){.placa-p:hover .placa__foto img{transform:none}}

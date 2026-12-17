@@ -52,8 +52,11 @@
    y siempre vuelve a mostrarlo. Sin JS no hay nada que pueda quedarse
    en blanco. */
 .nx-rev{opacity:1;transform:none}
-.nx-js .nx-rev{opacity:0;transform:translateY(var(--p-3))}
-.nx-js .nx-rev.visto{opacity:1;transform:none;
+/* Solo se esconde lo que está por debajo del pliegue, y solo mientras el
+   observador esté vivo. Si algo falla, el .nx-pre se cae solo a los 3 s:
+   nada visible puede depender de que una animación corra. */
+.nx-rev.nx-pre{opacity:0;transform:translateY(var(--p-3))}
+.nx-rev.visto{opacity:1;transform:none;
   transition:opacity var(--m-3) var(--e-salida) var(--nx-d,0ms),
              transform var(--m-3) var(--e-salida) var(--nx-d,0ms)}
 
@@ -81,7 +84,7 @@
 
 /* ---------- 5. sin movimiento: se queda quieto y visible ---------- */
 @media (prefers-reduced-motion: reduce){
-  .nx-js .nx-rev{opacity:1;transform:none;transition:none}
+  .nx-rev.nx-pre{opacity:1;transform:none;transition:none}
   .nx-alto:hover{transform:none}
   .btn,.btn::before,.btn .flecha,.link,.nav a,.menu a,.ayudar,.bolsa-btn,.chip,
   .aba__riel button,.pin,.placa,.placa img,.item,.item img,.card,

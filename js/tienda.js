@@ -60,24 +60,25 @@ const PROMESA = "Si en sus primeros noventa días algo falla, nos escribes con u
 
 const ZONA = {"01":"rostro","02":"rostro","03":"mejillas","04":"parpado","05":"pomulo","06":"parpado","07":"cuenca","08":"ojeras","09":"pestanas","10":"cejas"};
 const BROCHAS = [
-  {n:"01",nom:"Polvo",         zona:"Rostro",   desc:"La grande y esponjosa. Sella el maquillaje con un velo de polvo, sin apelmazar ni apagar la piel.", tip:"sacude el exceso en el dorso de la mano antes de tocar la cara."},
-  {n:"02",nom:"Base",          zona:"Rostro",   desc:"Plana y densa. Reparte la base en círculos hasta que no se vea dónde empieza ni dónde termina.", tip:"empieza por el centro de la cara y estira hacia afuera."},
-  {n:"03",nom:"Rubor",         zona:"Mejillas", desc:"Redonda y suave. Toma poco producto y lo lleva de la mejilla hacia la sien, en diagonal.", tip:"sonríe para encontrar la manzana de la mejilla y suelta ahí."},
-  {n:"04",nom:"Difuminar",     zona:"Párpado",  desc:"Pequeña y mullida. Borra los bordes de la sombra para que todo se lea como un solo tono.", tip:"muévela en ochos, sin producto nuevo, solo para fundir."},
-  {n:"05",nom:"Contorno",      zona:"Pómulo",   desc:"Angulada. Marca el hueco debajo del pómulo y difumina hacia arriba, nunca hacia la boca.", tip:"si se ve la línea, te faltó difuminar, no te sobró producto."},
-  {n:"06",nom:"Sombra",        zona:"Párpado",  desc:"La pala. Deposita el color en el párpado móvil con presión ligera y sin arrastrar.", tip:"toca y levanta; arrastrar es lo que borra el color."},
-  {n:"07",nom:"Cuenca",        zona:"Ojo",      desc:"Lápiz cónico. Define la cuenca del ojo con un tono más oscuro y le da profundidad a la mirada.", tip:"mira al frente en el espejo para ver dónde cae tu pliegue real."},
-  {n:"08",nom:"Corrector",     zona:"Ojeras",   desc:"Chica y plana. Coloca el corrector en ojeras, aletas de la nariz y comisuras, y lo asienta.", tip:"menos producto y más golpecitos: la ojera se marca por exceso."},
-  {n:"09",nom:"Delinear",      zona:"Pestañas", desc:"Fina y angulada. Delinea pegado a la línea de las pestañas, con sombra o con gel.", tip:"apoya el meñique en la mejilla para que no te tiemble el pulso."},
-  {n:"10",nom:"Cejas y pestañas",corto:"Cejas",zona:"Cejas",  desc:"El cepillo en espiral. Peina la ceja hacia arriba y separa las pestañas después del rímel.", tip:"péinala antes de rellenar: a veces ya no hace falta rellenar."}
+  {forma:"redondeada",n:"01",nom:"Polvo",         zona:"Rostro",   desc:"La grande y esponjosa. Sella el maquillaje con un velo de polvo, sin apelmazar ni apagar la piel.", tip:"sacude el exceso en el dorso de la mano antes de tocar la cara."},
+  {forma:"plana",n:"02",nom:"Base",          zona:"Rostro",   desc:"Plana y densa. Reparte la base en círculos hasta que no se vea dónde empieza ni dónde termina.", tip:"empieza por el centro de la cara y estira hacia afuera."},
+  {forma:"redondeada",n:"03",nom:"Rubor",         zona:"Mejillas", desc:"Redonda y suave. Toma poco producto y lo lleva de la mejilla hacia la sien, en diagonal.", tip:"sonríe para encontrar la manzana de la mejilla y suelta ahí."},
+  {forma:"redondeada",n:"04",nom:"Difuminar",     zona:"Párpado",  desc:"Pequeña y mullida. Borra los bordes de la sombra para que todo se lea como un solo tono.", tip:"muévela en ochos, sin producto nuevo, solo para fundir."},
+  {forma:"inclinada",n:"05",nom:"Contorno",      zona:"Pómulo",   desc:"Angulada. Marca el hueco debajo del pómulo y difumina hacia arriba, nunca hacia la boca.", tip:"si se ve la línea, te faltó difuminar, no te sobró producto."},
+  {forma:"plana",n:"06",nom:"Sombra",        zona:"Párpado",  desc:"La pala. Deposita el color en el párpado móvil con presión ligera y sin arrastrar.", tip:"toca y levanta; arrastrar es lo que borra el color."},
+  {forma:"estrecha",n:"07",nom:"Cuenca",        zona:"Ojo",      desc:"Lápiz cónico. Define la cuenca del ojo con un tono más oscuro y le da profundidad a la mirada.", tip:"mira al frente en el espejo para ver dónde cae tu pliegue real."},
+  {forma:"plana",n:"08",nom:"Corrector",     zona:"Ojeras",   desc:"Chica y plana. Coloca el corrector en ojeras, aletas de la nariz y comisuras, y lo asienta.", tip:"menos producto y más golpecitos: la ojera se marca por exceso."},
+  {forma:"inclinada",n:"09",nom:"Delinear",      zona:"Pestañas", desc:"Fina y angulada. Delinea pegado a la línea de las pestañas, con sombra o con gel.", tip:"apoya el meñique en la mejilla para que no te tiemble el pulso."},
+  {forma:"estrecha",n:"10",nom:"Cejas y pestañas",corto:"Cejas",zona:"Cejas",  desc:"El cepillo en espiral. Peina la ceja hacia arriba y separa las pestañas después del rímel.", tip:"péinala antes de rellenar: a veces ya no hace falta rellenar."}
 ];
+window.NX_BROCHAS = BROCHAS;
 
 const FAQ = [
   {c:"Pagos", q:"¿Cómo pago?", r:"Por ahora se cierra por WhatsApp: nos escribes y acordamos el pago contigo. La compra en la página todavía no está abierta; cuando lo esté, el cobro lo procesará Mercado Pago en su pantalla segura y nosotros nunca vemos ni guardamos los datos de tu tarjeta."},
   {c:"Pagos", q:"¿Puedo pagar en efectivo al recibir?", r:"En Guadalajara sí, si nos lo pides por WhatsApp antes de cerrar el pedido. Fuera de la ciudad no, porque la paquetería no cobra por nosotros."},
   {c:"Pagos", q:"¿Dan factura?", r:"Sí. Escríbenos con tus datos fiscales el mismo día de la compra y te la mandamos por correo."},
   {c:"Envíos", q:"¿Cuánto tarda en llegar?", r:"En Guadalajara y su zona metropolitana, el mismo día si pides antes de las dos de la tarde. Al resto del país, de dos a cuatro días hábiles por paquetería, con guía para que lo rastrees."},
-  {c:"Envíos", q:"¿Cuánto cuesta el envío?", r:"$69 en Guadalajara y $129 al resto del país. El Kit N°1 ya lo lleva incluido. El costo aparece antes de pagar, nunca después."},
+  {c:"Envíos", q:"¿Cuánto cuesta el envío?", r:"$69 MXN en Guadalajara y $129 MXN al resto del país. El Kit N°1 ya lo lleva incluido. El costo aparece antes de pagar, nunca después."},
   {c:"Envíos", q:"¿Puedo recoger?", r:"Todavía no tenemos local. Entregamos en mano en Guadalajara sin costo si nos queda de paso; eso lo acordamos por WhatsApp."},
   {c:"Garantía", q:"¿Cómo funciona la garantía?", r:"Noventa días desde que te llega. Si una brocha suelta pelo, se afloja o raya, nos mandas una foto por WhatsApp y te enviamos el reemplazo. Sin ticket y sin devolver la vieja."},
   {c:"Garantía", q:"¿Y si no me gusta?", r:"Tienes treinta días para decirnos. Si la pieza está sin usar y en su caja, te devolvemos tu dinero completo. Si ya la usaste y no te convenció, cuéntanos por qué: casi siempre es que te tocaba otra pieza y eso lo arreglamos con un cambio."},
@@ -92,7 +93,7 @@ const CINTA = ["Cada brocha sabe su lugar","Garantía de 90 días, sin ticket","
 /* ---------- 3. UTILIDADES ---------- */
 const $  = s => document.querySelector(s);
 const $$ = s => Array.from(document.querySelectorAll(s));
-const money = n => "$" + Number(n||0).toLocaleString("es-MX",{maximumFractionDigits:0});
+const money = n => "$" + Number(n||0).toLocaleString("es-MX",{maximumFractionDigits:0}) + " MXN";
 function esc(s){ return (s ?? "").toString().replace(/[<>&"']/g, c => ({"<":"&lt;",">":"&gt;","&":"&amp;",'"':"&quot;","'":"&#39;"}[c])); }
 const sinMovimiento = matchMedia("(prefers-reduced-motion: reduce)").matches;
 /* La portada v3 trae su propio movimiento (js/motion.js). Cuando está activa,
@@ -147,7 +148,7 @@ function rostro(zona, clase = "rostro-svg"){
   </svg>`;
 }
 const objHTML = (nombre, alt = "", extra = "") =>
-  `<figure class="obj" ${extra}><span class="obj__flota"><span class="obj__in"><img src="${OBJ}/${nombre}.webp" alt="${esc(alt)}" loading="lazy"></span></span></figure>`;
+  `<figure class="obj" ${extra}><span class="obj__flota"><span class="obj__in"><img class="sombra" src="${OBJ}/${nombre}-sombra.webp" alt=""><img src="${OBJ}/${nombre}.webp" alt="${esc(alt)}" loading="lazy"></span></span></figure>`;
 
 /* Un producto del catálogo que todavía no tiene su presentación (foto, objeto
    y textos en PIEZAS/COPY) se muestra con la marca, NUNCA con la foto de otro
@@ -162,20 +163,16 @@ const marcaHTML = () => `<div class="placa__vacia"><svg viewBox="0 0 885.8 955.7
    ========================================================= */
 const APERTURA = 8.6;     // grados entre brocha y brocha
 const MEDIO = 4.5;        // el abanico se queda centrado, como el isotipo
-let abaI = 0, abaAbierto = false;
+let abaI = 0, abaAbierto = true, abaEntrada = false; // abierto de arranque: el abanico se ve aunque no corra ninguna animación
 
 function pintaAbanico(){
   $("#abaFan").innerHTML = BROCHAS.map((b,i) =>
     `<button class="aba__b" type="button" data-i="${i}" tabindex="-1" aria-label="Brocha ${b.n}, ${esc(b.nom)}">
-       <svg viewBox="0 0 80 240" aria-hidden="true"><use href="#b${b.n}"/></svg></button>`).join("");
-  $("#abaRiel").innerHTML = BROCHAS.map((b,i) =>
-    `<button type="button" role="tab" data-i="${i}" class="${i===0?"activo":""}" aria-selected="${i===0}">
-       <i></i><b class="num">${b.n}</b><span>${esc(b.corto || b.nom)}</span></button>`).join("");
+       <span class="aba__b__in"><svg viewBox="0 0 80 240" aria-hidden="true"><use href="#b${b.n}"/></svg></span></button>`).join("");
 
   $$(".aba__b").forEach(b => b.addEventListener("click", () => irABrocha(+b.dataset.i)));
-  $$("#abaRiel button").forEach(b => b.addEventListener("click", () => irABrocha(+b.dataset.i)));
-  $("#abaAnt").onclick = () => irABrocha(abaI - 1);
-  $("#abaSig").onclick = () => irABrocha(abaI + 1);
+  $("#abaAnt").onclick = () => irABrocha(abaI > 0 ? abaI - 1 : BROCHAS.length - 1);
+  $("#abaSig").onclick = () => irABrocha((abaI + 1) % BROCHAS.length);
   $("#abaAlKit").onclick = () => document.querySelector("#kit").scrollIntoView({behavior:sinMovimiento?"auto":"smooth", block:"start"});
 
   if (window.gsap) gsap.set(".aba__b", {xPercent:-50, transformOrigin:"50% 100%"});
@@ -184,11 +181,12 @@ function pintaAbanico(){
 
   // teclado
   $("#abaEsc").addEventListener("keydown", e => {
-    if (e.key === "ArrowLeft"){ e.preventDefault(); irABrocha(abaI - 1); }
-    if (e.key === "ArrowRight"){ e.preventDefault(); irABrocha(abaI + 1); }
+    if (e.key === "ArrowLeft"){ e.preventDefault(); irABrocha(abaI > 0 ? abaI - 1 : BROCHAS.length - 1); }
+    if (e.key === "ArrowRight"){ e.preventDefault(); irABrocha((abaI + 1) % BROCHAS.length); }
   });
   arrastraAbanico();
-  // red de seguridad: el abanico nunca se queda cerrado
+  inclinaBrocha();
+  // red de seguridad: la brocha nunca se queda invisible
   setTimeout(() => abreAbanico(), 2600);
   ["pointerdown","keydown"].forEach(ev => $("#abaEsc").addEventListener(ev, abreAbanico, {once:true}));
   if (sinMovimiento) abreAbanico();
@@ -196,44 +194,93 @@ function pintaAbanico(){
 
 /* El abanico no gira: conserva su forma. La brocha activa sube y se aclara. */
 function poseDe(i){
-  const ad = Math.abs(i - abaI), lim = Math.min(ad, 4);
-  return {
-    rotation: (i - MEDIO) * APERTURA,
-    y:        ad ? 14 + lim * 5 : -14,
-    scale:    ad ? 1 - lim * .035 : 1.07,
-    opacity:  ad ? .72 - lim * .07 : 1
-  };
+  return i === abaI
+    ? {rotation:0,  y:0,  scale:1,   opacity:1}
+    : {rotation:0,  y:24, scale:.965, opacity:0};
 }
-function colocaAbanico(inmediato){
-  const cerrado = !abaAbierto;
+let abaPrev = 0;
+
+/* La brocha que se va no se apaga: sale girando, como una varilla del abanico,
+   y la que entra llega desde el otro lado. Es el paso de una a otra, no un
+   cambio de opacidad. */
+function colocaAbanico(inmediato, dir){
+  dir = dir || 0;
   $$(".aba__b").forEach((el,i) => {
-    const ad = Math.abs(i - abaI);
-    const abierta = poseDe(i);
-    const est = cerrado
-      ? {rotation:(i - MEDIO) * 1.4, y:44, scale:.92, opacity:0}
-      : abierta;
-    el.style.zIndex = 20 - ad;
-    el.setAttribute("aria-current", ad === 0 ? "true" : "false");
-    if (!window.gsap || sinMovimiento || inmediato && cerrado){
+    const on = i === abaI;
+    el.style.zIndex = on ? 2 : 1;
+    el.style.pointerEvents = on ? "auto" : "none";
+    el.setAttribute("aria-current", on ? "true" : "false");
+    if (!window.gsap || sinMovimiento || inmediato){
+      const est = poseDe(i);
       el.style.transform = `translateX(-50%) rotate(${est.rotation}deg) translateY(${est.y}px) scale(${est.scale})`;
       el.style.opacity = est.opacity;
       return;
     }
-    gsap.to(el, {...est, duration: inmediato ? 0 : .85, ease:"power3.out", overwrite:"auto"});
+    if (on){
+      const desde = dir
+        ? {rotation: dir * -10, y:-30, scale:.96, opacity:0}
+        : {rotation:0, y:24, scale:.965, opacity:0};
+      gsap.fromTo(el, desde,
+        {rotation:0, y:0, scale:1, opacity:1, duration:.95, delay:dir ? .08 : 0,
+         ease:"power3.out", overwrite:"auto"});
+    } else if (i === abaPrev && dir){
+      /* la que se va sale rápido: si se queda a media opacidad se ve doble */
+      gsap.to(el, {rotation: dir * 20, x: dir * -44, y:-46, scale:.9, opacity:0,
+        duration:.32, ease:"power2.in", overwrite:"auto"});
+    } else {
+      gsap.set(el, {rotation:0, y:24, scale:.965, opacity:0, overwrite:"auto"});
+    }
   });
 }
 
+/* el barrido de luz sobre el papel: el momento que solo pasa aquí */
+function barre(){
+  const pl = $(".aba__placa"); if (!pl) return;
+  pl.classList.remove("barrido");
+  void pl.offsetWidth;
+  pl.classList.add("barrido");
+}
+
+/* la brocha responde al puntero: se inclina un poco y su sombra la sigue */
+function inclinaBrocha(){
+  const esc = $("#abaEsc"); if (!esc) return;
+  const piso = $(".aba__piso");
+  const mueve = e => {
+    const r = esc.getBoundingClientRect();
+    if (!r.width) return;
+    const x = (e.clientX - r.left) / r.width - .5;
+    const y = (e.clientY - r.top) / r.height - .5;
+    const el = $$(".aba__b")[abaI]; if (!el) return;
+    el.style.setProperty("--ty", (x * 15).toFixed(2) + "deg");
+    el.style.setProperty("--tx", (-y * 11).toFixed(2) + "deg");
+    if (piso) piso.style.transform = `translateX(calc(-50% + ${(x * -22).toFixed(1)}px)) scaleX(${(1 - Math.abs(x) * .14).toFixed(3)})`;
+  };
+  const suelta = () => {
+    const el = $$(".aba__b")[abaI];
+    if (el){ el.style.setProperty("--ty","0deg"); el.style.setProperty("--tx","0deg"); }
+    if (piso) piso.style.transform = "translateX(-50%) scaleX(1)";
+  };
+  esc.addEventListener("pointermove", mueve);
+  esc.addEventListener("pointerleave", suelta);
+  esc.addEventListener("pointerup", suelta);
+}
+
 function abreAbanico(){
-  if (abaAbierto) return;
-  abaAbierto = true;
+  /* La brocha ya está puesta y visible desde que se pinta. Esto solo añade
+     la entrada: sube un poco. Si no corre, no se pierde nada. */
+  if (abaEntrada) return;
+  abaEntrada = true;
   if (!window.gsap || sinMovimiento){ colocaAbanico(true); return; }
-  $$(".aba__b").forEach((el,i) => {
-    gsap.to(el, {...poseDe(i), duration:1.15, ease:"power3.out", delay: Math.abs(i - MEDIO) * .05});
-  });
+  const el = $$(".aba__b")[abaI];
+  if (!el) return;
+  gsap.fromTo(el, {y:30, opacity:0, scale:.98},
+    {y:0, opacity:1, scale:1, duration:1.05, ease:"power3.out", overwrite:"auto"});
 }
 
 function pintaFichaBrocha(inmediato){
   const b = BROCHAS[abaI];
+  const sig = BROCHAS[(abaI + 1) % BROCHAS.length];
+  $("#abaSigNom").textContent = sig.corto || sig.nom;
   $("#abaNum").textContent = b.n;
   $("#abaZona").textContent = b.zona;
   $("#abaNombre").textContent = b.nom;
@@ -244,19 +291,24 @@ function pintaFichaBrocha(inmediato){
     gsap.fromTo("#abaZona, #abaNombre, #abaDesc, #abaTip",
       {y:14, opacity:0}, {y:0, opacity:1, duration:.6, ease:"power3.out", stagger:.05, overwrite:true});
     gsap.fromTo("#abaNum", {y:12}, {y:0, duration:.5, ease:"power2.out", overwrite:true});
+    /* la cara dice dónde va: la zona se marca creciendo, y la cara se endereza */
+    const zs = $$("#abaRostro .z.on");
+    if (zs.length) gsap.fromTo(zs, {scale:.55, transformOrigin:"50% 50%"},
+      {scale:1, duration:.75, ease:"power3.out", stagger:.03, overwrite:"auto"});
+    gsap.fromTo("#abaRostro svg", {rotate:-2.4, transformOrigin:"50% 60%"},
+      {rotate:0, duration:.9, ease:"power3.out", overwrite:"auto"});
   }
 }
 
 function irABrocha(i){
   i = Math.max(0, Math.min(BROCHAS.length - 1, i));
   if (i === abaI) return;
+  abaPrev = abaI;
+  const dir = i > abaI ? 1 : -1;
   abaI = i;
-  $$("#abaRiel button").forEach(b => {
-    const on = +b.dataset.i === i;
-    b.classList.toggle("activo", on); b.setAttribute("aria-selected", on);
-  });
-  colocaAbanico(false);
+  colocaAbanico(false, dir);
   pintaFichaBrocha(false);
+  barre();
 }
 
 /* arrastrar el abanico como se abre un abanico de verdad */
@@ -272,7 +324,7 @@ function arrastraAbanico(){
     if (x0 === null) return;
     const dx = e.clientX - x0;
     if (Math.abs(dx) > 6) movido = true;
-    const paso = Math.round(-dx / 46);
+    const paso = Math.round(-dx / 70);
     const destino = Math.max(0, Math.min(BROCHAS.length - 1, base + paso));
     if (destino !== abaI) irABrocha(destino);
   });
@@ -319,14 +371,15 @@ function placa(p){
       </div>`;
   return `<article class="placa placa-p placa--${z ? z.placa : "hueso"}${vivo ? "" : " placa--pronto"}" data-sku="${esc(p.sku)}" ${z && z.grande ? 'data-grande' : ''}>
     <div class="placa__cab">
-      <span class="placa__no num">N° ${NUM[p.sku] || "—"}</span>${sello}
+      <span class="placa__no num">N° ${NUM[p.sku] || "—"}</span>
     </div>
     ${escena}
     <div class="placa__txt">
       <div>
         ${rotulo}
         ${sub ? `<p class="sub">${esc(sub)}</p>` : ""}
-        <span class="precio">${money(p.precio)}<span>MXN</span></span>
+        <span class="precio">${money(p.precio)}</span>
+        ${sello}
         ${vivo ? accion : ""}
       </div>
       ${vivo ? "" : accion}
@@ -366,6 +419,11 @@ async function cargar(){
   PROD = data.filter(p => p.activo !== false);
   const pos = s => { const i = ORDEN.indexOf(s); return i < 0 ? 99 : i; };
   lista.innerHTML = [...data].sort((a,b) => pos(a.sku) - pos(b.sku)).map(placa).join("");
+  /* Con una o dos piezas la retícula de tres columnas dejaba un hueco a la
+     derecha. La clase la fija el número real de tarjetas que se pintaron. */
+  const n = lista.children.length;
+  lista.classList.toggle("placas--2", n === 2);
+  lista.classList.toggle("placas--1", n === 1);
 
   $$(".mas[data-sku]").forEach(b => b.onclick = () => agrega(b.dataset.sku, b));
   $$("[data-ficha]").forEach(b => b.onclick = () => abreFicha(b.dataset.ficha));
@@ -379,7 +437,8 @@ async function cargar(){
   pinta();
   revela(lista);
   if (window.gsap && !sinMovimiento){
-    gsap.from(".placa-p", {y:40, opacity:0, duration:1, ease:"power3.out", stagger:.08, scrollTrigger:{trigger:lista, start:"top 82%", once:true}});
+    /* nada visible puede depender de que una animación corra: solo sube, la opacidad no se toca */
+    gsap.from(".placa-p", {y:40, duration:1, ease:"power3.out", stagger:.08, scrollTrigger:{trigger:lista, start:"top 82%", once:true}});
   }
 }
 
@@ -849,7 +908,7 @@ const cierraAyuda = () => cierraCapa($("#ayuda"), "abierta");
 /* ---------- preguntas ---------- */
 function pintaFaq(){
   const cats = ["Todo", ...new Set(FAQ.map(f => f.c))];
-  $("#faqFiltros").innerHTML = cats.map((c,i) =>
+  if ($("#faqFiltros")) $("#faqFiltros").innerHTML = cats.map((c,i) =>
     `<button type="button" role="tab" data-c="${esc(c)}" class="${i===0?"activo":""}" aria-selected="${i===0}">${esc(c)}</button>`).join("");
   $("#preg").innerHTML = FAQ.map((f,i) =>
     `<details data-c="${esc(f.c)}"><summary><span class="qn num">${String(i+1).padStart(2,"0")}</span><span>${esc(f.q)}</span>
@@ -944,9 +1003,9 @@ function animaciones(){
   const tl = gsap.timeline({defaults:{ease:"power3.out"}});
   if (telon && !yaVisto){
     try { sessionStorage.setItem("nixa.telon", "1"); } catch {}
-    tl.to(telon.querySelector("svg"), {opacity:1, duration:.5, ease:"power1.inOut"})
-      .to(telon.querySelector("svg"), {scale:1.15, opacity:0, duration:.55, ease:"power2.in"}, "+=.25")
-      .to(telon, {yPercent:-100, duration:.9, ease:"power4.inOut"}, "-=.3")
+    tl.to(telon.querySelector("svg"), {opacity:1, duration:.32, ease:"power1.out"})
+      .to(telon.querySelector("svg"), {scale:1.12, opacity:0, duration:.4, ease:"power2.in"}, "+=.18")
+      .to(telon, {yPercent:-100, duration:.7, ease:"power4.inOut"}, "-=.22")
       .set(telon, {display:"none"});
   } else if (telon){ telon.style.display = "none"; }
 
@@ -1120,7 +1179,8 @@ let tic = false;
    vuelve a medir al cambiar de tamaño la ventana. */
 const elTop = $("#top"), elPie = $(".pie"), elProg = $("#progreso"),
       elAyuda = $("#btnAyuda"), elBarra = $("#barraMov"), elPortada = $(".portada");
-const oscuras = $$(".noche,.pie");
+/* la página entera es crema: ya no hay secciones oscuras bajo la cabecera */
+const oscuras = [];
 let altoPortada = 0, altoTop = 84, largoScroll = 1, esNoche = false;
 function mide(){
   altoPortada = elPortada.offsetHeight;
