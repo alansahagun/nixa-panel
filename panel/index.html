@@ -449,6 +449,15 @@ section{padding:0 0 32px}
 .toast .marca{width:16px;height:auto;color:var(--rosa);flex:none;stroke-width:3}
 .toast.on{opacity:1;transform:none}
 
+/* confirmación dentro de la página (el confirm() del navegador se descarta solo) */
+.confirma{position:fixed;inset:0;z-index:70;background:rgba(42,24,17,.55);display:grid;place-items:center;padding:calc(20px + env(safe-area-inset-top)) var(--pad) calc(20px + env(safe-area-inset-bottom));opacity:0;visibility:hidden;transition:opacity var(--t),visibility 0s var(--t)}
+.confirma.on{opacity:1;visibility:visible;transition:opacity var(--t)}
+.confirma-caja{width:min(460px,100%);background:var(--crema2);border-radius:var(--r2);box-shadow:var(--sombra2);padding:22px 20px 16px;display:grid;gap:10px}
+.confirma-caja h3{font-size:17px;color:var(--cocoa)}
+.confirma-caja p{margin:0;font:400 14px/1.5 var(--sans);color:var(--cocoa2);white-space:pre-line}
+.confirma-acc{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap;margin-top:8px}
+.confirma-acc .btn{flex:1 1 auto;min-width:132px}
+
 /* visor de fotos: en vez de irse a otra pestaña, se queda en casa */
 .lightbox{position:fixed;inset:0;z-index:60;background:rgba(42,24,17,.86);display:grid;place-items:center;padding:calc(20px + env(safe-area-inset-top)) var(--pad) calc(20px + env(safe-area-inset-bottom));opacity:0;visibility:hidden;transition:opacity .2s,visibility 0s .2s}
 .lightbox.on{opacity:1;visibility:visible;transition:opacity .2s}
@@ -936,6 +945,17 @@ section{padding:0 0 32px}
   </div>
 </div>
 
+<div class="confirma" id="dlgConfirma" aria-hidden="true">
+  <div class="confirma-caja" role="dialog" aria-modal="true" aria-labelledby="dlgConfirmaTit" aria-describedby="dlgConfirmaTxt">
+    <h3 id="dlgConfirmaTit">Confirmar</h3>
+    <p id="dlgConfirmaTxt"></p>
+    <div class="confirma-acc">
+      <button class="btn linea" type="button" id="dlgConfirmaNo">Cancelar</button>
+      <button class="btn" type="button" id="dlgConfirmaSi">Sí, continuar</button>
+    </div>
+  </div>
+</div>
+
 <div class="toast" id="toast" role="status" aria-live="polite"><svg class="marca ilu" viewBox="0 0 100 100" aria-hidden="true"><use href="#abanico"/></svg><span id="toastTxt"></span></div>
 
 <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Foto ampliada">
@@ -945,7 +965,7 @@ section{padding:0 0 32px}
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 <script>if (/[?&]prueba=1/.test(location.search)) { document.write('<script src="prueba.js"><\/script>'); }</script>
-<script src="app.js?v=20261216-entrega"></script>
+<script src="app.js?v=20261216-confirma"></script>
 <script src="puerta.js?v=20261216-entrega"></script>
 </body>
 </html>

@@ -68,6 +68,44 @@ async function firmaFotos(cont) {
 }
 
 function toast(t) { const x = $('#toast'); $('#toastTxt').textContent = t; x.classList.add('on'); clearTimeout(x._t); x._t = setTimeout(() => x.classList.remove('on'), 2400); }
+
+/* Confirmación dentro de la página.
+   El confirm() del navegador se puede descartar solo (modo "no molestar", ventanas
+   automáticas) y entonces la acción se caía sin decir nada: parecía que el panel no
+   guardaba. Este diálogo vive en la página, así que siempre se ve y espera respuesta.
+   Se le pasa el mismo texto de antes: si trae un renglón en blanco, lo primero es el
+   título y lo demás el cuerpo. */
+function confirma(texto) {
+  const caja = $('#dlgConfirma');
+  if (!caja) return Promise.resolve(window.confirm(String(texto || '¿Seguir?')));
+  const t = String(texto || '¿Seguir?');
+  const corte = t.indexOf('\n\n');
+  $('#dlgConfirmaTit').textContent = corte > 0 ? t.slice(0, corte) : 'Confirmar';
+  $('#dlgConfirmaTxt').textContent = corte > 0 ? t.slice(corte + 2) : t;
+  const si = $('#dlgConfirmaSi'), no = $('#dlgConfirmaNo');
+  return new Promise(resolve => {
+    let listo = false;
+    const tecla = e => {
+      if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); cierra(false); }
+      else if (e.key === 'Enter' && document.activeElement !== no) { e.preventDefault(); cierra(true); }
+    };
+    const cierra = valor => {
+      if (listo) return;
+      listo = true;
+      document.removeEventListener('keydown', tecla, true);
+      caja.classList.remove('on');
+      caja.setAttribute('aria-hidden', 'true');
+      si.onclick = no.onclick = null;
+      resolve(valor);
+    };
+    si.onclick = () => cierra(true);
+    no.onclick = () => cierra(false);
+    caja.setAttribute('aria-hidden', 'false');
+    caja.classList.add('on');
+    document.addEventListener('keydown', tecla, true);
+    setTimeout(() => { try { no.focus({ preventScroll: true }); } catch (e) { no.focus(); } }, 40);
+  });
+}
 const msg = (sel, texto, cls = '') => { const m = $(sel); m.className = 'msg ' + cls; m.textContent = texto; };
 const anota = texto => sb.from('bitacora').insert({ autor: YO, texto, origen: 'panel' });
 
@@ -130,8 +168,8 @@ function buildNav() {
   const h = location.hash.replace('#', '');
   irA((LEGADO[h] || h) in CARGA ? (LEGADO[h] || h) : 'hoy');
 }
-function irA(k) {
-  if (k !== vista && !permiteSalirProd()) return;
+async function irA(k) {
+  if (k !== vista && !(await permiteSalirProd())) return;
   if (k !== vista && !$('#prodForm').classList.contains('hide')) cancelaProd(true);
   vista = k;
   const i = VISTAS.findIndex(v => v[0] === k), enBarra = VISTAS[i][3];
@@ -214,13 +252,13 @@ let prodInicial = '';
 let prodGuardando = false;
 const estadoProd = () => ['#pfSku','#pfNombre','#pfPrecio','#pfCosto'].map(s => $(s).value).concat($('#pfActivo').checked).join('\u0000');
 const prodSucio = () => !$('#prodForm').classList.contains('hide') && estadoProd() !== prodInicial;
-const permiteSalirProd = () => {
+const permiteSalirProd = async () => {
   if (prodGuardando) { msg('#pfmsg', 'Espera a que termine el guardado antes de salir o abrir otro producto.'); return false; }
-  return !prodSucio() || confirm('Hay cambios sin guardar en el producto. ¿Descartarlos?');
+  return !prodSucio() || await confirma('Hay cambios sin guardar\n\nEl producto que estabas editando tiene cambios que no se han guardado. ¿Descartarlos?');
 };
 window.addEventListener('beforeunload', e => { if (prodGuardando || prodSucio()) { e.preventDefault(); e.returnValue = ''; } });
-function editaProd(p) {
-  if (!permiteSalirProd()) return;
+async function editaProd(p) {
+  if (!(await permiteSalirProd())) return;
   prodEditando = p;
   const b = $('#prodForm');
   b.classList.remove('hide');
@@ -272,10 +310,10 @@ async function guardaProd() {
       if (p.activo && !activo) {
         const piezas = (D.inv.find(x => x.sku === p.sku) || {}).cantidad || 0;
         const aviso = piezas > 0 ? `\n\nOjo: todavía hay ${piezas} ${plural(piezas, 'pieza', 'piezas')} en casa; seguirán en «Piezas en casa» hasta agotarse.` : '';
-        if (!confirm(`¿Pausar ${nombreCorto(p.sku)}?\n\nDeja de verse en la tienda y en los selectores, pero su historial (ventas, compras, inventario) se conserva.${aviso}`)) { btn.disabled = false; btn.textContent = 'Guardar producto'; return; }
+        if (!(await confirma(`¿Pausar ${nombreCorto(p.sku)}?\n\nDeja de verse en la tienda y en los selectores, pero su historial (ventas, compras, inventario) se conserva.${aviso}`))) { btn.disabled = false; btn.textContent = 'Guardar producto'; return; }
       }
-      if (!p.activo && activo && !confirm(`¿Activar ${nombreCorto(p.sku)}?\n\nSe PUBLICA en la tienda en cuanto guardes. Si todavía no tiene foto y textos propios, saldrá con la marca NIXA y «Foto próximamente».`)) { btn.disabled = false; btn.textContent = 'Guardar producto'; return; }
-      if (p.activo && Number(p.precio) !== precio && !confirm(`El precio nuevo (${moneyC(precio)}) se ve en la tienda en cuanto guardes. ¿Cambiarlo?`)) { btn.disabled = false; btn.textContent = 'Guardar producto'; return; }
+      if (!p.activo && activo && !(await confirma(`¿Activar ${nombreCorto(p.sku)}?\n\nSe PUBLICA en la tienda en cuanto guardes. Si todavía no tiene foto y textos propios, saldrá con la marca NIXA y «Foto próximamente».`))) { btn.disabled = false; btn.textContent = 'Guardar producto'; return; }
+      if (p.activo && Number(p.precio) !== precio && !(await confirma(`El precio nuevo (${moneyC(precio)}) se ve en la tienda en cuanto guardes. ¿Cambiarlo?`))) { btn.disabled = false; btn.textContent = 'Guardar producto'; return; }
       if (p.nombre === nombre && Number(p.precio) === precio && Number(p.costo || 0) === costo && !!p.activo === activo) {
         toast('Sin cambios'); cancelaProd(true); return;
       }
@@ -297,7 +335,7 @@ async function guardaProd() {
       if (!sku) sku = sugiereSku(nombre);
       if (!/^[A-Z0-9]{2,12}$/.test(sku)) return saleMal('El SKU necesita de 2 a 12 letras o números, sin espacios.');
       if (productosTodos.some(p => p.sku === sku)) return saleMal(`El SKU ${sku} ya existe; ponle otro.`);
-      if (activo && !confirm(`¿Crearlo ACTIVO?\n\nSe publica en la tienda en cuanto guardes, con la marca NIXA y «Foto próximamente» hasta que tenga foto y textos. Si aún no lo quieren visible, desmarca «Activo» y queda como borrador.`)) { btn.disabled = false; btn.textContent = 'Guardar producto'; return; }
+      if (activo && !(await confirma(`¿Crearlo ACTIVO?\n\nSe publica en la tienda en cuanto guardes, con la marca NIXA y «Foto próximamente» hasta que tenga foto y textos. Si aún no lo quieren visible, desmarca «Activo» y queda como borrador.`))) { btn.disabled = false; btn.textContent = 'Guardar producto'; return; }
       const { error } = await sb.from('productos').insert({ sku, nombre, precio, costo, activo });
       if (error) return saleMal('No se guardó: ' + error.message);
       const notaOk = await anotaSinRomper(`Catálogo · producto nuevo ${sku}: «${nombre}», ${moneyC(precio)}${costo ? ` (costo ${moneyC(costo)})` : ''}${activo ? '' : ' (borrador, sin publicar)'}.`);
@@ -315,7 +353,7 @@ async function guardaProd() {
   cancelaProd(true);
   await cargarProductos(); cargarInv(); cargarBitacora(); recalcula();
 }
-function cancelaProd(forzar = false) { if (!forzar && !permiteSalirProd()) return; prodEditando = null; prodInicial = ''; $('#prodForm').classList.add('hide'); msg('#pfmsg', ''); }
+async function cancelaProd(forzar = false) { if (!forzar && !(await permiteSalirProd())) return; prodEditando = null; prodInicial = ''; $('#prodForm').classList.add('hide'); msg('#pfmsg', ''); }
 $('#btnProdGuardar').onclick = guardaProd;
 $('#btnProdCancelar').onclick = () => cancelaProd();
 $('#pfNombre').addEventListener('input', () => { if (!prodEditando) $('#pfSku').placeholder = sugiereSku($('#pfNombre').value); });
@@ -543,7 +581,7 @@ async function cargarCaja() {
     r.querySelector('[data-a=corregir]').onclick = () => corrigeCaja(k);
     const bb = r.querySelector('[data-a=borrar]');
     bb.onclick = async () => {
-      if (!confirm(`¿Borrar este movimiento?\n\n${fraseCaja(k)}\n\nQueda anotado en la bitácora quién lo borró.`)) return;
+      if (!(await confirma(`¿Borrar este movimiento?\n\n${fraseCaja(k)}\n\nQueda anotado en la bitácora quién lo borró.`))) return;
       bb.disabled = true;
       const { error } = await sb.from('caja').delete().eq('id', k.id);
       if (error) { bb.disabled = false; return toast('No se pudo borrar, intenta de nuevo'); }
@@ -810,7 +848,7 @@ async function cargarPedidos() {
     </div></div>`);
     const bc = r.querySelector('[data-a=cancelar]');
     if (bc) bc.onclick = async () => {
-      if (!confirm(`¿Cancelar el pedido de ${p.comprador || p.canal || 'sin nombre'} por ${money(p.total)}?\n\nSirve para pedidos de prueba o que el cliente ya no quiso. Queda en la bitácora.`)) return;
+      if (!(await confirma(`¿Cancelar el pedido de ${p.comprador || p.canal || 'sin nombre'} por ${money(p.total)}?\n\nSirve para pedidos de prueba o que el cliente ya no quiso. Queda en la bitácora.`))) return;
       bc.disabled = true;
       const { error } = await sb.from('pedidos').update({ estado: 'cancelado' }).eq('id', p.id);
       if (error) { bc.disabled = false; return toast('No se pudo cancelar, intenta de nuevo'); }
@@ -861,7 +899,7 @@ async function cargarMensajes() {
     };
     const bBorrar = r.querySelector('[data-accion=borrar]');
     if (bBorrar) bBorrar.onclick = async () => {
-      if (!confirm('¿Borrar este mensaje? No se puede deshacer.')) return;
+      if (!(await confirma('¿Borrar este mensaje?\n\nNo se puede deshacer.'))) return;
       bBorrar.disabled = true;
       try {
         const ruta = rutaFoto(m.foto_url);
@@ -1053,7 +1091,7 @@ function filaProv(p) {
     </div></div>`);
   const on = (a, f) => { const b = r.querySelector(`[data-a=${a}]`); if (b) b.onclick = f; };
   on('avanza', () => cambiaEtapa(p, sig));
-  on('descartar', () => { if (confirm(`¿Descartar a ${p.nombre}?\n\nSe queda guardado en «Descartados» por si cambia algo.`)) cambiaEtapa(p, 'descartado'); });
+  on('descartar', async () => { if (await confirma(`¿Descartar a ${p.nombre}?\n\nSe queda guardado en «Descartados» por si cambia algo.`)) cambiaEtapa(p, 'descartado'); });
   on('reactivar', () => cambiaEtapa(p, 'por_contactar'));
   on('notas', () => { const n = r.querySelector('.notas'); n.classList.toggle('hide'); r.querySelector('[data-a=notas]').textContent = n.classList.contains('hide') ? 'Ver notas' : 'Ocultar notas'; });
   on('editar', () => editaProv(p));
@@ -1074,7 +1112,7 @@ async function cambiaEtapa(p, nueva) {
   const cambios = { etapa: nueva, actualizado: new Date().toISOString() };
   if (nueva === 'muestra_pedida' && !p.muestra_pedida) cambios.muestra_pedida = hoyISO();
   if (nueva === 'muestra_en_casa' && !p.muestra_llego) cambios.muestra_llego = hoyISO();
-  if (nueva === 'elegido' && !confirm(`¿Elegir a ${p.nombre}${p.para ? ' para ' + nombresPara(p.para) : ''}?`)) return;
+  if (nueva === 'elegido' && !(await confirma(`¿Elegir a ${p.nombre}${p.para ? ' para ' + nombresPara(p.para) : ''}?`))) return;
   const { error } = await sb.from('proveedores').update(cambios).eq('id', p.id);
   if (error) return toast('No se guardó: ' + error.message);
   await anota(`Proveedores · ${p.nombre}: ${ETAPA_TXT[p.etapa] || p.etapa} → ${ETAPA_TXT[nueva]}`);
@@ -1090,7 +1128,7 @@ async function ofreceCosto(p) {
   if (c.v == null || !prod) return;
   const nuevo = Math.round(c.v * 100) / 100;
   if (Math.abs(nuevo - Number(prod.costo || 0)) < 0.5) return;
-  if (!confirm(`¿Usar ${moneyC(nuevo)} como costo del ${nombreCorto(sku)}?\n\nHoy dice ${moneyC(prod.costo)}.${c.estimado ? ' Ojo: es un estimado; cámbialo cuando tengan la cotización final.' : ''}`)) return;
+  if (!(await confirma(`¿Usar ${moneyC(nuevo)} como costo del ${nombreCorto(sku)}?\n\nHoy dice ${moneyC(prod.costo)}.${c.estimado ? ' Ojo: es un estimado; cámbialo cuando tengan la cotización final.' : ''}`))) return;
   const { error } = await sb.from('productos').update({ costo: nuevo }).eq('sku', sku);
   if (error) return toast('No se actualizó el costo: ' + error.message);
   await anota(`Catálogo · el costo de ${nombreCorto(sku)} pasó de ${moneyC(prod.costo)} a ${moneyC(nuevo)} (proveedor elegido: ${p.nombre}).`);
