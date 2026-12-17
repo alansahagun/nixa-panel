@@ -1,0 +1,273 @@
+/* =====================================================================
+   NIXA · PORTADA v3 "el abanico abierto"
+   ---------------------------------------------------------------------
+   Se carga después de tienda.css, tipo.css y motion.css.
+
+   Composición en tres zonas, medidas sobre el alto real del hero:
+     · riel  ·  rótulo vertical en el margen izquierdo (solo escritorio)
+     · texto ·  columna izquierda al 52% del ancho, arrancando al 24% del
+                alto. Antes: 43% de ancho y arranque al 36%.
+     · objeto ·  abanico de las diez brochas, 48% del alto del hero
+                (antes el objeto ocupaba 12.7%), sangrando por el borde
+                derecho.
+
+   Contraste por construcción: el texto nunca se apoya en el objeto. La
+   luz vive detrás del abanico, a la derecha, y el tercio izquierdo lleva
+   un velo opaco de laca. Cualquier render que llegue después entra en
+   .portada__objeto, que está recortado (overflow:hidden) y no puede
+   pintar sobre la columna de texto.
+   ===================================================================== */
+
+/* ---------- el campo ---------- */
+.portada{
+  position:relative;
+  display:grid;
+  grid-template-rows:1fr auto;
+  grid-template-columns:minmax(0,1fr);   /* columna definida: los % de dentro resuelven */
+  min-height:calc(100svh - var(--alto-cab,122px));
+  padding:0;
+  background:var(--noche);
+  color:var(--marfil-noche);
+  --acento:#E9CDC3;
+  --foco:#E8CCC2;
+  overflow:clip;
+  isolation:isolate;
+}
+.portada__fondo{
+  position:absolute;inset:0;z-index:0;pointer-events:none;
+  background:
+    radial-gradient(64% 66% at 76% 50%,rgba(207,165,155,.28),rgba(207,165,155,0) 70%),
+    linear-gradient(180deg,#2E161A 0%,#2A1417 46%,#241114 100%);
+}
+/* el velo que garantiza el contraste: opaco donde hay texto, se abre a la derecha */
+.portada__fondo::after{
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(90deg,var(--noche) 0%,var(--noche) 44%,rgba(42,20,23,.72) 58%,rgba(42,20,23,0) 78%);
+}
+
+/* ---------- riel vertical ---------- */
+.portada__riel{
+  position:absolute;left:18px;top:50%;z-index:2;
+  writing-mode:vertical-rl;transform:translateY(-50%) rotate(180deg);
+  font-family:var(--ff-text);font-size:var(--micro);font-weight:var(--w-rotulo);
+  letter-spacing:var(--tr-micro);text-transform:uppercase;color:rgba(241,228,220,.42);
+  white-space:nowrap;pointer-events:none;
+}
+
+/* ---------- rejilla ---------- */
+.portada__w{
+  position:relative;z-index:1;
+  width:min(var(--w),100% - var(--pad)*2);
+  margin-inline:auto;
+  display:grid;
+  grid-template-columns:minmax(0,1fr);
+  align-content:start;
+}
+
+/* ---------- texto ---------- */
+.portada__txt{
+  display:flex;flex-direction:column;align-items:flex-start;
+  gap:clamp(12px,1.9vh,18px);
+  max-width:min(680px,100%);
+  padding-block:clamp(36px,15svh,130px) clamp(20px,3vh,32px);
+}
+.portada__antetitulo{
+  display:inline-flex;align-items:center;gap:12px;
+  color:#F1E4DC;margin:0;            /* 13.5:1 sobre el lacón */
+}
+.portada__antetitulo::before{content:"";width:26px;height:1px;background:var(--acento);opacity:1;flex:0 0 auto}
+
+.portada h1{
+  color:var(--marfil-noche);
+  font-size:var(--d1);
+  font-weight:var(--w-display);
+  line-height:var(--lh-d1);
+  letter-spacing:var(--tr-d1);
+  font-variation-settings:var(--vs-d1);
+  margin:0;
+  max-width:12ch;
+}
+.portada h1 em{color:var(--acento)}
+
+.portada__lede{
+  color:#E4D2C9;               /* 8.6:1 sobre #2A1417, medido en píxeles */
+  max-width:34ch;
+  margin:0;
+}
+
+/* acciones */
+.portada__acciones{
+  display:flex;flex-wrap:wrap;align-items:center;gap:14px 26px;
+  margin-top:clamp(6px,1.4vh,14px);
+}
+.portada .btn--rosa{background:var(--rosa);color:var(--tinta);border-radius:var(--r-pill)}
+.portada .btn--rosa::before{background:var(--marfil-noche)}
+.portada .btn--rosa:hover{color:var(--tinta)}
+.portada .link--claro{color:var(--marfil-noche);border-bottom:0;padding-bottom:0;min-height:44px;align-items:center}
+.portada .link--claro::before{content:"";position:absolute;left:0;right:0;bottom:9px;height:1px;
+  background:currentColor;opacity:.45;transition:opacity var(--m-2) var(--e-salida)}
+.portada .link--claro:hover{color:var(--rosa)}
+.portada .link--claro:hover::before{opacity:1}
+
+/* precio: una línea, sin caja. El número manda. */
+.portada__precio{
+  display:flex;align-items:baseline;flex-wrap:wrap;gap:6px 14px;
+  margin-top:clamp(4px,1.2vh,12px);
+  padding-top:clamp(12px,2vh,18px);
+  border-top:1px solid rgba(241,228,220,.16);
+  width:100%;
+}
+.portada__precio-nom{
+  font-family:var(--ff-text);font-size:var(--micro);font-weight:var(--w-rotulo);
+  letter-spacing:var(--tr-micro);text-transform:uppercase;color:rgba(241,228,220,.72);
+}
+.portada__precio b{
+  font-family:var(--ff-display);font-variation-settings:var(--vs-num);
+  font-size:var(--d3);font-weight:var(--w-titulo);line-height:1;
+  color:var(--marfil-noche);font-variant-numeric:tabular-nums lining-nums;
+}
+.portada__precio-nota{
+  font-family:var(--ff-text);font-size:var(--micro);font-weight:var(--w-ui);
+  letter-spacing:.04em;color:#EDD9D0;margin-left:auto;
+}
+
+/* ---------- la escena ---------- */
+.portada__escena{
+  position:relative;
+  min-height:clamp(240px,34svh,320px);
+  display:block;
+}
+.portada__objeto{
+  position:absolute;right:-14%;top:50%;translate:0 -50%;
+  height:34svh;width:auto;
+  overflow:hidden;                    /* el render nunca sale de su caja */
+  will-change:transform,opacity;
+}
+.portada__fan{
+  display:block;width:auto;height:100%;overflow:visible;
+  filter:drop-shadow(0 26px 34px rgba(0,0,0,.42));
+}
+/* pie del objeto: etiqueta de lámina arriba a la derecha, alineada con el
+   antetítulo. Abajo chocaba con la base del abanico. */
+.portada__pie{
+  position:absolute;right:0;top:0;
+  display:inline-flex;align-items:center;gap:10px;
+  color:rgba(241,228,220,.62);
+  margin:0;text-align:right;white-space:nowrap;
+}
+.portada__pie::after{content:"";width:26px;height:1px;background:currentColor;opacity:.6;flex:0 0 auto}
+
+/* ---------- las tres promesas ---------- */
+.portada__confia{
+  position:relative;z-index:2;
+  display:flex;flex-wrap:wrap;gap:10px 34px;align-items:center;
+  width:min(var(--w),100% - var(--pad)*2);
+  margin:0 auto;
+  padding-block:18px 22px;
+  border-top:1px solid rgba(241,228,220,.16);
+  color:rgba(241,228,220,.78);
+  list-style:none;
+}
+.portada__confia li{display:inline-flex;align-items:center;gap:10px}
+.portada__confia .num{color:var(--rosa);font-size:var(--micro);font-weight:var(--w-ui);letter-spacing:.08em}
+.portada__confia .cue{margin-left:auto;color:var(--rosa)}
+.portada__confia .cue i{width:1px;height:20px;background:currentColor;display:block;animation:cae 2.4s var(--e-suave) infinite}
+
+/* ---------- abanico: geometría y movimiento ---------- */
+.portada__fan .br{
+  transform-box:view-box;
+  transform-origin:500px 790px;
+  transform:rotate(calc(var(--a) * 1deg));      /* por defecto: abierto, sin JS también */
+  transition:transform var(--m-4) var(--e-salida);
+  transition-delay:calc(var(--i) * var(--stg,40ms));
+}
+/* con JS, el abanico nace cerrado y se abre: eso es la entrada */
+.nx-js .portada__fan:not(.abierto) .br{transform:rotate(0deg)}
+.nx-js .portada__fan.abierto .br{transform:rotate(calc((var(--a) + var(--abre,0)) * 1deg))}
+/* el abanico respira; el contenedor de arriba es quien sigue al scroll */
+.portada__objeto .portada__fan{
+  animation:nx-respira var(--m-6) var(--e-suave) infinite alternate;
+}
+@keyframes nx-respira{
+  from{transform:translateY(0) rotate(0deg)}
+  to{transform:translateY(-6px) rotate(.5deg)}
+}
+/* el foco del suelo: le da peso al objeto */
+.portada__piso{
+  position:absolute;left:50%;bottom:6%;translate:-50% 0;
+  width:64%;height:16px;border-radius:50%;
+  background:radial-gradient(50% 50% at 50% 50%,rgba(0,0,0,.55),rgba(0,0,0,0) 70%);
+  filter:blur(2px);pointer-events:none;
+}
+
+/* ---------- entrada: cada pieza, su tiempo ---------- */
+.nx-js .portada [data-nx]{opacity:0;transform:translateY(var(--p-3))}
+.nx-js .portada.nx-listo [data-nx]{
+  opacity:1;transform:none;
+  transition:opacity var(--m-3) var(--e-salida) var(--nx-d,0ms),
+             transform var(--m-3) var(--e-salida) var(--nx-d,0ms);
+}
+.nx-js .portada [data-nx="escena"]{transform:translateY(var(--p-4)) scale(.97)}
+.nx-js .portada.nx-listo [data-nx="escena"]{
+  opacity:1;transform:none;
+  transition:opacity var(--m-4) var(--e-salida) 240ms,
+             transform var(--m-4) var(--e-salida) 240ms;
+}
+/* el titular entra por líneas, con máscara */
+.nx-js .portada h1 .l{display:block;overflow:hidden}
+.nx-js .portada h1 .l > span{display:block;transform:translateY(102%)}
+.nx-js .portada.nx-listo h1 .l > span{
+  transform:none;
+  transition:transform var(--m-4) var(--e-salida) var(--nx-d,0ms);
+}
+
+/* ---------- escritorio ---------- */
+@media (min-width:1024px){
+  .portada__w{
+    grid-template-columns:minmax(0,58%) minmax(0,42%);
+    align-items:stretch;
+    min-height:calc(100svh - var(--alto-cab,122px) - 74px);   /* hero menos la banda de promesas */
+  }
+  .portada__txt{padding-block:clamp(40px,20.8svh,200px) clamp(12px,1.5vh,18px);max-width:min(720px,100%);align-self:start;padding-bottom:8px}
+  .portada__escena{min-height:0;align-self:stretch}
+  .portada__objeto{right:-8%;height:64%;top:auto;bottom:1%;translate:0 0}
+  .portada__pie{top:calc(20.8svh - 2px)}
+}
+
+/* ---------- pantallas bajas (portátil de 800 px de alto) ----------
+   El titular baja de cuerpo para que la fila de precio y la banda de
+   promesas quepan sin scroll. La escala sigue siendo la misma: solo
+   cambia el extremo superior de la pista de display. */
+@media (min-width:1024px) and (max-height:820px){
+  .portada h1{font-size:clamp(2.5rem, 5.2vw, 4.75rem)}
+  .portada__txt{padding-block:clamp(30px,13svh,110px) 12px;gap:clamp(10px,1.5vh,14px)}
+  .portada__precio{padding-top:10px}
+  .portada__confia{padding-block:14px 16px}
+}
+
+/* ---------- tableta ---------- */
+@media (min-width:640px) and (max-width:1023px){
+  .portada__w{grid-template-columns:minmax(0,1fr)}
+  .portada__txt{padding-block:clamp(40px,12svh,110px) 0}
+  .portada__objeto{right:-18%;height:40svh;top:auto;bottom:-6%;translate:0 0}
+  .portada__pie{display:none}
+}
+
+/* ---------- teléfono ---------- */
+@media (max-width:639px){
+  :root{--alto-cab:108px}
+  .portada__riel{display:none}
+  .portada__w{grid-template-columns:minmax(0,1fr)}
+  .portada__txt{padding-block:clamp(24px,8svh,60px) 0;gap:11px}
+  .portada h1{max-width:11ch}
+  .portada__lede{font-size:var(--body);max-width:32ch}
+  .portada__acciones{gap:12px 20px;width:100%}
+  .portada__acciones .btn{flex:1 1 auto;justify-content:center}
+  .portada__precio{gap:4px 10px;padding-top:9px}
+  .portada__precio-nota{margin-left:0;width:100%}
+  .portada__escena{min-height:0;height:clamp(180px,26svh,228px);margin-top:4px}
+  .portada__objeto{right:-18%;top:auto;bottom:0;translate:0 0;height:clamp(180px,26svh,228px)}
+  .portada__pie{display:none}
+  .portada__confia{gap:5px 12px;padding-block:10px 11px;line-height:1.25}
+  .portada__confia .cue{display:none}
+}

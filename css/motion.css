@@ -1,0 +1,90 @@
+/* =====================================================================
+   NIXA · SISTEMA DE MOVIMIENTO v1
+   ---------------------------------------------------------------------
+   Seis duraciones (una serie geométrica de razón 2), cuatro curvas y
+   cuatro distancias. Nada más: ni una duración suelta, ni un `ease` del
+   navegador. Todo lo que se mueve en el sitio nuevo sale de aquí.
+
+   DURACIONES   m-1 120 · m-2 240 · m-3 480 · m-4 960 · m-5 1920 · m-6 3840
+   CURVAS       salida (arranca rápido, frena largo) · entrada (lo
+                contrario) · suave (simétrica, para lo que va y vuelve) ·
+                lineal (solo para lo que va atado al scroll)
+   DISTANCIAS   p-1 4 · p-2 12 · p-3 24 · p-4 48
+   PASO         stg 60ms entre piezas hermanas
+
+   Regla de capas: una animación escribe una sola propiedad. Lo que
+   entra escribe transform+opacity en su propio elemento; lo que flota,
+   en el hijo; lo que sigue al ratón, en el nieto.
+   ===================================================================== */
+
+:root{
+  --m-1:120ms;
+  --m-2:240ms;
+  --m-3:480ms;
+  --m-4:960ms;
+  --m-5:1920ms;
+  --m-6:3840ms;
+
+  --e-salida:cubic-bezier(.16,1,.3,1);
+  --e-entrada:cubic-bezier(.5,0,1,.5);
+  --e-suave:cubic-bezier(.65,.05,.36,1);
+  --e-lineal:linear;
+
+  --p-1:4px;
+  --p-2:12px;
+  --p-3:24px;
+  --p-4:48px;
+
+  --m-stg:60ms;
+
+  /* alias de las curvas viejas: cualquier regla heredada que pida --ease
+     cae en la serie sin tocarla */
+  --ease:var(--e-salida);
+  --ease-io:var(--e-suave);
+}
+
+/* Ninguna transición se queda con la curva del navegador: si una regla
+   declara duración sin curva, esta la ata a la serie. */
+[class],[class]::before,[class]::after{transition-timing-function:var(--e-salida)}
+
+/* ---------- 1. revelado al entrar en pantalla ----------
+   Visible por defecto. Solo el JS (que pone .nx-js en <html>) esconde,
+   y siempre vuelve a mostrarlo. Sin JS no hay nada que pueda quedarse
+   en blanco. */
+.nx-rev{opacity:1;transform:none}
+.nx-js .nx-rev{opacity:0;transform:translateY(var(--p-3))}
+.nx-js .nx-rev.visto{opacity:1;transform:none;
+  transition:opacity var(--m-3) var(--e-salida) var(--nx-d,0ms),
+             transform var(--m-3) var(--e-salida) var(--nx-d,0ms)}
+
+/* ---------- 2. hover: la pieza sube, no salta ---------- */
+.nx-alto{transition:transform var(--m-2) var(--e-salida)}
+.nx-alto:hover{transform:translateY(calc(var(--p-1) * -1))}
+
+/* ---------- 3. superficies ---------- */
+.nx-sup{transition:box-shadow var(--m-2) var(--e-salida),transform var(--m-2) var(--e-salida)}
+
+/* ---------- 4. la casa: se apaga el `ease` heredado ----------
+   Estas piezas traían transiciones de .3s, .35s, .45s y .5s con la curva
+   del navegador. Aquí quedan atadas a la serie. */
+.btn{transition:color var(--m-2) var(--e-salida),transform var(--m-2) var(--e-salida)}
+.btn::before{transition:transform var(--m-3) var(--e-salida)}
+.btn .flecha{transition:transform var(--m-2) var(--e-salida)}
+.btn:active{transition-duration:var(--m-1)}
+.link{transition:color var(--m-2) var(--e-salida)}
+.link::after,.link::before{transition:transform var(--m-2) var(--e-salida),opacity var(--m-2) var(--e-salida)}
+.nav a,.menu a,.ayudar,.bolsa-btn,.chip,.aba__riel button,.pin,.placa,.placa img,.item,.item img,.card{
+  transition-timing-function:var(--e-salida);
+  transition-duration:var(--m-2);
+}
+.aviso span{animation-duration:var(--m-6);animation-timing-function:var(--e-lineal)}
+
+/* ---------- 5. sin movimiento: se queda quieto y visible ---------- */
+@media (prefers-reduced-motion: reduce){
+  .nx-js .nx-rev{opacity:1;transform:none;transition:none}
+  .nx-alto:hover{transform:none}
+  .btn,.btn::before,.btn .flecha,.link,.nav a,.menu a,.ayudar,.bolsa-btn,.chip,
+  .aba__riel button,.pin,.placa,.placa img,.item,.item img,.card,
+  .portada__objeto,.portada__txt,.portada__fan .br{transition:none !important}
+  .aviso span{animation:none !important}
+}

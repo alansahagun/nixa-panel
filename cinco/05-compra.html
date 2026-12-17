@@ -107,7 +107,13 @@
   /* anillo de foco visible y consistente en las cinco */
   :focus-visible{outline:2px solid var(--vino);outline-offset:3px;border-radius:2px}
 </style>
+<link rel="stylesheet" href="../css/tipo.css?v=20261217-tipo1">
+<link rel="stylesheet" href="../css/motion.css?v=20261217-motion1">
+<link rel="stylesheet" href="../css/cinco.css?v=20261217-cinco1">
+
 <script src="../js/medicion.js?v=3"></script>
+<script>/* .nx-js solo si hay movimiento permitido: con reduced-motion la página va quieta y visible */
+if(window.requestAnimationFrame&&!matchMedia("(prefers-reduced-motion: reduce)").matches){document.documentElement.classList.add("nx-js");}</script>
 </head>
 <body>
 
@@ -117,9 +123,9 @@
 </header>
 
 <section class="portada">
-  <img class="kit" src="../img/kit-producto.png" alt="Kit N°1 de NIXA">
-  <h1 class="display">La<br>compra<em>.</em></h1>
-  <div class="pie">
+  <img class="kit" src="../img/hero/abanico.svg" alt="Kit N°1 de NIXA">
+  <h1 class="display nx-rev">La<br>compra<em>.</em></h1>
+  <div class="pie nx-rev">
     <p>Del mensaje a la puerta de tu casa: tres estaciones y ninguna sorpresa al final. El envío y el pago se saben antes de cerrar, no después.</p>
     <span class="num">05</span>
   </div>
@@ -144,7 +150,7 @@
       <div class="nodo" data-i="0" style="left:6.25%;top:73%"><div class="punto"></div><div class="n">01</div><div class="t">El mensaje</div></div>
       <div class="nodo" data-i="1" style="left:50%;top:42%"><div class="punto"></div><div class="n">02</div><div class="t">El envío</div></div>
       <div class="nodo" data-i="2" style="left:93.75%;top:73%"><div class="punto"></div><div class="n">03</div><div class="t">La entrega</div></div>
-      <img class="paquete" id="paquete" src="../img/kit-producto.png" alt="">
+      <img class="paquete" id="paquete" src="../img/hero/abanico.svg" alt="">
     </div>
     <div class="panel">
       <div class="cifra" id="cifra"><i>$</i>799<small>MXN · KIT N°1</small></div>
@@ -158,7 +164,7 @@
 </section>
 
 <section class="cierre">
-  <h2 class="display-s">Nada nuevo<br>al final.</h2>
+  <h2 class="display-s nx-rev">Nada nuevo<br>al final.</h2>
   <div>
     <p>El envío y el pago se saben antes de cerrar, no en la pantalla del banco. El Kit N°1 ya lleva el envío incluido en todo México; una pieza suelta paga $69 en Guadalajara o $129 al resto. En Guadalajara llega el mismo día si lo cierras antes de las dos de la tarde; al resto del país, de dos a cuatro días hábiles con guía para rastrearlo.</p>
     <div class="tabla">
@@ -246,5 +252,6 @@
   }
 })();
 </script>
+<script src="../js/motion.js?v=20261217-m1"></script>
 </body>
 </html>

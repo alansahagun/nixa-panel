@@ -1,0 +1,151 @@
+/* =====================================================================
+   NIXA · SISTEMA TIPOGRÁFICO v1
+   ---------------------------------------------------------------------
+   Dos familias, una escala de ocho pasos, tres decisiones de tracking.
+   Se carga DESPUÉS de tienda.css y de los estilos propios de cada
+   página interior: reescribe los tokens heredados (--serif, --sans,
+   --label, --t-*) para que todo el sitio hable igual.
+
+   1. Fraunces (display). Serifa variable con ejes opsz, wght, SOFT y
+      WONK. A tamaño grande el contraste es de laca: astas finísimas
+      contra astas gruesas, como el reflejo sobre el negro. El eje SOFT
+      redondea las terminaciones, que es la huella de la madera lijada a
+      mano; WONK mete la irregularidad mínima de un rótulo pintado. A
+      tamaño chico (opsz bajo) engorda y abre: sigue sirviendo para
+      precios y números.
+   2. Hanken Grotesk (texto). Grotesca humanista de x alta y aperturas
+      abiertas: aguanta 15 px en un teléfono y no compite con Fraunces
+      porque su contraste es uniforme y sus cortes son horizontales. Las
+      uniones ligeramente redondeadas repiten el gesto de la madera; una
+      geométrica fría (Inter, Poppins) habría peleado con la serifa.
+
+   Ambas son OFL, se sirven desde /fonts (sin CDN) y son variables: dos
+   archivos, cero librerías. 156 KB en total, con font-display:swap.
+   ===================================================================== */
+
+@font-face{
+  font-family:"Fraunces";
+  src:url("../fonts/fraunces-latin.woff2") format("woff2-variations"),
+      url("../fonts/fraunces-latin.woff2") format("woff2");
+  font-weight:100 900;
+  font-style:normal;
+  font-display:swap;
+}
+@font-face{
+  font-family:"Hanken Grotesk";
+  src:url("../fonts/hanken-latin.woff2") format("woff2-variations"),
+      url("../fonts/hanken-latin.woff2") format("woff2");
+  font-weight:100 900;
+  font-style:normal;
+  font-display:swap;
+}
+
+:root{
+  /* ---- familias ---- */
+  --ff-display:"Fraunces","Iowan Old Style",Georgia,"Times New Roman",serif;
+  --ff-text:"Hanken Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;
+
+  /* alias heredados: cualquier regla vieja que pida --serif/--sans/--label
+     cae en la familia nueva sin tocarla */
+  --serif:var(--ff-display);
+  --sans:var(--ff-text);
+  --label:var(--ff-text);
+
+  /* ---- escala: ocho pasos, nada más ----
+     Serie fluida entre 390 y 1440. Los saltos son de ~1.26 en la pista
+     de display y de ~1.13 en la de texto: dos ritmos, no treinta y cinco
+     tamaños sueltos. */
+  --d0:clamp(3rem, 1.55rem + 9.9vw, 9rem);        /* 63 → 144  portada interior */
+  --d1:clamp(2.625rem, 1.05rem + 6.30vw, 5.75rem); /* 42 →  92  portada */
+  --d2:clamp(2.125rem, 1.05rem + 4.40vw, 4.25rem);  /* 34 →  68  sección */
+  --d3:clamp(1.50rem, 1.05rem + 2.20vw, 2.5rem);    /* 25 →  40  subtítulo */
+  --d4:clamp(1.1875rem, 1.02rem + .72vw, 1.50rem);  /* 19 →  24  entrada */
+  --lead:clamp(1.0625rem, .98rem + .35vw, 1.1875rem);/* 17 →  19  entradilla */
+  --body:clamp(.9375rem, .90rem + .16vw, 1rem);      /* 15 →  16  texto */
+  --small:.8125rem;                                  /* 13        pie, nota */
+  --tenue:#63503F;                                   /* 5.0:1 sobre marfil */
+  --micro:.6875rem;                                  /* 11        rótulo */
+
+  /* alias heredados de la escala */
+  --t-1:var(--d1); --t-2:var(--d2); --t-3:var(--d3); --t-ced:var(--micro);
+
+  /* ---- interlínea: cuatro valores, atados al tamaño ---- */
+  --lh-d1:.92;
+  --lh-d2:.98;
+  --lh-d3:1.06;
+  --lh-txt:1.62;
+
+  /* ---- tracking: negativo donde el tamaño lo pide, abierto en el rótulo ---- */
+  --tr-d1:-.03em;
+  --tr-d2:-.022em;
+  --tr-d3:-.012em;
+  --tr-txt:0;
+  --tr-micro:.16em;
+
+  /* ---- pesos: cuatro ---- */
+  --w-display:300;
+  --w-titulo:400;
+  --w-texto:400;
+  --w-ui:500;
+  --w-rotulo:600;
+
+  /* ---- ejes variables por papel ----
+     El eje óptico (opsz) NO se fija aquí: lo mueve el navegador con
+     font-optical-sizing:auto, siguiendo el tamaño real de cada texto. Por eso
+     un rótulo de 11 px y un titular de 92 px no comparten el mismo trazo.
+     Aquí solo van SOFT (redondeo) y WONK (irregularidad de rótulo). */
+  --vs-d1:"SOFT" 40,"WONK" 1;
+  --vs-d2:"SOFT" 24,"WONK" 0;
+  --vs-d3:"SOFT" 16,"WONK" 0;
+  --vs-d4:"SOFT" 8,"WONK" 0;
+  --vs-num:"SOFT" 0,"WONK" 0;
+}
+
+/* ---------- base ---------- */
+html{-webkit-text-size-adjust:100%;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility}
+body{font-family:var(--ff-text);font-size:var(--body);font-weight:var(--w-texto);line-height:var(--lh-txt);letter-spacing:var(--tr-txt)}
+p{margin:0;text-wrap:pretty}
+b,strong{font-weight:var(--w-rotulo)}
+em,i{font-style:italic}
+small{font-size:var(--small)}
+
+/* ---------- títulos ---------- */
+h1,h2,h3,h4{font-family:var(--ff-display);color:inherit;margin:0;font-optical-sizing:auto;text-wrap:balance}
+h1{font-size:var(--d1);font-weight:var(--w-display);line-height:var(--lh-d1);letter-spacing:var(--tr-d1);font-variation-settings:var(--vs-d1)}
+h2{font-size:var(--d2);font-weight:var(--w-titulo);line-height:var(--lh-d2);letter-spacing:var(--tr-d2);font-variation-settings:var(--vs-d2);padding-bottom:.04em}
+h3{font-size:var(--d3);font-weight:var(--w-titulo);line-height:var(--lh-d3);letter-spacing:var(--tr-d3);font-variation-settings:var(--vs-d3)}
+h4{font-size:var(--d4);font-weight:var(--w-ui);line-height:1.16;letter-spacing:-.006em;font-variation-settings:var(--vs-d4)}
+/* El acento de la casa no es cursiva falsa: es color y tamaño óptico.
+   El rosa de marca solo aguanta sobre las superficies oscuras. Sobre marfil
+   se cambia al vino, que pasa AA en las dos y no inventa un color nuevo. */
+h1 em,h2 em,h3 em,.display em,.display-s em{font-style:normal;color:var(--acento,var(--vino))}
+.portada,.noche,.placa--noche,.placa--vino,.placa--cafe,.pie,.menu,.telon-entrada{--acento:var(--rosa);--foco:#E8CCC2}
+
+/* ---------- papeles de texto ---------- */
+.ced,.rotulo,.portada__antetitulo{
+  font-family:var(--ff-text);font-size:var(--micro);font-weight:var(--w-rotulo);
+  line-height:1.3;letter-spacing:var(--tr-micro);text-transform:uppercase;font-variation-settings:normal}
+.lede,.portada__lede{font-family:var(--ff-text);font-size:var(--lead);font-weight:var(--w-texto);line-height:1.5;letter-spacing:var(--tr-txt)}
+.display{font-family:var(--ff-display);font-weight:var(--w-display);line-height:var(--lh-d1);letter-spacing:var(--tr-d1);font-variation-settings:var(--vs-d1)}
+.display-s{font-family:var(--ff-display);font-weight:var(--w-titulo);line-height:var(--lh-d2);letter-spacing:var(--tr-d2);font-variation-settings:var(--vs-d2)}
+.precio,.num{font-family:var(--ff-display);font-variation-settings:var(--vs-num);font-variant-numeric:tabular-nums lining-nums;letter-spacing:-.01em}
+.precio{font-size:var(--d4);font-weight:var(--w-titulo)}
+
+/* ---------- piezas de interfaz que traían su propio tamaño ---------- */
+.btn,.link,.ayudar{font-family:var(--ff-text);font-size:var(--body);font-weight:var(--w-ui);letter-spacing:.005em}
+.sello{font-family:var(--ff-text);font-size:var(--micro);font-weight:var(--w-rotulo);letter-spacing:var(--tr-micro);text-transform:uppercase}
+.aviso{font-family:var(--ff-text);font-size:var(--micro);font-weight:var(--w-ui);letter-spacing:.10em;text-transform:uppercase}
+.nav a,.menu a{font-family:var(--ff-text);font-size:var(--small);font-weight:var(--w-ui);letter-spacing:.005em}
+.placa__fig,.aba__pista,.portada__pie{font-family:var(--ff-text);font-size:var(--micro);font-weight:var(--w-rotulo);letter-spacing:var(--tr-micro);text-transform:uppercase}
+.portada__confia{font-family:var(--ff-text);font-size:var(--micro);font-weight:var(--w-rotulo);letter-spacing:var(--tr-micro);text-transform:uppercase}
+.ficha__txt b{font-size:var(--small);font-weight:var(--w-rotulo)}
+.ficha__txt span{font-size:var(--small);font-weight:var(--w-texto)}
+.ficha__precio b{font-family:var(--ff-display);font-size:var(--d4);font-weight:var(--w-titulo);font-variation-settings:var(--vs-num)}
+.ficha__precio span{font-size:var(--micro);font-weight:var(--w-rotulo);letter-spacing:var(--tr-micro)}
+
+/* el $ de la serifa a tamaño grande se lee como un 5 roto: va en texto, levantado */
+.precio i,.ficha__precio b i,#precioHero i{font-family:var(--ff-text);font-size:.56em;font-style:normal;font-weight:var(--w-ui);vertical-align:.32em;margin-right:.02em;letter-spacing:0}
+
+/* selección y foco: la marca también en el detalle */
+::selection{background:var(--rosa);color:var(--noche)}
+:focus-visible{outline:2px solid var(--foco,#6A2C2F);outline-offset:3px;border-radius:2px}

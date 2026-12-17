@@ -93,7 +93,13 @@
   /* anillo de foco visible y consistente en las cinco */
   :focus-visible{outline:2px solid var(--vino);outline-offset:3px;border-radius:2px}
 </style>
+<link rel="stylesheet" href="../css/tipo.css?v=20261217-tipo1">
+<link rel="stylesheet" href="../css/motion.css?v=20261217-motion1">
+<link rel="stylesheet" href="../css/cinco.css?v=20261217-cinco1">
+
 <script src="../js/medicion.js?v=3"></script>
+<script>/* .nx-js solo si hay movimiento permitido: con reduced-motion la página va quieta y visible */
+if(window.requestAnimationFrame&&!matchMedia("(prefers-reduced-motion: reduce)").matches){document.documentElement.classList.add("nx-js");}</script>
 </head>
 <body>
 
@@ -103,9 +109,9 @@
 </header>
 
 <section class="portada">
-  <img class="caja-hero" src="../img/kit-producto.png" alt="Kit N°1 de NIXA">
-  <h1 class="display">La<br>casa<em>.</em></h1>
-  <div class="pie">
+  <img class="caja-hero" src="../img/hero/abanico.svg" alt="Kit N°1 de NIXA">
+  <h1 class="display nx-rev">La<br>casa<em>.</em></h1>
+  <div class="pie nx-rev">
     <p>Todo lo que necesitas para empezar, en una caja. Aquí la caja se abre sola: lo que sale de ella es lo que importa.</p>
     <span class="num">02</span>
   </div>
@@ -118,7 +124,7 @@
       <h2>Lo que abres.</h2>
       <span class="rotulo" id="cuenta">Cuatro piezas</span>
     </div>
-    <div class="lienzo"><img class="caja" id="caja" src="../img/kit-producto.png" alt="Kit N°1"></div>
+    <div class="lienzo"><img class="caja" id="caja" src="../img/hero/abanico.svg" alt="Kit N°1"></div>
     <div class="piezas" id="piezas">
       <article class="pieza"><div class="n">01</div><h3>Diez brochas</h3><p>Cada una con su función.</p></article>
       <article class="pieza"><div class="n">02</div><h3>Estuche rígido con cierre</h3><p>Para que viajen sin doblarse ni soltar pelo.</p></article>
@@ -187,5 +193,6 @@
   }
 })();
 </script>
+<script src="../js/motion.js?v=20261217-m1"></script>
 </body>
 </html>

@@ -97,7 +97,13 @@
   /* anillo de foco visible y consistente en las cinco */
   :focus-visible{outline:2px solid var(--vino);outline-offset:3px;border-radius:2px}
 </style>
+<link rel="stylesheet" href="../css/tipo.css?v=20261217-tipo1">
+<link rel="stylesheet" href="../css/motion.css?v=20261217-motion1">
+<link rel="stylesheet" href="../css/cinco.css?v=20261217-cinco1">
+
 <script src="../js/medicion.js?v=3"></script>
+<script>/* .nx-js solo si hay movimiento permitido: con reduced-motion la página va quieta y visible */
+if(window.requestAnimationFrame&&!matchMedia("(prefers-reduced-motion: reduce)").matches){document.documentElement.classList.add("nx-js");}</script>
 </head>
 <body>
 
@@ -114,8 +120,8 @@
       <circle cx="300" cy="600" r="100"/>
     </g>
   </svg>
-  <h1 class="display">El<br>gesto<em>.</em></h1>
-  <div class="pie">
+  <h1 class="display nx-rev">El<br>gesto<em>.</em></h1>
+  <div class="pie nx-rev">
     <p>Un solo movimiento, repetido hasta que sale solo. Aquí lo que se mueve es la brocha: el texto se queda quieto y espera.</p>
     <span class="num">01</span>
   </div>
@@ -133,7 +139,7 @@
       <path id="eco-m" class="eco" d="M158 640 C 178 458, 316 458, 352 640"/>
       <path id="trazo-m" class="trazo" d="M158 640 C 178 458, 316 458, 352 640"/>
     </svg>
-    <img class="brocha" id="brocha" src="img/brocha-rosa.webp" alt="Brocha NIXA">
+    <img class="brocha" id="brocha" src="../img/hero/brocha.svg" alt="Brocha NIXA">
     <div class="pasos">
       <div class="paso" data-i="0">
         <div class="n">01 · Cargar</div>
@@ -156,7 +162,7 @@
 </section>
 
 <section class="cierre">
-  <h2 class="display-s">La N°01 es la grande.<br>Esta no.</h2>
+  <h2 class="display-s nx-rev">La N°01 es la grande.<br>Esta no.</h2>
   <div class="cuerpo">
     <p>Esta es la <b>N°04</b>, de polvo suelto: cerdas largas y abiertas, para que el producto se reparta sin marcar.</p>
     <p>Las diez vienen juntas en el <b>Kit N°1</b>, con el mapa del rostro impreso, para que nadie tenga que adivinar cuál era para qué.</p>
@@ -216,5 +222,6 @@
   }
 })();
 </script>
+<script src="../js/motion.js?v=20261217-m1"></script>
 </body>
 </html>

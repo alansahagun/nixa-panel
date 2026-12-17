@@ -100,7 +100,13 @@
   /* anillo de foco visible y consistente en las cinco */
   :focus-visible{outline:2px solid var(--vino);outline-offset:3px;border-radius:2px}
 </style>
+<link rel="stylesheet" href="../css/tipo.css?v=20261217-tipo1">
+<link rel="stylesheet" href="../css/motion.css?v=20261217-motion1">
+<link rel="stylesheet" href="../css/cinco.css?v=20261217-cinco1">
+
 <script src="../js/medicion.js?v=3"></script>
+<script>/* .nx-js solo si hay movimiento permitido: con reduced-motion la página va quieta y visible */
+if(window.requestAnimationFrame&&!matchMedia("(prefers-reduced-motion: reduce)").matches){document.documentElement.classList.add("nx-js");}</script>
 </head>
 <body>
 
@@ -111,19 +117,19 @@
 
 <section class="portada">
   <div class="lado">
-    <h1 class="display">El<br>pelo<em>.</em></h1>
-    <div class="pie">
+    <h1 class="display nx-rev">El<br>pelo<em>.</em></h1>
+    <div class="pie nx-rev">
       <p>De cerca se ve lo que no se ve a un metro: si la fibra es pareja, si está bien puesta, si va a soltar.</p>
       <span class="num">04</span>
     </div>
   </div>
-  <div class="macro"><img src="img/brocha-dorada.webp" alt="Cerdas de una brocha NIXA de cerca"></div>
+  <div class="macro"><img src="../img/hero/brocha.svg" alt="Cerdas de una brocha NIXA de cerca"></div>
 </section>
 
 <section class="escena" id="escena">
   <div class="fijo" id="fijo">
     <div class="arco-fondo"></div>
-    <img class="foco" id="foco" src="img/brocha-rosa.webp" alt="Brocha NIXA vista de cerca">
+    <img class="foco" id="foco" src="../img/hero/brocha.svg" alt="Brocha NIXA vista de cerca">
     <div class="texto">
       <div class="n" id="pasoN">01 · La fibra</div>
       <h2 id="pasoT">Suave al tacto,<br>densa al usar.</h2>
@@ -151,7 +157,7 @@
 </section>
 
 <section class="cierre">
-  <h2 class="display-s">Lavarla bien<br>es la mitad.</h2>
+  <h2 class="display-s nx-rev">Lavarla bien<br>es la mitad.</h2>
   <div>
     <p>Agua tibia y jabón neutro, una vez a la semana. Dos pasadas por el tapete, enjuagas hasta que el agua salga clara.</p>
     <div class="pasos">
@@ -201,5 +207,6 @@
   }
 })();
 </script>
+<script src="../js/motion.js?v=20261217-m1"></script>
 </body>
 </html>

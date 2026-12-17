@@ -95,6 +95,9 @@ const $$ = s => Array.from(document.querySelectorAll(s));
 const money = n => "$" + Number(n||0).toLocaleString("es-MX",{maximumFractionDigits:0});
 function esc(s){ return (s ?? "").toString().replace(/[<>&"']/g, c => ({"<":"&lt;",">":"&gt;","&":"&amp;",'"':"&quot;","'":"&#39;"}[c])); }
 const sinMovimiento = matchMedia("(prefers-reduced-motion: reduce)").matches;
+/* La portada v3 trae su propio movimiento (js/motion.js). Cuando está activa,
+   aquí se apagan solo las piezas del hero viejo; el resto del sitio sigue igual. */
+const HERO_V3 = document.documentElement.classList.contains("nx-hero");
 const conRaton = matchMedia("(pointer:fine)").matches;
 const palomita = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10.5l4.5 4.5L17 5.5"/></svg>';
 
@@ -955,7 +958,7 @@ function animaciones(){
 
   document.fonts.ready.then(() => {
     try {
-      if (typeof SplitText !== "undefined"){
+      if (typeof SplitText !== "undefined" && !HERO_V3){
         const s = new SplitText("#heroTitulo", {type:"lines", linesClass:"linea-int"});
         s.lines.forEach(l => { const m = document.createElement("span"); m.className = "linea-mask"; l.parentNode.insertBefore(m, l); m.appendChild(l); });
         tl.from(".portada .linea-int", {yPercent:110, duration:1.1, ease:"power3.out", stagger:.1}, telon && !yaVisto ? 1.4 : .15);
@@ -991,8 +994,10 @@ function animaciones(){
     document.addEventListener("visibilitychange", () => { if (document.hidden) centro(); });
   }
 
-  gsap.to("#escena", {yPercent:12, ease:"none", scrollTrigger:{trigger:".portada", start:"top top", end:"bottom top", scrub:.6}});
-  gsap.to(".portada__txt", {yPercent:-6, opacity:.2, ease:"none", scrollTrigger:{trigger:".portada", start:"top top", end:"bottom top", scrub:.6}});
+  if (!HERO_V3){
+    gsap.to("#escena", {yPercent:12, ease:"none", scrollTrigger:{trigger:".portada", start:"top top", end:"bottom top", scrub:.6}});
+    gsap.to(".portada__txt", {yPercent:-6, opacity:.2, ease:"none", scrollTrigger:{trigger:".portada", start:"top top", end:"bottom top", scrub:.6}});
+  }
 
   // el abanico se abre solo cuando lo ves, una vez
   ScrollTrigger.create({trigger:"#abanico", start:"top 70%", once:true, onEnter:abreAbanico});

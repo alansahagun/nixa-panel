@@ -1,0 +1,78 @@
+/* =====================================================================
+   NIXA · LAS CINCO INTERIORES
+   ---------------------------------------------------------------------
+   El mismo sistema de la portada aplicado a 01 · El gesto, 02 · La casa,
+   03 · El número, 04 · El pelo y 05 · La compra.
+
+   Se carga después del <style> propio de cada página y después de
+   tipo.css: aquí solo se corrigen los papeles de texto y se ata el
+   movimiento a la serie. La retícula editorial de cada página se queda
+   como está: era buena.
+
+   Las portadas interiores usan un noveno paso de la misma escala (--d0):
+   son una sola palabra por línea y necesitan más cuerpo que el titular
+   de la portada, que va en tres líneas.
+   ===================================================================== */
+
+/* ---------- titulares ---------- */
+h1.display,
+.portada h1{
+  font-family:var(--ff-display);
+  font-size:var(--d0);
+  font-weight:var(--w-display);
+  line-height:.9;
+  letter-spacing:-.032em;
+  font-variation-settings:var(--vs-d1);
+}
+.display-s{
+  font-family:var(--ff-display);
+  font-size:var(--d2);
+  font-weight:var(--w-titulo);
+  line-height:var(--lh-d2);
+  letter-spacing:var(--tr-d2);
+  font-variation-settings:var(--vs-d2);
+}
+h2,h3{font-family:var(--ff-display);font-variation-settings:var(--vs-d3);letter-spacing:var(--tr-d3)}
+h3{font-size:var(--d3);font-weight:var(--w-titulo);line-height:var(--lh-d3)}
+
+/* ---------- rótulos y texto ---------- */
+.rotulo{
+  font-family:var(--ff-text);
+  font-size:var(--micro);
+  font-weight:var(--w-rotulo);
+  letter-spacing:var(--tr-micro);
+  text-transform:uppercase;
+}
+.portada .pie p{font-size:var(--body);line-height:1.55}
+.portada .pie .num{
+  font-family:var(--ff-display);
+  font-size:var(--d3);
+  font-variation-settings:var(--vs-num);
+  letter-spacing:-.01em;
+  font-variant-numeric:tabular-nums;
+}
+header.top .marca{font-size:var(--micro);font-weight:var(--w-rotulo);letter-spacing:.22em}
+.pieza .n,.paso .n,.n{font-family:var(--ff-display);font-variation-settings:var(--vs-num);font-variant-numeric:tabular-nums}
+
+/* ---------- el objeto: vectorial, sin marca ajena ---------- */
+.portada .caja-hero,
+.escena .lienzo .caja,
+.portada .kit,
+.paquete,
+.macro img,
+.portada img.foco{filter:drop-shadow(0 16px 20px rgba(63,42,34,.13))}
+
+/* ---------- movimiento: misma serie que la portada ---------- */
+.portada h1.nx-rev{--nx-d:80ms}
+.pie.nx-rev{--nx-d:200ms}
+.cierre h2.nx-rev{--nx-d:0ms}
+a,button{transition-timing-function:var(--e-salida);transition-duration:var(--m-2)}
+
+/* el enlace de "siguiente" sube y se subraya, nada más */
+.siguiente{transition:transform var(--m-2) var(--e-salida),border-color var(--m-2) var(--e-salida)}
+.siguiente:hover{transform:translateY(calc(var(--p-1) * -1))}
+
+@media (prefers-reduced-motion: reduce){
+  .nx-rev{opacity:1 !important;transform:none !important;transition:none !important}
+  .siguiente:hover{transform:none}
+}

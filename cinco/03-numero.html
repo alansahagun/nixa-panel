@@ -51,7 +51,7 @@
 
   .indice{display:flex;flex-direction:column;gap:0;border-top:1px solid var(--linea)}
   .indice .fila{display:flex;align-items:center;gap:14px;padding:9px 0;border-bottom:1px solid var(--linea);
-    color:rgba(63,42,34,.34);transition:color .3s,padding .3s}
+    color:rgba(63,42,34,.74);transition:color .3s,padding .3s}
   .indice .fila .n{font-family:var(--serif);font-variation-settings:"opsz" 6;font-size:15px;width:26px}
   .indice .fila .nom{font-size:12.5px;letter-spacing:.04em}
   .indice .fila .pt{flex:1;height:1px;background:currentColor;opacity:.25}
@@ -99,7 +99,13 @@
   /* anillo de foco visible y consistente en las cinco */
   :focus-visible{outline:2px solid var(--vino);outline-offset:3px;border-radius:2px}
 </style>
+<link rel="stylesheet" href="../css/tipo.css?v=20261217-tipo1">
+<link rel="stylesheet" href="../css/motion.css?v=20261217-motion1">
+<link rel="stylesheet" href="../css/cinco.css?v=20261217-cinco1">
+
 <script src="../js/medicion.js?v=3"></script>
+<script>/* .nx-js solo si hay movimiento permitido: con reduced-motion la página va quieta y visible */
+if(window.requestAnimationFrame&&!matchMedia("(prefers-reduced-motion: reduce)").matches){document.documentElement.classList.add("nx-js");}</script>
 </head>
 <body>
 
@@ -110,8 +116,8 @@
 
 <section class="portada">
   <span class="diez" aria-hidden="true">10</span>
-  <h1 class="display">El<br>número<em>.</em></h1>
-  <div class="pie">
+  <h1 class="display nx-rev">El<br>número<em>.</em></h1>
+  <div class="pie nx-rev">
     <p>Diez brochas, diez números. El número no es adorno: es cómo encuentras la que necesitas sin abrir la caja entera.</p>
     <span class="num">03</span>
   </div>
@@ -132,7 +138,7 @@
 </section>
 
 <section class="cierre">
-  <h2 class="display-s">Del 01 al 10,<br>en orden.</h2>
+  <h2 class="display-s nx-rev">Del 01 al 10,<br>en orden.</h2>
   <div>
     <p>La rutina se lee de arriba a abajo: la piel primero, la mirada después. Por eso van en orden y no sueltas: cuando llegas a la 06, ya sabes qué toca.</p>
     <p>Las diez vienen juntas en el <b>Kit N°1</b>, con el mapa del rostro impreso en una tarjeta.</p>
@@ -201,5 +207,6 @@
   }
 })();
 </script>
+<script src="../js/motion.js?v=20261217-m1"></script>
 </body>
 </html>
