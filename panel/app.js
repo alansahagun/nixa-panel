@@ -39,11 +39,12 @@ let productos = [], productosTodos = [], productosPausados = [], YO = null, tare
 // Lo que ya se cargó, para que "Qué mejorar" calcule sobre datos reales sin volver a pedirlos.
 const D = { tareas: [], inv: [], ventas: [], compras: [], saldo: null, socios: null, mensajes: [], pedidos: [], provs: [], listo: {} };
 // Supuestos de importación; viven en la tabla config para poder cambiarlos sin tocar código.
-const CONF = { tipo_cambio: 17.7, importacion_impuesto: 0.335, importacion_flete_usd_kg: 7, importacion_peso_kit_kg: 0.45 };
+const CONF = { tipo_cambio: 19.86, importacion_impuesto: 0.158, importacion_flete_usd_set: 0.49 };
 async function cargarConfig() {
   const { data } = await sb.from('config').select('clave,valor').in('clave', Object.keys(CONF));
   (data || []).forEach(({ clave, valor }) => { const n = parseFloat(valor); if (Number.isFinite(n) && n >= 0) CONF[clave] = n; });
-  const o = $('#cpImp').options[0]; o.value = CONF.importacion_impuesto; o.textContent = `Por paquetería (DHL, FedEx): ${+(CONF.importacion_impuesto * 100).toFixed(1)}%`;
+  const sel = $('#cpImp');
+  if ([...sel.options].some(o => Number(o.value) === Number(CONF.importacion_impuesto))) sel.value = String(CONF.importacion_impuesto);
 }
 // Incluye pausados: una pieza en casa o una venta vieja de un producto pausado
 // debe seguir mostrando su nombre, no el SKU pelón.
@@ -1184,11 +1185,12 @@ function llenaCalcDesde(p) {
 function calcProv() {
   if (!$('#cpTc').value) $('#cpTc').value = CONF.tipo_cambio;
   const fob = parseFloat($('#cpFob').value || 0), sets = parseInt($('#cpSets').value || 0, 10), tc = parseFloat($('#cpTc').value || 0), imp = parseFloat($('#cpImp').value);
-  const fleteDado = $('#cpFlete').value !== '', flete = fleteDado ? parseFloat($('#cpFlete').value || 0) : sets * CONF.importacion_peso_kit_kg * CONF.importacion_flete_usd_kg;
+  const fleteDado = $('#cpFlete').value !== '', flete = fleteDado ? parseFloat($('#cpFlete').value || 0) : sets * CONF.importacion_flete_usd_set;
   const camposExtra = [['agente aduanal', '#cpAgente'], ['terrestre', '#cpTerrestre'], ['CFS', '#cpCfs'], ['empaque', '#cpEmpaque']];
   const extra = camposExtra.reduce((a, [, s]) => a + (parseFloat($(s).value || 0) || 0), 0);
   const res = $('#cpRes'), canales = $('#cpCanales'), guarda = $('#cpGuardar');
-  $('#cpNota').textContent = fleteDado ? '' : `El envío lo estimé en ${usd(flete)}: ${sets || 0} sets × ${CONF.importacion_peso_kit_kg} kg × ${usd(CONF.importacion_flete_usd_kg)} por kg. Si el proveedor te da el precio del envío, ponlo arriba.`;
+  const supuestoImp = $('#cpImp').selectedOptions[0].text.split(':')[0].toLowerCase();
+  $('#cpNota').textContent = `Estimado, no contabilidad. Supuestos: tipo de cambio ${tc || '—'}, ${fleteDado ? 'envío dado por ti' : `envío de ${usd(flete)} (${sets || 0} sets × ${usd(CONF.importacion_flete_usd_set)} por set)`} y ${supuestoImp}.`;
   if (extra > 0) $('#cpNota').textContent += `${$('#cpNota').textContent ? ' ' : ''}Además ${moneyC(extra)} por set de agente aduanal, terrestre, CFS y empaque: esos cuatro no pagan arancel.`;
   canales.innerHTML = '';
   if (!(fob > 0) || !(sets > 0) || !(tc > 0)) { res.classList.add('vacia'); $('#cpUnit').textContent = '—'; $('#cpTot').textContent = '—'; guarda.disabled = true; return null; }
