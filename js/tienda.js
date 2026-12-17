@@ -29,13 +29,13 @@ const PIEZAS = {
   LAV1:{obj:"brocha-polvo",   placa:"cafe",  ancho:"19%", giro:-12, dy:"-10%", foto:`${IMG}/brocha-pote.jpg`},
   RIZ1:{obj:"rizador",        placa:"noche", ancho:"62%", giro:6,   dy:"-8%",  foto:`${IMG}/swatches-terracota.jpg`}
 };
-const ORDEN = ["KIT1","SIS1","ESP4","LAV1","RIZ1"];
-const NUM   = {KIT1:"01",SIS1:"02",ESP4:"03",LAV1:"04",RIZ1:"05"};
+const ORDEN = ["KIT1","GSA1","SIS1","ESP4","LAV1","RIZ1"];
+const NUM   = {KIT1:"01",GSA1:"02",SIS1:"03",ESP4:"04",LAV1:"05",RIZ1:"06"};
 
 const COPY = {
   KIT1:{sello:"Empieza por aquí",
-    desc:"Diez brochas numeradas, del polvo a las cejas, en un estuche rígido con dos esponjas de maquillaje y el mapa del rostro. Es la rutina completa: la piel primero, la mirada después, y ninguna brocha que se quede en el cajón.",
-    incluye:["Diez brochas numeradas, del 01 al 10","Estuche rígido con cierre","Dos esponjas de maquillaje","El mapa del rostro impreso"],
+    desc:"Diez brochas, del polvo a las cejas, en un estuche rígido con dos esponjas de maquillaje y el mapa del rostro. Es la rutina completa: la piel primero, la mirada después, y ninguna brocha que se quede en el cajón.",
+    incluye:["Diez brochas, del 01 al 10","Estuche rígido con cierre","Dos esponjas de maquillaje","El mapa del rostro impreso"],
     cuidado:"Agua tibia y jabón neutro, una vez a la semana. Se secan acostadas, con la cabeza fuera de la mesa, y quedan como el primer día."},
   SIS1:{sello:"Todo junto",
     desc:"La rutina completa: el kit de diez brochas, las esponjas de maquillaje, el tapete para lavarlas y el rizador. Es lo que regalamos nosotros cuando queremos quedar bien. {AHORRO}",
@@ -50,11 +50,11 @@ const COPY = {
     incluye:["Tapete de silicón con relieves de tres texturas","Ventosas que lo fijan al lavabo"],
     cuidado:"Se enjuaga y se deja secar. No se deforma ni guarda olor."},
   RIZ1:{sello:"Para conocernos",
-    desc:"Rizador de pestañas de acero con almohadilla suave, y trae repuestos. Abre la mirada sin pellizcar: lo probamos en cada pedido antes de cerrarlo. Si quieres algo chico para conocernos, es este.",
+    desc:"Rizador de pestañas de acero con almohadilla suave, y trae repuestos. Abre la mirada sin pellizcar. Si quieres algo chico para conocernos, es este.",
     incluye:["Rizador de pestañas de acero","Almohadilla suave","Repuestos de almohadilla"],
     cuidado:"La almohadilla se cambia cuando se marca. Los repuestos vienen en la caja."}
 };
-const PROMESA = "Antes de enviar un set, probamos cada pieza con las manos. Si en sus primeros noventa días algo falla, nos escribes con una foto y te mandamos el reemplazo. Sin ticket, sin formulario.";
+const PROMESA = "Si en sus primeros noventa días algo falla, nos escribes con una foto y te mandamos el reemplazo. Sin ticket, sin formulario.";
 
 const ZONA = {"01":"rostro","02":"rostro","03":"mejillas","04":"parpado","05":"pomulo","06":"parpado","07":"cuenca","08":"ojeras","09":"pestanas","10":"cejas"};
 const BROCHAS = [
@@ -71,11 +71,11 @@ const BROCHAS = [
 ];
 
 const FAQ = [
-  {c:"Pagos", q:"¿Cómo pago?", r:"Aquí mismo, en la página. Aceptamos tarjeta de crédito y débito, meses sin intereses, transferencia y pago en OXXO. El cobro lo procesa Mercado Pago en su pantalla segura: nosotros nunca vemos ni guardamos los datos de tu tarjeta."},
+  {c:"Pagos", q:"¿Cómo pago?", r:"Por ahora se cierra por WhatsApp: nos escribes y acordamos el pago contigo. La compra en la página todavía no está abierta; cuando lo esté, el cobro lo procesará Mercado Pago en su pantalla segura y nosotros nunca vemos ni guardamos los datos de tu tarjeta."},
   {c:"Pagos", q:"¿Puedo pagar en efectivo al recibir?", r:"En Guadalajara sí, si nos lo pides por WhatsApp antes de cerrar el pedido. Fuera de la ciudad no, porque la paquetería no cobra por nosotros."},
   {c:"Pagos", q:"¿Dan factura?", r:"Sí. Escríbenos con tus datos fiscales el mismo día de la compra y te la mandamos por correo."},
   {c:"Envíos", q:"¿Cuánto tarda en llegar?", r:"En Guadalajara y su zona metropolitana, el mismo día si pides antes de las dos de la tarde. Al resto del país, de dos a cuatro días hábiles por paquetería, con guía para que lo rastrees."},
-  {c:"Envíos", q:"¿Cuánto cuesta el envío?", r:"$69 en Guadalajara y $129 al resto del país. El costo aparece antes de pagar, nunca después."},
+  {c:"Envíos", q:"¿Cuánto cuesta el envío?", r:"$69 en Guadalajara y $129 al resto del país. El Kit N°1 ya lo lleva incluido. El costo aparece antes de pagar, nunca después."},
   {c:"Envíos", q:"¿Puedo recoger?", r:"Todavía no tenemos local. Entregamos en mano en Guadalajara sin costo si nos queda de paso; eso lo acordamos por WhatsApp."},
   {c:"Garantía", q:"¿Cómo funciona la garantía?", r:"Noventa días desde que te llega. Si una brocha suelta pelo, se afloja o raya, nos mandas una foto por WhatsApp y te enviamos el reemplazo. Sin ticket y sin devolver la vieja."},
   {c:"Garantía", q:"¿Y si no me gusta?", r:"Tienes treinta días para decirnos. Si la pieza está sin usar y en su caja, te devolvemos tu dinero completo. Si ya la usaste y no te convenció, cuéntanos por qué: casi siempre es que te tocaba otra pieza y eso lo arreglamos con un cambio."},
@@ -85,7 +85,7 @@ const FAQ = [
   {c:"Elegir", q:"¿Son veganas?", r:"Sí. Todas las cerdas son sintéticas. Además de que nadie sale lastimado, la fibra sintética se lleva mejor con productos en crema y suelta menos pelo."}
 ];
 
-const CINTA = ["Cada brocha sabe su lugar","Garantía de 90 días, sin ticket","Armado a mano en Guadalajara","Envío el mismo día en la ciudad","Pago seguro en la página"];
+const CINTA = ["Cada brocha sabe su lugar","Garantía de 90 días, sin ticket","Pocas piezas, nada que sobre","Envío el mismo día en la ciudad","Pago seguro en la página"];
 
 /* ---------- 3. UTILIDADES ---------- */
 const $  = s => document.querySelector(s);
@@ -294,21 +294,34 @@ const descDe = p => (COPY[p.sku]?.desc || "").replace("{AHORRO}", ahorroSistema(
 function placa(p){
   const c = COPY[p.sku] || {}; const z = PIEZAS[p.sku] || null; const {tit, sub} = titulo(p);
   const sello = p.nuevo ? `<span class="sello sello--nuevo">Nuevo</span>` : (c.sello ? `<span class="sello">${esc(c.sello)}</span>` : "");
-  return `<article class="placa placa-p placa--${z ? z.placa : "hueso"}" data-sku="${esc(p.sku)}" ${z && z.grande ? 'data-grande' : ''}>
+  const vivo = p.activo !== false;
+  const dibujo = z ? objHTML(z.obj, tit, `style="--ancho:${z.ancho};--giro:${z.giro}deg;--dy:${z.dy||"0%"}"`) : marcaHTML();
+  const escena = vivo
+    ? `<button class="placa__esc" type="button" data-ficha="${esc(p.sku)}" aria-label="Ver ${esc(tit)}">${dibujo}</button>`
+    : `<div class="placa__esc">${dibujo}</div>`;
+  const rotulo = vivo
+    ? `<h3><button type="button" data-ficha="${esc(p.sku)}">${esc(tit)}</button></h3>`
+    : `<h3>${esc(tit)}</h3>`;
+  /* La bolsa esta apagada: cada producto manda a WhatsApp en vez de agregar. */
+  const accion = vivo
+    ? `<a class="link placa__wa" href="https://wa.me/${WA}?text=${encodeURIComponent("Hola NIXA, quiero preguntar por " + tit + ".")}" target="_blank" rel="noopener">Preguntar por WhatsApp</a>`
+    : `<div class="pronto">
+        <span>Próximamente</span>
+        <a class="link" href="mailto:contacto@nixa.mx?subject=${encodeURIComponent("Avísame cuando esté: " + tit)}">Avísame</a>
+      </div>`;
+  return `<article class="placa placa-p placa--${z ? z.placa : "hueso"}${vivo ? "" : " placa--pronto"}" data-sku="${esc(p.sku)}" ${z && z.grande ? 'data-grande' : ''}>
     <div class="placa__cab">
       <span class="placa__no num">N° ${NUM[p.sku] || "—"}</span>${sello}
     </div>
-    <button class="placa__esc" type="button" data-ficha="${esc(p.sku)}" aria-label="Ver ${esc(tit)}">
-      ${z ? objHTML(z.obj, tit, `style="--ancho:${z.ancho};--giro:${z.giro}deg;--dy:${z.dy||"0%"}"`) : marcaHTML()}
-    </button>
+    ${escena}
     <div class="placa__txt">
       <div>
-        <h3><button type="button" data-ficha="${esc(p.sku)}">${esc(tit)}</button></h3>
+        ${rotulo}
         ${sub ? `<p class="sub">${esc(sub)}</p>` : ""}
         <span class="precio">${money(p.precio)}<span>MXN</span></span>
+        ${vivo ? accion : ""}
       </div>
-      <button class="mas" type="button" data-sku="${esc(p.sku)}" aria-label="Agregar ${esc(tit)} a la bolsa">
-        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.5v13M1.5 8h13"/></svg></button>
+      ${vivo ? "" : accion}
     </div>
   </article>`;
 }
@@ -320,7 +333,7 @@ async function cargar(){
   try {
     if (!sb) throw new Error("sin cliente");
     const r = await Promise.all([
-      sb.from("productos").select("sku,nombre,precio,activo,nuevo").eq("activo", true).order("precio",{ascending:false}),
+      sb.from("productos").select("sku,nombre,precio,activo,nuevo").order("precio",{ascending:false}),
       sb.from("config").select("clave,valor").in("clave",["envio_gratis_desde","envio_gdl","envio_nacional"])
     ]);
     data = r[0].data; error = r[0].error; cfg = r[1].data;
@@ -340,9 +353,11 @@ async function cargar(){
       <br><a class="link" style="margin-top:14px" href="https://wa.me/${WA}" target="_blank" rel="noopener">Escríbenos por WhatsApp</a></p>`;
     return;
   }
-  PROD = data;
+  /* Los que estan en pausa tambien se muestran: foto, nombre y precio, con
+     "Proximamente" en lugar del boton. Asi el campo `activo` deja rastro. */
+  PROD = data.filter(p => p.activo !== false);
   const pos = s => { const i = ORDEN.indexOf(s); return i < 0 ? 99 : i; };
-  lista.innerHTML = [...PROD].sort((a,b) => pos(a.sku) - pos(b.sku)).map(placa).join("");
+  lista.innerHTML = [...data].sort((a,b) => pos(a.sku) - pos(b.sku)).map(placa).join("");
 
   $$(".mas[data-sku]").forEach(b => b.onclick = () => agrega(b.dataset.sku, b));
   $$("[data-ficha]").forEach(b => b.onclick = () => abreFicha(b.dataset.ficha));
@@ -1028,9 +1043,11 @@ function animaciones(){
        no salta, la garantia nunca se queda en "00 dias". */
     el.textContent = String(meta);
     if (!window.gsap || !window.ScrollTrigger) return;
-    el.textContent = pinta(0);
-    gsap.to(obj, {v:meta, duration:1.4, ease:"power2.out", scrollTrigger:{trigger:el, start:"top 85%", once:true}, onUpdate(){ el.textContent = pinta(Math.round(obj.v)); }, onComplete(){ el.textContent = String(meta); }});
-    setTimeout(() => { if (el.textContent !== String(meta)) el.textContent = String(meta); }, 2000);
+    /* El odometro no se pone en 00 al cargar: arranca cuando la tarjeta entra en
+       pantalla. Antes de eso se lee 90, no 00. Si el disparador no salta, se queda 90. */
+    gsap.fromTo(obj, {v:0}, {v:meta, duration:1.4, ease:"power2.out", immediateRender:false,
+      scrollTrigger:{trigger:el, start:"top 85%", once:true, onEnter(){ el.textContent = pinta(0); }},
+      onUpdate(){ el.textContent = pinta(Math.round(obj.v)); }, onComplete(){ el.textContent = String(meta); }});
   });
 }
 

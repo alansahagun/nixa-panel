@@ -783,9 +783,11 @@ h2.rev.lineas{opacity:1;transform:none}
 /* catalogo apagado: se enciende quitando el atributo */
 [data-venta="0"]{display:none !important}
 .garantia__frase{font-family:var(--serif);font-weight:400;font-size:clamp(1.7rem,3.4vw,2.6rem);line-height:1.1;color:var(--marfil-noche);max-width:22ch;margin-bottom:clamp(24px,4vw,44px)}
-
-/* --- El Kit N°1 no esta en el catalogo (la coleccion esta apagada): no hay compra posible.
-   Se ocultan los dos botones de compra del bloque del kit: agregar a la bolsa metia un
-   articulo fantasma (bolsa 1, carrito vacio, total 0) y la ficha del kit abre vacia.
-   Al meter KIT1 en la tabla de productos, se quita esta regla. --- */
-#agregaKit{display:none}
+/* bolsa apagada: sin cobro configurado no se puede comprar. Se enciende quitando este bloque. */
+#agregaKit,#agregaFicha,#agregaReco,#btnBolsa,#otraVezFila .mas{display:none}
+.placa__wa{font-size:.86rem;margin-top:8px;color:var(--vino);width:max-content;max-width:100%}
+/* producto en pausa: se ve, no se compra */
+.placa--pronto .placa__esc{cursor:default}
+.pronto{display:flex;flex-direction:column;align-items:flex-end;gap:4px;text-align:right}
+.pronto span{font:500 10.5px/1 var(--label);letter-spacing:.18em;text-transform:uppercase;color:var(--gris)}
+.pronto .link{font-size:.92rem}
