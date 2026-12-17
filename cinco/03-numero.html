@@ -6,13 +6,14 @@
 <title>03 · El número — NIXA</title>
 <link rel="stylesheet" href="fonts-local.css">
 <style>
+  a{color:inherit}
   :root{
     --crema:#F2ECE1; --vino:#401F24; --vino-suave:#6B4A4E; --rosa:#C08A84; --oro:#B9924C;
     --linea:rgba(64,31,36,.16); --serif:"Bodoni Moda",Georgia,serif; --sans:"Instrument Sans",system-ui,sans-serif;
   }
   *{box-sizing:border-box;margin:0;padding:0}
   body{background:var(--crema);color:var(--vino);font-family:var(--sans);overflow-x:hidden}
-  .display{font-family:var(--serif);font-variation-settings:"opsz" 96;font-weight:400;line-height:.92;letter-spacing:-.02em}
+  .display{font-family:var(--serif);font-optical-sizing:auto;font-weight:400;line-height:.92;letter-spacing:-.02em}
   .display-s{font-family:var(--serif);font-variation-settings:"opsz" 6;font-weight:400}
   .rotulo{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--vino-suave)}
 
@@ -20,7 +21,7 @@
     align-items:baseline;padding:22px 40px;background:var(--crema)}
   header.top::after{content:"";position:absolute;left:0;right:0;top:100%;height:16px;
     background:linear-gradient(var(--crema),rgba(242,236,225,0));pointer-events:none}
-  header.top .marca{font-size:13px;letter-spacing:.34em;text-transform:uppercase}
+  header.top .marca{font-size:13px;letter-spacing:.34em;text-transform:uppercase;text-decoration:none;color:inherit}
   header.top .marca b{font-weight:500}
 
   .portada{min-height:100svh;display:grid;grid-template-rows:1fr auto;padding:120px 40px 48px;position:relative;overflow:hidden}
@@ -65,8 +66,9 @@
   .cierre{padding:130px 40px 120px;border-top:1px solid var(--linea);display:grid;grid-template-columns:1fr 1fr;gap:7vw}
   .cierre h2{font-size:clamp(36px,5.6vw,74px)}
   .cierre p{font-size:16px;line-height:1.6;color:var(--vino-suave);margin-bottom:18px;max-width:40ch}
-  .ir{display:inline-flex;gap:10px;align-items:center;margin-top:14px;text-decoration:none;border-bottom:1px solid var(--vino);
+  .ir{position:relative;display:inline-flex;gap:10px;align-items:center;margin-top:14px;text-decoration:none;border-bottom:1px solid var(--vino);
     padding-bottom:4px;font-size:14px}
+  .ir::after{content:"";position:absolute;left:0;right:0;top:-11px;bottom:-11px}
   .ir:hover{gap:16px}
   .siguiente{display:flex;justify-content:space-between;align-items:baseline;gap:24px;padding:34px 40px;
     border-top:1px solid var(--linea);text-decoration:none;color:inherit}
@@ -93,12 +95,15 @@
     .escena{height:auto}
     .escena .fijo{position:relative;height:auto}
   }
+
+  /* anillo de foco visible y consistente en las cinco */
+  :focus-visible{outline:2px solid var(--vino);outline-offset:3px;border-radius:2px}
 </style>
 </head>
 <body>
 
 <header class="top">
-  <span class="marca"><b>NIXA</b> · Beauty</span>
+  <a class="marca" href="../index.html" aria-label="NIXA, volver a la tienda"><b>NIXA</b> · Beauty</a>
   <span class="rotulo">Estudio 03 / 05</span>
 </header>
 
@@ -134,8 +139,8 @@
   </div>
 </section>
 
-<a class="siguiente" href="../abrir.html">
-  <span class="rotulo">Siguiente · 04 · en obra</span>
+<a class="siguiente" href="04-pelo.html">
+  <span class="rotulo">Siguiente · 04 · Por qué dura</span>
   <span class="t">El pelo</span>
 </a>
 

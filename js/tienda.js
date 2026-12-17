@@ -75,8 +75,8 @@ const FAQ = [
   {c:"Pagos", q:"¿Puedo pagar en efectivo al recibir?", r:"En Guadalajara sí, si nos lo pides por WhatsApp antes de cerrar el pedido. Fuera de la ciudad no, porque la paquetería no cobra por nosotros."},
   {c:"Pagos", q:"¿Dan factura?", r:"Sí. Escríbenos con tus datos fiscales el mismo día de la compra y te la mandamos por correo."},
   {c:"Envíos", q:"¿Cuánto tarda en llegar?", r:"En Guadalajara y su zona metropolitana, el mismo día si pides antes de las dos de la tarde. Al resto del país, de dos a cuatro días hábiles por paquetería, con guía para que lo rastrees."},
-  {c:"Envíos", q:"¿Cuánto cuesta el envío?", r:"Gratis a partir de $599. Debajo de eso, $69 en Guadalajara y $129 al resto del país. El costo aparece antes de pagar, nunca después."},
-  {c:"Envíos", q:"¿Puedo recoger?", r:"Todavía no tenemos local. Entregamos en mano en Guadalajara sin costo si tu pedido pasa de $599 y nos queda de paso; eso lo acordamos por WhatsApp."},
+  {c:"Envíos", q:"¿Cuánto cuesta el envío?", r:"$69 en Guadalajara y $129 al resto del país. El costo aparece antes de pagar, nunca después."},
+  {c:"Envíos", q:"¿Puedo recoger?", r:"Todavía no tenemos local. Entregamos en mano en Guadalajara sin costo si nos queda de paso; eso lo acordamos por WhatsApp."},
   {c:"Garantía", q:"¿Cómo funciona la garantía?", r:"Noventa días desde que te llega. Si una brocha suelta pelo, se afloja o raya, nos mandas una foto por WhatsApp y te enviamos el reemplazo. Sin ticket y sin devolver la vieja."},
   {c:"Garantía", q:"¿Y si no me gusta?", r:"Tienes treinta días para decirnos. Si la pieza está sin usar y en su caja, te devolvemos tu dinero completo. Si ya la usaste y no te convenció, cuéntanos por qué: casi siempre es que te tocaba otra pieza y eso lo arreglamos con un cambio."},
   {c:"Cuidado", q:"¿Cómo lavo las brochas?", r:"Agua tibia y jabón neutro, una vez a la semana. Dos pasadas por el tapete, enjuagas hasta que el agua salga clara y las secas acostadas con la cabeza fuera de la mesa. Así no se deforman ni le entra agua al mango."},
@@ -108,11 +108,16 @@ let sb = null;
 try { sb = window.supabase?.createClient(SB_URL, SB_KEY); } catch {}
 
 /* ---------- 4. MARCA ---------- */
-Promise.all([`${IMG}/marca-v7.svg`,`${IMG}/brochas-v4.svg`].map(u => fetch(u).then(r => r.ok ? r.text() : "").catch(() => "")))
-  .then(ts => { const s = $("#sprite"); s.innerHTML = ts.join("");
-                s.hidden = false; s.style.cssText = "position:absolute;width:0;height:0;overflow:hidden"; });
+/* El sprite de la marca va incrustado en el HTML: sin JS y sin red el wordmark
+   se ve. Solo se pide por red si por alguna razon no vino en el documento. */
+if (!$("#lockup")){
+  Promise.all([`${IMG}/marca-v7.svg`,`${IMG}/brochas-v4.svg`].map(u => fetch(u).then(r => r.ok ? r.text() : "").catch(() => "")))
+    .then(ts => { const t = ts.join(""); if (!t) return; const s = $("#sprite"); s.innerHTML = t;
+                  s.hidden = false; s.style.cssText = "position:absolute;width:0;height:0;overflow:hidden"; });
+}
 
-$("#cinta").innerHTML = [...CINTA, ...CINTA].map(t =>
+const cinta = $("#cinta");
+if (cinta) cinta.innerHTML = [...CINTA, ...CINTA].map(t =>
   `<span>${esc(t)}<svg viewBox="0 0 885.8 955.7" aria-hidden="true"><use href="#abanico"/></svg></span>`).join("");
 
 /* el mapa del rostro: un dibujo, una zona encendida */
@@ -411,7 +416,7 @@ function abreFicha(sku){
       <h2 id="tituloModal">${esc(tit)}</h2>
       <div class="f-precio">
         <span class="v">${money(p.precio)}</span>
-        <span class="ced">MXN · Envío gratis desde ${money(ENVIO.gratis_desde)}</span>
+        <span class="ced">MXN</span>
       </div>
       ${descDe(p) ? `<p class="f-desc">${esc(descDe(p))}</p>` : ""}
       <div class="f-acciones">
@@ -420,7 +425,6 @@ function abreFicha(sku){
         <a class="btn btn--linea" href="https://wa.me/${WA}?text=${waTxt}" target="_blank" rel="noopener">Preguntar por WhatsApp</a>
       </div>
       <ul class="confia">
-        <li>${palomita}<span><b>Envío gratis</b> desde ${money(ENVIO.gratis_desde)}. En Guadalajara, el mismo día.</span></li>
         <li>${palomita}<span><b>90 días de garantía.</b> Si falla, te mandamos el reemplazo sin ticket.</span></li>
         <li>${palomita}<span><b>Pago seguro.</b> Tarjeta, meses sin intereses, OXXO o transferencia.</span></li>
       </ul>
@@ -559,15 +563,11 @@ function pinta(){
   $("#aPaso2").disabled = t === 0;
   $("#aPaso2").style.opacity = t === 0 ? .45 : 1;
 
+  /* Por ahora no se anuncia envío gratis: la barra de progreso desaparece.
+     El umbral sigue vivo en el cálculo (js/tienda.js, ENVIO.gratis_desde) para
+     no cambiar lo que paga quien ya pasa de él. */
   const barra = $("#envioBarra");
-  if (t > 0){
-    barra.hidden = false;
-    const falta = ENVIO.gratis_desde - t;
-    $("#envioTexto").innerHTML = falta > 0
-      ? `Te faltan <b>${money(falta)}</b> para el envío gratis.`
-      : `<b>Ya tienes envío gratis.</b> Lo armamos hoy mismo.`;
-    $("#envioRiel").style.width = Math.min(100, (t/ENVIO.gratis_desde)*100) + "%";
-  } else barra.hidden = true;
+  if (barra) barra.hidden = true;
 
   $$("[data-quita]").forEach(b => b.onclick = () => { delete bolsa[b.dataset.quita]; guarda.escribir("nixa.bolsa", bolsa); pinta(); });
   $$("[data-mas]").forEach(b => b.onclick = () => { bolsa[b.dataset.mas]++; guarda.escribir("nixa.bolsa", bolsa); pinta(); });
@@ -851,11 +851,17 @@ function pintaFaq(){
 let io = null;
 function revela(raiz){
   const els = (raiz || document).querySelectorAll(".rev:not(.visto), .rev-marca:not(.visto), .sep:not(.visto)");
-  if (sinMovimiento){ els.forEach(e => e.classList.add("visto")); return; }
-  io = io || new IntersectionObserver(es => es.forEach(e => {
-    if (e.isIntersecting){ e.target.classList.add("visto"); io.unobserve(e.target); }
-  }), {rootMargin:"0px 0px -10% 0px", threshold:.08});
-  els.forEach(el => io.observe(el));
+  if (sinMovimiento){ els.forEach(e => e.classList.add("visto")); window.__revListo = true; return; }
+  try{
+    io = io || new IntersectionObserver(es => es.forEach(e => {
+      if (e.isIntersecting){ e.target.classList.add("visto"); io.unobserve(e.target); }
+    }), {rootMargin:"0px 0px -10% 0px", threshold:.08});
+    els.forEach(el => io.observe(el));
+  }catch(err){
+    /* sin IntersectionObserver el contenido no puede quedarse escondido */
+    els.forEach(el => el.classList.add("visto"));
+  }
+  window.__revListo = true;
 }
 function titulosPorLineas(){
   if (sinMovimiento || !window.gsap || typeof SplitText === "undefined") return;
@@ -1018,8 +1024,13 @@ function animaciones(){
     // odometro: siempre la misma cantidad de digitos, para que lo de al lado no brinque
     const meta = parseInt(el.dataset.cuenta, 10), digitos = String(meta).length, obj = {v:0};
     const pinta = n => String(n).padStart(digitos, "0");
+    /* El numero real va escrito desde el HTML: si GSAP no llega o el disparador
+       no salta, la garantia nunca se queda en "00 dias". */
+    el.textContent = String(meta);
+    if (!window.gsap || !window.ScrollTrigger) return;
     el.textContent = pinta(0);
     gsap.to(obj, {v:meta, duration:1.4, ease:"power2.out", scrollTrigger:{trigger:el, start:"top 85%", once:true}, onUpdate(){ el.textContent = pinta(Math.round(obj.v)); }, onComplete(){ el.textContent = String(meta); }});
+    setTimeout(() => { if (el.textContent !== String(meta)) el.textContent = String(meta); }, 2000);
   });
 }
 
@@ -1065,7 +1076,7 @@ document.addEventListener("keydown", e => {
 
 // WhatsApp: dudas, soporte y seguimiento. La caja está en la página.
 const waLink = t => `https://wa.me/${WA}?text=${encodeURIComponent(t)}`;
-$("#waGarantia").href = waLink("Hola NIXA, tengo una duda sobre la garantía.");
+if ($("#waGarantia")) $("#waGarantia").href = waLink("Hola NIXA, tengo una duda sobre la garantía.");
 $("#waFaq").href      = waLink("Hola NIXA, tengo una pregunta antes de comprar.");
 ["#waPie","#waMenu","#waBarra"].forEach(s => { const a = $(s); if (a) a.href = `https://wa.me/${WA}`; });
 $("#certFolio").textContent = "NX-" + String(new Date().getFullYear()).slice(2) + "-" + String(Math.floor(Math.random()*900+100));

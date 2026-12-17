@@ -6,13 +6,14 @@
 <title>05 · La compra — NIXA</title>
 <link rel="stylesheet" href="fonts-local.css">
 <style>
+  a{color:inherit}
   :root{
     --crema:#F2ECE1; --vino:#401F24; --vino-suave:#6B4A4E; --rosa:#C08A84; --oro:#B9924C;
     --linea:rgba(64,31,36,.16); --serif:"Bodoni Moda",Georgia,serif; --sans:"Instrument Sans",system-ui,sans-serif;
   }
   *{box-sizing:border-box;margin:0;padding:0}
   body{background:var(--crema);color:var(--vino);font-family:var(--sans);overflow-x:hidden}
-  .display{font-family:var(--serif);font-variation-settings:"opsz" 96;font-weight:400;line-height:.92;letter-spacing:-.02em}
+  .display{font-family:var(--serif);font-optical-sizing:auto;font-weight:400;line-height:.92;letter-spacing:-.02em}
   .display-s{font-family:var(--serif);font-variation-settings:"opsz" 6;font-weight:400}
   .rotulo{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--vino-suave)}
 
@@ -20,7 +21,7 @@
     align-items:baseline;padding:22px 40px;background:var(--crema)}
   header.top::after{content:"";position:absolute;left:0;right:0;top:100%;height:16px;
     background:linear-gradient(var(--crema),rgba(242,236,225,0));pointer-events:none}
-  header.top .marca{font-size:13px;letter-spacing:.34em;text-transform:uppercase}
+  header.top .marca{font-size:13px;letter-spacing:.34em;text-transform:uppercase;text-decoration:none;color:inherit}
   header.top .marca b{font-weight:500}
 
   .portada{min-height:100svh;display:grid;grid-template-rows:1fr auto;padding:120px 40px 48px;position:relative;overflow:hidden}
@@ -71,8 +72,9 @@
   .tabla div{display:flex;justify-content:space-between;gap:20px;padding:13px 0;border-bottom:1px solid var(--linea);
     font-size:13.5px;color:var(--vino-suave)}
   .tabla div b{font-weight:500;color:var(--vino)}
-  .ir{display:inline-flex;gap:10px;align-items:center;margin-top:22px;text-decoration:none;border-bottom:1px solid var(--vino);
+  .ir{position:relative;display:inline-flex;gap:10px;align-items:center;margin-top:22px;text-decoration:none;border-bottom:1px solid var(--vino);
     padding-bottom:4px;font-size:14px}
+  .ir::after{content:"";position:absolute;left:0;right:0;top:-11px;bottom:-11px}
   .siguiente{display:flex;justify-content:space-between;align-items:baseline;gap:24px;padding:34px 40px;
     border-top:1px solid var(--linea);text-decoration:none;color:inherit}
   .siguiente .t{font-family:var(--serif);font-variation-settings:"opsz" 96;font-size:clamp(28px,4vw,48px);transition:transform .4s cubic-bezier(.2,.7,.2,1)}
@@ -101,12 +103,15 @@
     .escena{height:auto}
     .escena .fijo{position:relative;height:auto;gap:40px}
   }
+
+  /* anillo de foco visible y consistente en las cinco */
+  :focus-visible{outline:2px solid var(--vino);outline-offset:3px;border-radius:2px}
 </style>
 </head>
 <body>
 
 <header class="top">
-  <span class="marca"><b>NIXA</b> · Beauty</span>
+  <a class="marca" href="../index.html" aria-label="NIXA, volver a la tienda"><b>NIXA</b> · Beauty</a>
   <span class="rotulo">Estudio 05 / 05</span>
 </header>
 
@@ -145,7 +150,7 @@
       <div>
         <div class="paso" id="pasoN">01 · La bolsa</div>
         <h3 id="pasoT">Eliges el kit y lo agregas.</h3>
-        <p id="pasoP">Si el pedido pasa de $599, el envío va incluido. Debajo de eso, el costo aparece en la bolsa, antes de pagar.</p>
+        <p id="pasoP">El costo del envío aparece en la bolsa, antes de pagar.</p>
       </div>
     </div>
   </div>
@@ -158,7 +163,6 @@
     <div class="tabla">
       <div><span>Envío en Guadalajara</span><b>$69</b></div>
       <div><span>Envío al resto del país</span><b>$129</b></div>
-      <div><span>Gratis a partir de</span><b>$599</b></div>
       <div><span>Pago</span><b>Tarjeta, MSI, transferencia u OXXO</b></div>
     </div>
     <a class="ir" href="https://nixa.mx" target="_blank" rel="noopener">Comprar en la tienda <span>↗</span></a>
@@ -178,7 +182,7 @@
   var cifra=document.getElementById('cifra');
   var nodos=[].slice.call(document.querySelectorAll('.nodo'));
   var P=[
-    {cab:'La bolsa',n:'01 · La bolsa',t:'Eliges el kit y lo agregas.',p:'Si el pedido pasa de $599, el envío va incluido. Debajo de eso, el costo aparece en la bolsa, antes de pagar.',c:'<i>$</i>298<small>MXN · KIT N°1</small>'},
+    {cab:'La bolsa',n:'01 · La bolsa',t:'Eliges el kit y lo agregas.',p:'El costo del envío aparece en la bolsa, antes de pagar.',c:'<i>$</i>298<small>MXN · KIT N°1</small>'},
     {cab:'El envío',n:'02 · El envío',t:'Sale el mismo día en Guadalajara.',p:'Si pides antes de las dos de la tarde, llega ese día. Al resto del país, de dos a cuatro días hábiles, con guía para rastrearlo.',c:'+<i>$</i>69<small>ENVÍO · GDL</small>'},
     {cab:'La entrega',n:'03 · La entrega',t:'Se paga aquí, no en el banco.',p:'Tarjeta, meses sin intereses, transferencia u OXXO. El cobro lo procesa Mercado Pago en su pantalla segura: la tienda nunca ve los datos de tu tarjeta.',c:'<i>$</i>367<small>KIT + ENVÍO EN GDL</small>'}
   ];

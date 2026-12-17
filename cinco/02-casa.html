@@ -12,7 +12,7 @@
   }
   *{box-sizing:border-box;margin:0;padding:0}
   body{background:var(--crema);color:var(--vino);font-family:var(--sans);overflow-x:hidden}
-  .display{font-family:var(--serif);font-variation-settings:"opsz" 96;font-weight:400;line-height:.92;letter-spacing:-.02em}
+  .display{font-family:var(--serif);font-optical-sizing:auto;font-weight:400;line-height:.92;letter-spacing:-.02em}
   .display-s{font-family:var(--serif);font-variation-settings:"opsz" 6;font-weight:400}
   .rotulo{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--vino-suave)}
   a{color:inherit}
@@ -21,7 +21,7 @@
     align-items:baseline;padding:22px 40px;background:var(--crema)}
   header.top::after{content:"";position:absolute;left:0;right:0;top:100%;height:16px;
     background:linear-gradient(var(--crema),rgba(242,236,225,0));pointer-events:none}
-  header.top .marca{font-size:13px;letter-spacing:.34em;text-transform:uppercase}
+  header.top .marca{font-size:13px;letter-spacing:.34em;text-transform:uppercase;text-decoration:none;color:inherit}
   header.top .marca b{font-weight:500}
 
   .portada{min-height:100svh;display:grid;grid-template-rows:1fr auto;padding:120px 40px 48px;position:relative;overflow:hidden}
@@ -55,8 +55,9 @@
   .precio .cifra i{font-family:var(--sans);font-style:normal;font-size:.52em;vertical-align:.28em;margin-right:.05em}
   .precio .mxn{font-size:12px;letter-spacing:.18em;color:var(--vino-suave)}
   .envio{font-size:13.5px;color:var(--vino-suave);border-top:1px solid var(--linea);padding-top:14px;max-width:34ch}
-  .ir{display:inline-flex;align-items:center;gap:10px;margin-top:26px;text-decoration:none;
+  .ir{position:relative;display:inline-flex;align-items:center;gap:10px;margin-top:26px;text-decoration:none;
     border-bottom:1px solid var(--vino);padding-bottom:4px;font-size:14px;letter-spacing:.02em}
+  .ir::after{content:"";position:absolute;left:0;right:0;top:-11px;bottom:-11px}
   .ir:hover{gap:16px}
   .siguiente{display:flex;justify-content:space-between;align-items:baseline;gap:24px;padding:34px 40px;
     border-top:1px solid var(--linea);text-decoration:none}
@@ -88,12 +89,15 @@
     .escena .fijo{position:relative;height:auto;gap:40px}
     .pieza{opacity:1!important;transform:none!important}
   }
+
+  /* anillo de foco visible y consistente en las cinco */
+  :focus-visible{outline:2px solid var(--vino);outline-offset:3px;border-radius:2px}
 </style>
 </head>
 <body>
 
 <header class="top">
-  <span class="marca"><b>NIXA</b> · Beauty</span>
+  <a class="marca" href="../index.html" aria-label="NIXA, volver a la tienda"><b>NIXA</b> · Beauty</a>
   <span class="rotulo">Estudio 02 / 05</span>
 </header>
 
@@ -128,13 +132,13 @@
   <div class="lado">
     <p>Diez brochas, ni una más. La caja no trae relleno: trae lo que se usa, en el orden en que se usa, y una tarjeta que lo explica sin que tengas que buscar en internet.</p>
     <div class="precio"><span class="cifra"><i>$</i>298</span><span class="mxn">MXN</span></div>
-    <p class="envio">Envío gratis desde $599 · en Guadalajara, el mismo día</p>
+    <p class="envio">En Guadalajara, el mismo día</p>
     <a class="ir" href="https://nixa.mx" target="_blank" rel="noopener">Ver el Kit N°1 en la tienda <span>↗</span></a>
   </div>
 </section>
 
-<a class="siguiente" href="../abrir.html">
-  <span class="rotulo">Siguiente · 03 · en obra</span>
+<a class="siguiente" href="03-numero.html">
+  <span class="rotulo">Siguiente · 03 · Las diez, una por una</span>
   <span class="t">El número</span>
 </a>
 
