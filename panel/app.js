@@ -1185,11 +1185,14 @@ function calcProv() {
   if (!$('#cpTc').value) $('#cpTc').value = CONF.tipo_cambio;
   const fob = parseFloat($('#cpFob').value || 0), sets = parseInt($('#cpSets').value || 0, 10), tc = parseFloat($('#cpTc').value || 0), imp = parseFloat($('#cpImp').value);
   const fleteDado = $('#cpFlete').value !== '', flete = fleteDado ? parseFloat($('#cpFlete').value || 0) : sets * CONF.importacion_peso_kit_kg * CONF.importacion_flete_usd_kg;
+  const camposExtra = [['agente aduanal', '#cpAgente'], ['terrestre', '#cpTerrestre'], ['CFS', '#cpCfs'], ['empaque', '#cpEmpaque']];
+  const extra = camposExtra.reduce((a, [, s]) => a + (parseFloat($(s).value || 0) || 0), 0);
   const res = $('#cpRes'), canales = $('#cpCanales'), guarda = $('#cpGuardar');
   $('#cpNota').textContent = fleteDado ? '' : `El envío lo estimé en ${usd(flete)}: ${sets || 0} sets × ${CONF.importacion_peso_kit_kg} kg × ${usd(CONF.importacion_flete_usd_kg)} por kg. Si el proveedor te da el precio del envío, ponlo arriba.`;
+  if (extra > 0) $('#cpNota').textContent += `${$('#cpNota').textContent ? ' ' : ''}Además ${moneyC(extra)} por set de agente aduanal, terrestre, CFS y empaque: esos cuatro no pagan arancel.`;
   canales.innerHTML = '';
   if (!(fob > 0) || !(sets > 0) || !(tc > 0)) { res.classList.add('vacia'); $('#cpUnit').textContent = '—'; $('#cpTot').textContent = '—'; guarda.disabled = true; return null; }
-  const total = (fob * sets + flete) * tc * (1 + imp), unit = total / sets;
+  const total = ((fob * sets + flete) * tc * (1 + imp)) + extra * sets, unit = total / sets;
   res.classList.remove('vacia'); $('#cpUnit').textContent = moneyC(unit); $('#cpTot').textContent = money(total);
   const p = D.provs.find(x => String(x.id) === $('#cpProv').value);
   const prod = productos.find(x => x.sku === (skusDe(p?.para)[0] || 'KIT1'));
@@ -1204,7 +1207,7 @@ function calcProv() {
   guarda.textContent = p ? `Guardar ${moneyC(unit)} en ${p.nombre.split(' (')[0]}` : 'Elige un proveedor para guardar';
   return { fob, unit, p };
 }
-['#cpFob', '#cpSets', '#cpFlete', '#cpTc', '#cpImp'].forEach(s => $(s).addEventListener('input', calcProv));
+['#cpFob', '#cpSets', '#cpFlete', '#cpTc', '#cpImp', '#cpAgente', '#cpTerrestre', '#cpCfs', '#cpEmpaque'].forEach(s => $(s).addEventListener('input', calcProv));
 $('#cpSets').addEventListener('input', () => $('#cpSets').dataset.tocado = '1');
 $('#cpProv').addEventListener('change', () => { const p = D.provs.find(x => String(x.id) === $('#cpProv').value); if (p) llenaCalcDesde(p); else calcProv(); });
 $('#cpGuardar').onclick = async () => {
@@ -1212,7 +1215,8 @@ $('#cpGuardar').onclick = async () => {
   const unit = Math.round(r.unit * 100) / 100;
   const { error } = await sb.from('proveedores').update({ precio_usd: r.fob, costo_puesto: unit, actualizado: new Date().toISOString() }).eq('id', r.p.id);
   if (error) return toast('No se guardó: ' + error.message);
-  await anota(`Proveedores · ${r.p.nombre}: costo puesto ${moneyC(unit)} por set (fábrica ${usd(r.fob)}, ${$('#cpSets').value} sets, ${$('#cpImp').selectedOptions[0].text.split(':')[0].toLowerCase()}).`);
+  const extraTxt = camposExtra.filter(([, s]) => (parseFloat($(s).value || 0) || 0) > 0).map(([n, s]) => `${n} ${moneyC(parseFloat($(s).value || 0))}`).join(', ');
+  await anota(`Proveedores · ${r.p.nombre}: costo puesto ${moneyC(unit)} por set (fábrica ${usd(r.fob)}, ${$('#cpSets').value} sets, ${$('#cpImp').selectedOptions[0].text.split(':')[0].toLowerCase()}${extraTxt ? '; ' + extraTxt : ''}).`);
   toast('Costo guardado en el proveedor'); cargarProveedores(); cargarBitacora();
   if (r.p.etapa === 'elegido') ofreceCosto({ ...r.p, costo_puesto: unit });
 };

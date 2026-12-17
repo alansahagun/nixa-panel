@@ -11,7 +11,7 @@
 const SB_URL = "https://jjtlkneoxmgcyrifckdf.supabase.co";
 const SB_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImpqdGxrbmVveG1nY3lyaWZja2RmIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODgzNjQ0ODcsImV4cCI6MjEwMzk0MDQ4N30.Ty2qZduVwcIfWuVAzb-judCXVIIpyBq2_D3bE2GsY7g";
 
-// ⚠️ PENDIENTE: número real de WhatsApp de NIXA. WhatsApp es soporte, no caja.
+// WhatsApp de NIXA, confirmado por Alan el 2026-12-16. Es soporte y también la vía para cerrar la compra mientras el pago en línea no esté abierto.
 const WA = "523311170857";
 
 // se sobreescriben con la tabla config del panel

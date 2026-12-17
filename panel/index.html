@@ -924,6 +924,10 @@ section{padding:0 0 32px}
               <label class="campo"><span>Envío total (US$)</span><input id="cpFlete" type="number" inputmode="decimal" step="0.01" min="0" placeholder="si lo dejas vacío, lo estimo"></label>
               <label class="campo"><span>Tipo de cambio</span><input id="cpTc" type="number" inputmode="decimal" step="0.01" min="0"></label>
               <label class="campo ancho"><span>Impuestos al entrar a México</span><select id="cpImp"><option value="0.335">Por paquetería (DHL, FedEx): 33.5%</option><option value="0.3433">Importación formal: 15% de arancel + IVA, 34.3%</option><option value="0">Ninguno: el precio ya viene puesto (DDP)</option></select></label>
+              <label class="campo"><span>Agente aduanal (MX$ por set)</span><input id="cpAgente" type="number" inputmode="decimal" step="0.01" min="0" value="0"></label>
+              <label class="campo"><span>Terrestre Manzanillo a Guadalajara (MX$ por set)</span><input id="cpTerrestre" type="number" inputmode="decimal" step="0.01" min="0" value="0"></label>
+              <label class="campo"><span>CFS y maniobras (MX$ por set)</span><input id="cpCfs" type="number" inputmode="decimal" step="0.01" min="0" value="0"></label>
+              <label class="campo"><span>Empaque (MX$ por set)</span><input id="cpEmpaque" type="number" inputmode="decimal" step="0.01" min="0" value="0"></label>
             </div>
             <div class="calc vacia" id="cpRes"><div><div class="l">Cada set, ya aquí</div><div class="v neto" id="cpUnit">—</div></div><div><div class="l">Todo el pedido</div><div class="v" id="cpTot">—</div></div></div>
             <p class="msg" id="cpNota"></p>
@@ -965,7 +969,7 @@ section{padding:0 0 32px}
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 <script>if (/[?&]prueba=1/.test(location.search)) { document.write('<script src="prueba.js"><\/script>'); }</script>
-<script src="app.js?v=20261216-confirma"></script>
+<script src="app.js?v=20261216-calc"></script>
 <script src="puerta.js?v=20261216-entrega"></script>
 </body>
 </html>
