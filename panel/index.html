@@ -11,6 +11,7 @@
 <title>Panel NIXA</title>
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="https://nixa.mx/icon.png">
+<link rel="manifest" href="manifest.webmanifest">
 
 <link rel="stylesheet" href="fuentes.css">
 <style>
@@ -943,7 +944,7 @@ section{padding:0 0 32px}
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
-<script src="prueba.js"></script>
+<script>if (/[?&]prueba=1/.test(location.search)) { document.write('<script src="prueba.js"><\/script>'); }</script>
 <script src="app.js?v=20261216-entrega"></script>
 <script src="puerta.js?v=20261216-entrega"></script>
 </body>
