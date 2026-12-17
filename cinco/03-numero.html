@@ -8,8 +8,8 @@
 <style>
   a{color:inherit}
   :root{
-    --crema:#F2ECE1; --vino:#401F24; --vino-suave:#6B4A4E; --rosa:#C08A84; --oro:#B9924C;
-    --linea:rgba(64,31,36,.16); --serif:"Bodoni Moda",Georgia,serif; --sans:"Instrument Sans",system-ui,sans-serif;
+    --crema:#F6F1EC; --vino:#3F2A22; --vino-suave:#6B5449; --rosa:#965F50; --oro:#856528;
+    --linea:rgba(63,42,34,.16); --serif:"Bodoni Moda",Georgia,serif; --sans:"Instrument Sans",system-ui,sans-serif;
   }
   *{box-sizing:border-box;margin:0;padding:0}
   body{background:var(--crema);color:var(--vino);font-family:var(--sans);overflow-x:hidden}
@@ -20,13 +20,13 @@
   header.top{position:fixed;top:0;left:0;right:0;z-index:40;display:flex;justify-content:space-between;
     align-items:baseline;padding:22px 40px;background:var(--crema)}
   header.top::after{content:"";position:absolute;left:0;right:0;top:100%;height:16px;
-    background:linear-gradient(var(--crema),rgba(242,236,225,0));pointer-events:none}
-  header.top .marca{font-size:13px;letter-spacing:.34em;text-transform:uppercase;text-decoration:none;color:inherit}
+    background:linear-gradient(var(--crema),rgba(246,241,236,0));pointer-events:none}
+  header.top .marca{display:inline-flex;align-items:center;min-height:44px;font-size:13px;letter-spacing:.34em;text-transform:uppercase;text-decoration:none;color:inherit}
   header.top .marca b{font-weight:500}
 
   .portada{min-height:100svh;display:grid;grid-template-rows:1fr auto;padding:120px 40px 48px;position:relative;overflow:hidden}
   .portada .diez{position:absolute;right:-2vw;bottom:-6vh;font-family:var(--serif);font-variation-settings:"opsz" 96;
-    font-size:min(46vw,600px);line-height:.7;color:rgba(64,31,36,.055);pointer-events:none}
+    font-size:min(46vw,600px);line-height:.7;color:rgba(63,42,34,.055);pointer-events:none}
   .portada h1{font-size:clamp(58px,13.5vw,170px);align-self:end;position:relative;z-index:2}
   .portada h1 em{font-style:italic;color:var(--rosa)}
   .portada .pie{display:flex;justify-content:space-between;gap:32px;align-items:end;
@@ -51,13 +51,13 @@
 
   .indice{display:flex;flex-direction:column;gap:0;border-top:1px solid var(--linea)}
   .indice .fila{display:flex;align-items:center;gap:14px;padding:9px 0;border-bottom:1px solid var(--linea);
-    color:rgba(64,31,36,.34);transition:color .3s,padding .3s}
+    color:rgba(63,42,34,.34);transition:color .3s,padding .3s}
   .indice .fila .n{font-family:var(--serif);font-variation-settings:"opsz" 6;font-size:15px;width:26px}
   .indice .fila .nom{font-size:12.5px;letter-spacing:.04em}
   .indice .fila .pt{flex:1;height:1px;background:currentColor;opacity:.25}
   .indice .fila.on{color:var(--vino);padding-left:10px}
   .indice .fila.on .pt{opacity:.9;background:var(--oro);height:1.5px}
-  .indice .fila.hecho{color:rgba(64,31,36,.6)}
+  .indice .fila.hecho{color:rgba(63,42,34,.6)}
 
   .medidor{position:absolute;left:40px;right:40px;bottom:28px;display:flex;align-items:center;gap:14px}
   .medidor .barra{flex:1;height:1px;background:var(--linea);position:relative}
@@ -99,7 +99,7 @@
   /* anillo de foco visible y consistente en las cinco */
   :focus-visible{outline:2px solid var(--vino);outline-offset:3px;border-radius:2px}
 </style>
-<script src="../js/medicion.js?v=1"></script>
+<script src="../js/medicion.js?v=2"></script>
 </head>
 <body>
 

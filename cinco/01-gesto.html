@@ -8,8 +8,8 @@
 <style>
   a{color:inherit}
   :root{
-    --crema:#F2ECE1; --crema2:#EAE2D4; --vino:#401F24; --vino-suave:#6B4A4E;
-    --rosa:#C08A84; --oro:#B9924C; --linea:rgba(64,31,36,.16);
+    --crema:#F6F1EC; --crema2:#E7D8CC; --vino:#3F2A22; --vino-suave:#6B5449;
+    --rosa:#965F50; --oro:#856528; --linea:rgba(63,42,34,.16);
     --serif:"Bodoni Moda",Georgia,serif; --sans:"Instrument Sans",system-ui,sans-serif;
   }
   *{box-sizing:border-box;margin:0;padding:0}
@@ -22,8 +22,8 @@
   header.top{position:fixed;top:0;left:0;right:0;z-index:40;display:flex;justify-content:space-between;
     align-items:baseline;padding:22px 40px;mix-blend-mode:normal;background:var(--crema)}
   header.top::after{content:"";position:absolute;left:0;right:0;top:100%;height:16px;
-    background:linear-gradient(var(--crema),rgba(242,236,225,0));pointer-events:none}
-  header.top .marca{font-size:13px;letter-spacing:.34em;text-transform:uppercase;text-decoration:none;color:inherit}
+    background:linear-gradient(var(--crema),rgba(246,241,236,0));pointer-events:none}
+  header.top .marca{display:inline-flex;align-items:center;min-height:44px;font-size:13px;letter-spacing:.34em;text-transform:uppercase;text-decoration:none;color:inherit}
   header.top .marca b{font-weight:500}
 
   /* portada */
@@ -44,7 +44,7 @@
   .escena .trazo{fill:none;stroke:var(--vino);stroke-width:1.6;stroke-linecap:round}
   .escena .eco{fill:none;stroke:var(--rosa);stroke-width:1;stroke-dasharray:2 7;opacity:.75}
   .brocha{position:absolute;top:0;left:0;height:clamp(200px,30vh,340px);width:auto;
-    will-change:transform;transform-origin:50% 8%;filter:drop-shadow(0 26px 34px rgba(64,31,36,.18))}
+    will-change:transform;transform-origin:50% 8%;filter:drop-shadow(0 26px 34px rgba(63,42,34,.18))}
   .rotulo-escena{position:absolute;left:40px;top:96px;z-index:5}
   .escena .guia{position:absolute;left:40px;top:126px;width:1px;height:calc(100% - 240px);background:var(--linea);z-index:4}
   .pasos{position:absolute;left:40px;top:50%;transform:translateY(-50%);z-index:5;width:min(360px,32vw);height:190px}
@@ -97,7 +97,7 @@
   /* anillo de foco visible y consistente en las cinco */
   :focus-visible{outline:2px solid var(--vino);outline-offset:3px;border-radius:2px}
 </style>
-<script src="../js/medicion.js?v=1"></script>
+<script src="../js/medicion.js?v=2"></script>
 </head>
 <body>
 
@@ -108,7 +108,7 @@
 
 <section class="portada">
   <svg class="arco" viewBox="0 0 600 600" aria-hidden="true">
-    <g fill="none" stroke="#401F24" stroke-opacity=".18" stroke-width="1">
+    <g fill="none" stroke="#3F2A22" stroke-opacity=".18" stroke-width="1">
       <circle cx="300" cy="600" r="300"/><circle cx="300" cy="600" r="250"/>
       <circle cx="300" cy="600" r="200"/><circle cx="300" cy="600" r="150"/>
       <circle cx="300" cy="600" r="100"/>
