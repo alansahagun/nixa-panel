@@ -819,13 +819,13 @@ async function cargarVentas() {
 }
 
 /* ---- envíos (pedidos) ---- */
-const SIGUIENTE = { nuevo: 'preparando', preparando: 'enviado', enviado: 'entregado' };
-const ESTADO_TXT = { nuevo: 'Nuevo', preparando: 'Preparando', enviado: 'Enviado', entregado: 'Entregado', cancelado: 'Cancelado' };
+const SIGUIENTE = { pendiente_pago: 'preparando', nuevo: 'preparando', preparando: 'enviado', enviado: 'entregado' };
+const ESTADO_TXT = { pendiente_pago: 'Pendiente de pago', nuevo: 'Nuevo', preparando: 'Preparando', enviado: 'Enviado', entregado: 'Entregado', cancelado: 'Cancelado' };
 async function cargarPedidos() {
   const { data } = await sb.from('pedidos').select('*').order('fecha', { ascending: false }).order('id', { ascending: false }).limit(80);
   D.pedidos = data || [];
   const activos = D.pedidos.filter(p => p.estado !== 'entregado' && p.estado !== 'cancelado');
-  ['nuevo', 'preparando', 'enviado', 'entregado'].forEach((e, i) => $('#ruta').children[i].querySelector('.v').textContent = D.pedidos.filter(p => p.estado === e).length);
+  ['nuevo', 'preparando', 'enviado', 'entregado'].forEach((e, i) => $('#ruta').children[i].querySelector('.v').textContent = D.pedidos.filter(p => p.estado === e || (e === 'nuevo' && p.estado === 'pendiente_pago')).length);
   const chips = $('#chipsEnv'); chips.innerHTML = '';
   [['activos', `En curso (${activos.length})`], ['todos', `Todos (${D.pedidos.length})`]].forEach(([k, txt]) => {
     const c = el(`<button class="chip ${filtroEnv === k ? 'on' : ''}" type="button">${txt}</button>`); c.onclick = () => { filtroEnv = k; cargarPedidos(); }; chips.appendChild(c);
@@ -845,7 +845,7 @@ async function cargarPedidos() {
     const r = el(`<div class="pedido ${p.estado === 'entregado' ? 'entregado' : ''}" data-estado="${esc(p.estado)}"><span class="n">${idx(i)}</span><div>
       <div class="cab-p"><div class="t">${esc(p.comprador || 'Sin nombre')}</div><div class="imp">${money(p.total)}</div></div>
       <div class="s">${esc(items)}<br>${esc(p.canal || '')}${p.id_externo ? ' · ' + esc(p.id_externo) : ''} · ${fechaCorta(String(p.fecha || '').slice(0, 10))}${extra ? '<br>' + extra : ''}</div>
-      <div class="pasos"><span class="estado">${ESTADO_TXT[p.estado] || esc(p.estado)}</span>${sig ? `<button class="link" type="button" data-a="sig">Pasar a ${ESTADO_TXT[sig].toLowerCase()} →</button>` : ''}${p.estado === 'nuevo' || p.estado === 'preparando' ? '<button class="link suave" type="button" data-a="cancelar">Cancelar</button>' : ''}</div>
+      <div class="pasos"><span class="estado">${ESTADO_TXT[p.estado] || esc(p.estado)}</span>${sig ? `<button class="link" type="button" data-a="sig">Pasar a ${ESTADO_TXT[sig].toLowerCase()} →</button>` : ''}${['pendiente_pago', 'nuevo', 'preparando'].includes(p.estado) ? '<button class="link suave" type="button" data-a="cancelar">Cancelar</button>' : ''}</div>
     </div></div>`);
     const bc = r.querySelector('[data-a=cancelar]');
     if (bc) bc.onclick = async () => {
@@ -858,9 +858,30 @@ async function cargarPedidos() {
     };
     const b = r.querySelector('[data-a=sig]');
     if (b) b.onclick = async () => {
-      await sb.from('pedidos').update({ estado: sig }).eq('id', p.id);
+      b.disabled = true;
+      const { error } = await sb.from('pedidos').update({ estado: sig }).eq('id', p.id);
+      if (error) { b.disabled = false; return toast('No se pudo avanzar el pedido, intenta de nuevo'); }
+      // Un pedido que se confirma ES una venta: si no, Envíos avanza y Ventas se queda en cero.
+      // Solo en el primer avance (pendiente de pago o nuevo → preparando), para no contar doble.
+      if ((p.estado === 'pendiente_pago' || p.estado === 'nuevo') && sig === 'preparando') {
+        const cant = Math.max(1, Number(p.cantidad || 1) || 1);
+        const total = Number(p.total || 0);
+        const unitario = +(total / cant).toFixed(2);
+        const envio = Number((p.datos && p.datos.envio && p.datos.envio.costo) || 0);
+        const { error: ev } = await sb.from('ventas').insert({
+          fecha: hoyISO(), canal: p.canal || 'Tienda NIXA', sku: p.sku || '',
+          cantidad: cant, precio: unitario, comision: 0, envio, neto: +total.toFixed(2)
+        });
+        await anota(ev
+          ? `Pedido ${p.id}: no se pudo registrar la venta (${ev.message})`
+          : `Venta registrada desde el pedido ${p.id}: ${cant} × ${p.sku || 'sin sku'} por ${money(total)}`);
+        if (!ev && p.sku && !String(p.sku).includes('+')) {
+          const { data: inv } = await sb.from('inventario').select('cantidad').eq('sku', p.sku).maybeSingle();
+          if (inv) await sb.from('inventario').update({ cantidad: Math.max(0, Number(inv.cantidad || 0) - cant), actualizado: new Date().toISOString() }).eq('sku', p.sku);
+        }
+      }
       await anota(`Pedido ${p.id} (${p.comprador || p.canal}): ${p.estado} → ${sig}`);
-      toast(`Pedido ${ESTADO_TXT[sig].toLowerCase()}`); cargarPedidos(); cargarBitacora();
+      toast(`Pedido ${ESTADO_TXT[sig].toLowerCase()}`); cargarPedidos(); cargarVentas(); cargarBitacora();
     };
     cont.appendChild(r);
   });
