@@ -24,7 +24,7 @@ const FN_PAGO = `${SB_URL}/functions/v1/crear-pago`;
 /* ---------- 2. DATOS ---------- */
 const PIEZAS = {
   KIT1:{                      placa:"arena", ancho:"60%", giro:0,   dy:"-20%", grande:true, foto:"/img/kit-producto.png"},
-  SIS1:{obj:"abanico-brochas",placa:"rosa",  ancho:"58%", giro:0,   dy:"-10%", foto:`${IMG}/sistema-flatlay.jpg`},
+  SIS1:{                      placa:"rosa",  ancho:"62%", giro:0,   dy:"-6%",  foto:"/img/kit-producto.png"},
   ESP4:{obj:"esponja",        placa:"hueso", ancho:"44%", giro:16,  dy:"-8%",  foto:`${IMG}/esponja-terracota.jpg`},
   LAV1:{obj:"brocha-polvo",   placa:"cafe",  ancho:"19%", giro:-12, dy:"-10%", foto:`${IMG}/brocha-pote.jpg`},
   RIZ1:{obj:"rizador",        placa:"noche", ancho:"62%", giro:6,   dy:"-8%",  foto:`${IMG}/swatches-terracota.jpg`},

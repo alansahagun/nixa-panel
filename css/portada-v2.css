@@ -36,13 +36,24 @@
 .escena .obj--rizador{height:40%;left:78%;top:12%}
 .escena .obj .sombra{width:130%;height:auto;left:50%;top:auto;bottom:-4%}
 
+/* --- el kit real en la portada ---
+   Mientras llega el render de Blender, el hueco de los objetos lo ocupa
+   la foto del kit (img/kit-producto.png). Se centra con la propiedad
+   `translate` para no chocar con el x/y que anima GSAP en .obj. */
+.escena .obj--kit-hero{height:84%;left:50%;top:50%;translate:-50% -50%;filter:drop-shadow(0 26px 36px rgba(0,0,0,.45))}
+.escena .obj--kit-hero img{width:auto;height:100%;max-width:none}
+
 @media (max-width:900px){
+  .escena .obj--kit-hero{height:82%}
   .escena .obj--dorada{height:52%;left:2%;top:18%}
   .escena .obj--brocha{height:84%;left:24%;top:10%}
   .escena .obj--esponja{height:26%;left:60%;top:58%}
   .escena .obj--rizador{height:34%;left:78%;top:16%}
 }
 @media (max-width:640px){
+  /* la pieza entera tiene que caber en el primer pantallazo del telefono:
+     con la escena a 260 px el bloque de madera quedaba cortado por el pliegue */
+  .escena{height:clamp(180px,52vw,240px)}
   .ficha{flex-wrap:wrap;gap:12px 14px;padding:13px 15px;max-width:none}
   .ficha__kit{width:54px;height:54px}
   .ficha__precio{margin-left:0;padding-left:0;border-left:0;display:flex;align-items:baseline;gap:10px;width:100%;
