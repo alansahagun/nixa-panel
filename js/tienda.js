@@ -147,7 +147,7 @@ function rostro(zona, clase = "rostro-svg"){
   </svg>`;
 }
 const objHTML = (nombre, alt = "", extra = "") =>
-  `<figure class="obj" ${extra}><span class="obj__flota"><span class="obj__in"><img class="sombra" src="${OBJ}/${nombre}-sombra.webp" alt=""><img src="${OBJ}/${nombre}.webp" alt="${esc(alt)}" loading="lazy"></span></span></figure>`;
+  `<figure class="obj" ${extra}><span class="obj__flota"><span class="obj__in"><img src="${OBJ}/${nombre}.webp" alt="${esc(alt)}" loading="lazy"></span></span></figure>`;
 
 /* Un producto del catálogo que todavía no tiene su presentación (foto, objeto
    y textos en PIEZAS/COPY) se muestra con la marca, NUNCA con la foto de otro
