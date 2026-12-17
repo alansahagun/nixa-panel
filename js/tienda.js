@@ -23,7 +23,7 @@ const FN_PAGO = `${SB_URL}/functions/v1/crear-pago`;
 
 /* ---------- 2. DATOS ---------- */
 const PIEZAS = {
-  KIT1:{obj:"kit",            placa:"arena", ancho:"86%", giro:0,   dy:"-4%",  grande:true, foto:`${IMG}/kit-abanico.jpg`},
+  KIT1:{                      placa:"arena", ancho:"60%", giro:0,   dy:"-20%", grande:true, foto:"/img/kit-producto.png"},
   SIS1:{obj:"abanico-brochas",placa:"rosa",  ancho:"58%", giro:0,   dy:"-10%", foto:`${IMG}/sistema-flatlay.jpg`},
   ESP4:{obj:"esponja",        placa:"hueso", ancho:"44%", giro:16,  dy:"-8%",  foto:`${IMG}/esponja-terracota.jpg`},
   LAV1:{obj:"brocha-polvo",   placa:"cafe",  ancho:"19%", giro:-12, dy:"-10%", foto:`${IMG}/brocha-pote.jpg`},
@@ -561,9 +561,10 @@ function pinta(){
     const p = PROD.find(x => x.sku === sku); if (!p) return "";
     t += p.precio * q;
     const {tit, sub} = titulo(p);
-    const o = (PIEZAS[sku]||PIEZAS.KIT1).obj;
+    const z0 = PIEZAS[sku]||PIEZAS.KIT1;
+    const o = z0.foto ? z0.foto : `${OBJ}/${z0.obj}.webp`;
     return `<div class="item" style="--i:${Object.keys(bolsa).indexOf(sku)}">
-      <span class="item__mini"><img src="${OBJ}/${o}.webp" alt="" loading="lazy"></span>
+      <span class="item__mini"><img src="${o}" alt="" loading="lazy"></span>
       <div>
         <p class="item__nom">${esc(tit)}${sub?`<small>${esc(sub)}</small>`:""}</p>
         <span class="cant">
@@ -819,12 +820,13 @@ function pintaAyuda(){
       <button class="link" type="button" id="otraVez" style="margin-top:18px">Empezar de nuevo</button></div>`;
   } else {
     const {tit, sub} = titulo(p);
-    const o = (PIEZAS[sku]||PIEZAS.KIT1).obj;
+    const z0 = PIEZAS[sku]||PIEZAS.KIT1;
+    const o = z0.foto ? z0.foto : `${OBJ}/${z0.obj}.webp`;
     c.innerHTML = `<div class="reco">
       <span class="ced">Nosotros te diríamos</span>
       <h3 id="tituloAyuda">Empieza por aquí.</h3>
       <div class="reco__prod">
-        <span class="lam"><img src="${OBJ}/${o}.webp" alt="" loading="lazy"></span>
+        <span class="lam"><img src="${o}" alt="" loading="lazy"></span>
         <b>${esc(tit)}${sub?`<small>${esc(sub)}</small>`:""}</b>
         <span class="precio">${money(p.precio)}</span>
       </div>
