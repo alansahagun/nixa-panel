@@ -302,7 +302,7 @@ function placa(p){
   const vivo = p.activo !== false;
   const dibujo = !z ? marcaHTML()
     : z.obj ? objHTML(z.obj, tit, `style="--ancho:${z.ancho};--giro:${z.giro}deg;--dy:${z.dy||"0%"}"`)
-    : z.foto ? `<figure class="placa__foto" style="--ancho:${z.ancho};--dy:${z.dy||"0%"}"><img src="${esc(z.foto)}" alt="${esc(tit)}" loading="lazy"></figure>`
+    : z.foto ? `<figure class="placa__foto" style="--ancho:${z.ancho};--dy:${z.dy||"0%"}"><img src="${esc(z.foto)}" alt="${esc(tit)}" loading="lazy" decoding="async" fetchpriority="low"></figure>`
     : marcaHTML();
   const escena = vivo
     ? `<button class="placa__esc" type="button" data-ficha="${esc(p.sku)}" aria-label="Ver ${esc(tit)}">${dibujo}</button>`
@@ -432,7 +432,7 @@ function abreFicha(sku){
       <div class="placa placa--${z ? z.placa : "hueso"}">
         ${!z ? marcaHTML()
           : z.obj ? objHTML(z.obj, tit, `style="--ancho:${z.ancho};--giro:${z.giro}deg"`)
-          : z.foto ? `<figure class="placa__foto" style="--ancho:${z.ancho};--dy:0%"><img src="${esc(z.foto)}" alt="${esc(tit)}" loading="lazy"></figure>`
+          : z.foto ? `<figure class="placa__foto" style="--ancho:${z.ancho};--dy:0%"><img src="${esc(z.foto)}" alt="${esc(tit)}" loading="lazy" decoding="async" fetchpriority="low"></figure>`
           : marcaHTML()}
         <span class="fig placa__fig">Fig. ${NUM[sku] || "—"} · ${esc(tit)}</span>
       </div>

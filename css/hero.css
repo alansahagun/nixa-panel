@@ -90,7 +90,7 @@
 .portada h1 em{color:var(--acento)}
 
 .portada__lede{
-  color:#E4D2C9;               /* 8.6:1 sobre #2A1417, medido en píxeles */
+  color:#F0E3DC;               /* medido en píxeles sobre el lacón, 390 y 1440 */
   max-width:34ch;
   margin:0;
 }

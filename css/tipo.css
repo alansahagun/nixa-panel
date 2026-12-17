@@ -120,6 +120,9 @@ h4{font-size:var(--d4);font-weight:var(--w-ui);line-height:1.16;letter-spacing:-
    se cambia al vino, que pasa AA en las dos y no inventa un color nuevo. */
 h1 em,h2 em,h3 em,.display em,.display-s em{font-style:normal;color:var(--acento,var(--vino))}
 .portada,.noche,.placa--noche,.placa--vino,.placa--cafe,.pie,.menu,.telon-entrada{--acento:var(--rosa);--foco:#E8CCC2}
+/* La cabecera cambia de superficie: sobre la portada y sobre las secciones
+   oscuras el anillo tiene que ser claro, o se pierde (1.66:1). */
+body.arriba .top,.top--noche,.top--noche *{--foco:#E8CCC2}
 
 /* ---------- papeles de texto ---------- */
 .ced,.rotulo,.portada__antetitulo{
