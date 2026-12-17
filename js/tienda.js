@@ -87,7 +87,7 @@ const FAQ = [
   {c:"Elegir", q:"¿Son veganas?", r:"Sí. Todas las cerdas son sintéticas. Además de que nadie sale lastimado, la fibra sintética se lleva mejor con productos en crema y suelta menos pelo."}
 ];
 
-const CINTA = ["Cada brocha sabe su lugar","Garantía de 90 días, sin ticket","Pocas piezas, nada que sobre","Envío el mismo día en la ciudad","Pago seguro en la página"];
+const CINTA = ["Cada brocha sabe su lugar","Garantía de 90 días, sin ticket","Pocas piezas, nada que sobre","Envío el mismo día en la ciudad","Compra por WhatsApp"];
 
 /* ---------- 3. UTILIDADES ---------- */
 const $  = s => document.querySelector(s);
@@ -449,7 +449,7 @@ function abreFicha(sku){
       </div>
       <ul class="confia">
         <li>${palomita}<span><b>90 días de garantía.</b> Si falla, te mandamos el reemplazo sin ticket.</span></li>
-        <li>${palomita}<span><b>Pago seguro.</b> Tarjeta, meses sin intereses, OXXO o transferencia.</span></li>
+        <li>${palomita}<span>Te pasamos la forma de pago por WhatsApp.</span></li>
       </ul>
     </div>
   </div>
