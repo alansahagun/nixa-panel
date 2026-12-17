@@ -12,7 +12,7 @@ const SB_URL = "https://jjtlkneoxmgcyrifckdf.supabase.co";
 const SB_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImpqdGxrbmVveG1nY3lyaWZja2RmIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODgzNjQ0ODcsImV4cCI6MjEwMzk0MDQ4N30.Ty2qZduVwcIfWuVAzb-judCXVIIpyBq2_D3bE2GsY7g";
 
 // ⚠️ PENDIENTE: número real de WhatsApp de NIXA. WhatsApp es soporte, no caja.
-const WA = "523300000000";
+const WA = "523311170857";
 
 // se sobreescriben con la tabla config del panel
 let ENVIO = {gratis_desde:599, gdl:69, nacional:129};
@@ -1045,7 +1045,7 @@ $("#cerrarBolsa").onclick = cierraBolsa;
 $("#telon").onclick = cierraBolsa;
 $("#cerrarModal").onclick = cierraFicha;
 $("#verKit").onclick  = () => document.querySelector("#kit").scrollIntoView({behavior:"smooth"});
-$("#verKit2").onclick = () => abreFicha("KIT1");
+$("#verKit2").onclick = (e) => { e.preventDefault(); window.open("https://wa.me/" + WA + "?text=" + encodeURIComponent("Hola NIXA, quiero saber del Kit N°1."), "_blank", "noopener"); };
 $("#agregaKit").onclick = () => agrega("KIT1", $("#agregaKit"));
 $("#barraComprar").onclick = () => document.querySelector("#kit").scrollIntoView({behavior:"smooth"});
 $("#btnAyuda").onclick = abreAyuda;

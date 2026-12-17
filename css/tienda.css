@@ -788,4 +788,4 @@ h2.rev.lineas{opacity:1;transform:none}
    Se ocultan los dos botones de compra del bloque del kit: agregar a la bolsa metia un
    articulo fantasma (bolsa 1, carrito vacio, total 0) y la ficha del kit abre vacia.
    Al meter KIT1 en la tabla de productos, se quita esta regla. --- */
-#agregaKit,#verKit2{display:none}
+#agregaKit{display:none}
