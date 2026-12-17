@@ -258,6 +258,9 @@ body.arriba .bolsa-btn .chip{background:var(--marfil-noche);color:var(--noche)}
 .placa__vacia span{font:400 10.5px/1 var(--label);letter-spacing:.22em;text-transform:uppercase;opacity:.7}
 
 .placa-p .obj{width:var(--ancho,60%);left:50%;top:calc(50% + var(--dy,0%));translate:-50% -50%;rotate:var(--giro,0deg)}
+/* producto sin objeto flotante: su tarjeta muestra la foto, no el recuadro vacio */
+.placa-p .placa__foto{position:absolute;left:50%;top:calc(50% + var(--dy,0%));translate:-50% -50%;width:var(--ancho,60%);margin:0;display:grid;place-items:center;mix-blend-mode:multiply}
+.placa-p .placa__foto img{width:100%;height:auto;max-height:100%;object-fit:contain;filter:contrast(1.04) saturate(1.02)}
 .placa-p .placa__txt{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;position:relative;z-index:2}
 .placa-p h3{font-size:1.5rem;line-height:1.05;color:currentColor}
 .placa-p h3 button{text-align:left;color:inherit;font:inherit}

@@ -27,7 +27,9 @@ const PIEZAS = {
   SIS1:{obj:"abanico-brochas",placa:"rosa",  ancho:"58%", giro:0,   dy:"-10%", foto:`${IMG}/sistema-flatlay.jpg`},
   ESP4:{obj:"esponja",        placa:"hueso", ancho:"44%", giro:16,  dy:"-8%",  foto:`${IMG}/esponja-terracota.jpg`},
   LAV1:{obj:"brocha-polvo",   placa:"cafe",  ancho:"19%", giro:-12, dy:"-10%", foto:`${IMG}/brocha-pote.jpg`},
-  RIZ1:{obj:"rizador",        placa:"noche", ancho:"62%", giro:6,   dy:"-8%",  foto:`${IMG}/swatches-terracota.jpg`}
+  RIZ1:{obj:"rizador",        placa:"noche", ancho:"62%", giro:6,   dy:"-8%",  foto:`${IMG}/swatches-terracota.jpg`},
+  /* GSA1 no tiene objeto flotante recortado: su tarjeta usa la foto del producto. */
+  GSA1:{                      placa:"hueso", ancho:"74%", giro:0,   dy:"0%",   foto:"/img/gua-sha.jpg"}
 };
 const ORDEN = ["KIT1","GSA1","SIS1","ESP4","LAV1","RIZ1"];
 const NUM   = {KIT1:"01",GSA1:"02",SIS1:"03",ESP4:"04",LAV1:"05",RIZ1:"06"};
@@ -295,7 +297,10 @@ function placa(p){
   const c = COPY[p.sku] || {}; const z = PIEZAS[p.sku] || null; const {tit, sub} = titulo(p);
   const sello = p.nuevo ? `<span class="sello sello--nuevo">Nuevo</span>` : (c.sello ? `<span class="sello">${esc(c.sello)}</span>` : "");
   const vivo = p.activo !== false;
-  const dibujo = z ? objHTML(z.obj, tit, `style="--ancho:${z.ancho};--giro:${z.giro}deg;--dy:${z.dy||"0%"}"`) : marcaHTML();
+  const dibujo = !z ? marcaHTML()
+    : z.obj ? objHTML(z.obj, tit, `style="--ancho:${z.ancho};--giro:${z.giro}deg;--dy:${z.dy||"0%"}"`)
+    : z.foto ? `<figure class="placa__foto" style="--ancho:${z.ancho};--dy:${z.dy||"0%"}"><img src="${esc(z.foto)}" alt="${esc(tit)}" loading="lazy"></figure>`
+    : marcaHTML();
   const escena = vivo
     ? `<button class="placa__esc" type="button" data-ficha="${esc(p.sku)}" aria-label="Ver ${esc(tit)}">${dibujo}</button>`
     : `<div class="placa__esc">${dibujo}</div>`;
@@ -385,7 +390,7 @@ function pintaOtraVez(){
     const p = PROD.find(x => x.sku === sku); const {tit} = titulo(p);
     const z = PIEZAS[sku] || null;
     return `<div class="ov">
-      <span class="ov__lam">${z ? `<img src="${OBJ}/${z.obj}.webp" alt="" loading="lazy">` : ""}</span>
+      <span class="ov__lam">${z && z.obj ? `<img src="${OBJ}/${z.obj}.webp" alt="" loading="lazy">` : ""}</span>
       <div><b>${esc(tit)}</b><small>${money(p.precio)} · lo pediste antes</small></div>
       <button class="mas" type="button" data-sku="${esc(sku)}" aria-label="Volver a pedir ${esc(tit)}">
         <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.5v13M1.5 8h13"/></svg></button>
@@ -422,7 +427,10 @@ function abreFicha(sku){
   <div class="f-grid">
     <div class="f-escena">
       <div class="placa placa--${z ? z.placa : "hueso"}">
-        ${z ? objHTML(z.obj, tit, `style="--ancho:${z.ancho};--giro:${z.giro}deg"`) : marcaHTML()}
+        ${!z ? marcaHTML()
+          : z.obj ? objHTML(z.obj, tit, `style="--ancho:${z.ancho};--giro:${z.giro}deg"`)
+          : z.foto ? `<figure class="placa__foto" style="--ancho:${z.ancho};--dy:0%"><img src="${esc(z.foto)}" alt="${esc(tit)}" loading="lazy"></figure>`
+          : marcaHTML()}
         <span class="fig placa__fig">Fig. ${NUM[sku] || "—"} · ${esc(tit)}</span>
       </div>
     </div>
