@@ -805,7 +805,7 @@ async function pagar(){
 }
 
 /* Vuelta de un cobro que ya no existe. La tienda NO tiene cobro en linea:
-   ningun enlace de la pagina genera ?pago=, y la funcion crear-pago del
+   ningun enlace de la pagina genera ?pago=, y la funcion de cobro del
    backend responde sin_configurar. Esto solo atiende una URL vieja que
    llegue con ?pago= (un marcador guardado, o la vuelta de un intento
    anterior a hoy). Se queda porque se llama al cargar y una URL asi si
