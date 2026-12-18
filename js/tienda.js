@@ -785,13 +785,13 @@ async function pagar(){
   const texto = [
     "Hola NIXA, quiero cerrar mi pedido:",
     renglones,
-    `Envio: ${e.costo ? money(e.costo) : "gratis"}`,
+    `Envío: ${e.costo ? money(e.costo) : "gratis"}`,
     `Total: ${money(total)}`,
     "",
     `Nombre: ${d.nom}`,
-    `Direccion: ${d.dir}`,
+    `Dirección: ${d.dir}`,
     `CP: ${d.cp}`,
-    `Telefono: ${d.tel}`,
+    `Teléfono: ${d.tel}`,
     `Correo: ${d.mail}`,
     pedidoId ? `Folio: ${pedidoId}` : ""
   ].filter(Boolean).join("\n");
@@ -799,7 +799,7 @@ async function pagar(){
 
   $("#pagar").disabled = false;
   msj.className = "msj";
-  msj.innerHTML = `Te abrimos WhatsApp con el resumen de tu pedido. El pago y la entrega se cierran ahi.
+  msj.innerHTML = `Te abrimos WhatsApp con el resumen de tu pedido. El pago y la entrega se cierran ahí.
     <a class="link" style="margin-top:10px" href="${enlace}" target="_blank" rel="noopener">Abrir WhatsApp</a>`;
   window.open(enlace, "_blank", "noopener");
 }
