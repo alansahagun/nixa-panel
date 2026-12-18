@@ -804,7 +804,13 @@ async function pagar(){
   window.open(enlace, "_blank", "noopener");
 }
 
-/* vuelta de Mercado Pago */
+/* Vuelta de un cobro que ya no existe. La tienda NO tiene cobro en linea:
+   ningun enlace de la pagina genera ?pago=, y la funcion crear-pago del
+   backend responde sin_configurar. Esto solo atiende una URL vieja que
+   llegue con ?pago= (un marcador guardado, o la vuelta de un intento
+   anterior a hoy). Se queda porque se llama al cargar y una URL asi si
+   puede llegar de fuera; si algun dia se borra, hay que quitar tambien
+   la llamada de la linea del cargar(). */
 function revisaVuelta(){
   const q = new URLSearchParams(location.search);
   const estado = q.get("pago");
