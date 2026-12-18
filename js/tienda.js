@@ -815,31 +815,21 @@ function revisaVuelta(){
   const q = new URLSearchParams(location.search);
   const estado = q.get("pago");
   if (!estado) return;
-  const pend = guarda.leer("nixa.pendiente", null);
-  if (estado === "exito"){
-    bolsa = {}; guarda.escribir("nixa.bolsa", bolsa);
-    try { localStorage.removeItem("nixa.pendiente"); } catch {}
-    abreCapa($("#ayuda"), "abierta");
-    $("#pasoAyuda").textContent = "Listo";
-    $("#cuerpoAyuda").innerHTML = `<div class="reco">
-      <h3 id="tituloAyuda">Gracias. Ya es tuyo.</h3>
-      <p class="razon">Tu pago se registró${pend?.id ? " con el folio " + pend.id : ""}. Te llega el comprobante por correo y te escribimos por WhatsApp en cuanto salga el paquete.</p>
-      <div style="margin-top:20px"><button class="btn btn--ancho" type="button" id="otraVez">Seguir viendo</button></div></div>`;
-    $("#otraVez").onclick = () => { cierraAyuda(); limpiaUrl(); };
-  } else {
-    abreCapa($("#ayuda"), "abierta");
-    $("#pasoAyuda").textContent = "El pago no se completó";
-    $("#cuerpoAyuda").innerHTML = `<div class="reco">
-      <h3 id="tituloAyuda">No se completó el pago.</h3>
-      <p class="razon">Tu bolsa sigue como la dejaste, no se cobró nada. Puedes intentar otra vez o escribirnos y lo cerramos contigo.</p>
-      <div style="display:grid;gap:11px;margin-top:22px">
-        <button class="btn btn--ancho" type="button" id="otraVez">Intentar de nuevo</button>
-        <a class="btn btn--linea btn--ancho" href="https://wa.me/${WA}" target="_blank" rel="noopener">Escribirnos</a>
-      </div></div>`;
-    $("#otraVez").onclick = () => { cierraAyuda(); limpiaUrl(); vePaso(3); abreBolsa(); };
-  }
+  // La tienda no cobra en linea: llegue lo que llegue en ?pago=, no se cobro nada.
+  // Una sola version de la verdad para las dos rutas, y el pedido se cierra por WhatsApp.
+  abreCapa($("#ayuda"), "abierta");
+  $("#pasoAyuda").textContent = "Sin cobro";
+  $("#cuerpoAyuda").innerHTML = `<div class="reco">
+    <h3 id="tituloAyuda">No se cobró nada.</h3>
+    <p class="razon">La tienda todavía no cobra en línea, así que aquí no se hizo ningún cargo y tu bolsa sigue como la dejaste. El pedido se cierra por WhatsApp.</p>
+    <div style="display:grid;gap:11px;margin-top:22px">
+      <button class="btn btn--ancho" type="button" id="otraVez">Volver a mi bolsa</button>
+      <a class="btn btn--linea btn--ancho" href="https://wa.me/${WA}" target="_blank" rel="noopener">Cerrar por WhatsApp</a>
+    </div></div>`;
+  $("#otraVez").onclick = () => { cierraAyuda(); limpiaUrl(); vePaso(3); abreBolsa(); };
   pinta();
 }
+
 const limpiaUrl = () => history.replaceState({}, "", location.pathname);
 
 /* ---------- 9. AYUDANTE ---------- */
