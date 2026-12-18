@@ -25,11 +25,14 @@ const FN_PAGO = `${SB_URL}/functions/v1/crear-pago`;
 const PIEZAS = {
   KIT1:{                      placa:"arena", ancho:"60%", giro:0,   dy:"-20%", grande:true, foto:"/img/kit-producto.png"},
   SIS1:{                      placa:"rosa",  ancho:"62%", giro:0,   dy:"-6%",  foto:"/img/kit-producto.png"},
-  ESP4:{obj:"esponja",        placa:"hueso", ancho:"44%", giro:16,  dy:"-8%",  foto:`${IMG}/esponja-terracota.jpg`},
-  LAV1:{obj:"brocha-polvo",   placa:"cafe",  ancho:"19%", giro:-12, dy:"-10%", foto:`${IMG}/brocha-pote.jpg`},
-  RIZ1:{obj:"rizador",        placa:"noche", ancho:"62%", giro:6,   dy:"-8%",  foto:`${IMG}/swatches-terracota.jpg`},
-  /* GSA1 no tiene objeto flotante recortado: su tarjeta usa la foto del producto. */
-  GSA1:{                      placa:"hueso", ancho:"74%", giro:0,   dy:"0%",   foto:"/img/gua-sha.jpg"}
+  /* Estas cuatro fichas NO tienen foto propia: las imágenes que traían eran de
+     catálogo del proveedor, no del producto de NIXA. Mientras no haya sesión de
+     fotos, la ficha enseña el nombre y el precio y nada más. No se rellena con
+     una imagen ajena. Ver la lista de fotos pendientes en el reporte. */
+  ESP4:{                      placa:"hueso", ancho:"44%", giro:16,  dy:"-8%"},
+  LAV1:{                      placa:"cafe",  ancho:"19%", giro:-12, dy:"-10%"},
+  RIZ1:{                      placa:"noche", ancho:"62%", giro:6,   dy:"-8%"},
+  GSA1:{                      placa:"hueso", ancho:"74%", giro:0,   dy:"0%"}
 };
 const ORDEN = ["KIT1","GSA1","SIS1","ESP4","LAV1","RIZ1"];
 const NUM   = {KIT1:"01",GSA1:"02",SIS1:"03",ESP4:"04",LAV1:"05",RIZ1:"06"};
@@ -355,7 +358,7 @@ function placa(p){
   const dibujo = !z ? marcaHTML()
     : z.obj ? objHTML(z.obj, tit, `style="--ancho:${z.ancho};--giro:${z.giro}deg;--dy:${z.dy||"0%"}"`)
     : z.foto ? `<figure class="placa__foto" style="--ancho:${z.ancho};--dy:${z.dy||"0%"}"><img src="${esc(z.foto)}" alt="${esc(tit)}" loading="lazy" decoding="async" fetchpriority="low"></figure>`
-    : marcaHTML();
+    : "";
   const escena = vivo
     ? `<button class="placa__esc" type="button" data-ficha="${esc(p.sku)}" aria-label="Ver ${esc(tit)}">${dibujo}</button>`
     : `<div class="placa__esc">${dibujo}</div>`;
@@ -369,7 +372,7 @@ function placa(p){
         <span>Próximamente</span>
         <a class="link" href="mailto:contacto@nixa.mx?subject=${encodeURIComponent("Avísame cuando esté: " + tit)}">Avísame</a>
       </div>`;
-  return `<article class="placa placa-p placa--${z ? z.placa : "hueso"}${vivo ? "" : " placa--pronto"}" data-sku="${esc(p.sku)}" ${z && z.grande ? 'data-grande' : ''}>
+  return `<article class="placa placa-p placa--${z ? z.placa : "hueso"}${vivo ? "" : " placa--pronto"}${dibujo ? "" : " placa--sinfoto"}" data-sku="${esc(p.sku)}" ${z && z.grande ? 'data-grande' : ''}>
     <div class="placa__cab">
       <span class="placa__no num">N° ${NUM[p.sku] || "—"}</span>
     </div>
@@ -485,17 +488,16 @@ function abreFicha(sku){
   const {tit, sub} = titulo(p);
   const waTxt = encodeURIComponent(`Hola NIXA, tengo una duda sobre ${p.nombre}.`);
 
+  const hayFoto = !!(z && (z.foto || z.obj));
   $("#cuerpoModal").innerHTML = `
-  <div class="f-grid">
-    <div class="f-escena">
-      <div class="placa placa--${z ? z.placa : "hueso"}">
-        ${!z ? marcaHTML()
-          : z.obj ? objHTML(z.obj, tit, `style="--ancho:${z.ancho};--giro:${z.giro}deg"`)
-          : z.foto ? `<figure class="placa__foto" style="--ancho:${z.ancho};--dy:0%"><img src="${esc(z.foto)}" alt="${esc(tit)}" loading="lazy" decoding="async" fetchpriority="low"></figure>`
-          : marcaHTML()}
+  <div class="f-grid${hayFoto ? "" : " f-grid--sinfoto"}">
+    ${hayFoto ? `<div class="f-escena">
+      <div class="placa placa--${z.placa}">
+        ${z.obj ? objHTML(z.obj, tit, `style="--ancho:${z.ancho};--giro:${z.giro}deg"`)
+          : `<figure class="placa__foto" style="--ancho:${z.ancho};--dy:0%"><img src="${esc(z.foto)}" alt="${esc(tit)}" loading="lazy" decoding="async" fetchpriority="low"></figure>`}
         <span class="fig placa__fig">Fig. ${NUM[sku] || "—"} · ${esc(tit)}</span>
       </div>
-    </div>
+    </div>` : ""}
     <div class="f-info">
       <span class="ced ced--linea">${esc(c.sello || sub || "NIXA BEAUTY")}</span>
       <h2 id="tituloModal">${esc(tit)}</h2>
@@ -519,9 +521,9 @@ function abreFicha(sku){
     ${(z && z.foto) || (c.incluye||[]).length ? `<div>${z && z.foto ? `<figure class="foto"><img src="${esc(z.foto)}" alt="" loading="lazy"></figure>` : ""}
       ${(c.incluye||[]).length ? `<h4>Qué incluye</h4>
       <ul>${(c.incluye||[]).map(i => `<li>${palomita}${esc(i)}</li>`).join("")}</ul>` : ""}</div>` : ""}
-    ${c.cuidado ? `<div><figure class="foto"><img src="${IMG}/brocha-polvo.jpg" alt="" loading="lazy" style="object-position:50% 50%"></figure>
+    ${c.cuidado ? `<div>
       <h4>Cómo se cuida</h4><p>${esc(c.cuidado)}</p></div>` : ""}
-    <div><figure class="foto"><img src="${IMG}/manos-brocha.jpg" alt="" loading="lazy" style="object-position:50% 40%"></figure>
+    <div>
       <h4>La promesa NIXA</h4><p>${esc(PROMESA)}</p></div>
     ${(sku==="KIT1"||sku==="SIS1") ? `<div class="diez"><h4>Las diez brochas</h4><ol>${
       BROCHAS.map(b => `<li><span class="n">${b.n}</span><b>${esc(b.nom)}</b><small>${esc(b.zona)}</small></li>`).join("")
@@ -624,9 +626,9 @@ function pinta(){
     t += p.precio * q;
     const {tit, sub} = titulo(p);
     const z0 = PIEZAS[sku]||PIEZAS.KIT1;
-    const o = z0.foto ? z0.foto : `${OBJ}/${z0.obj}.webp`;
-    return `<div class="item" style="--i:${Object.keys(bolsa).indexOf(sku)}">
-      <span class="item__mini"><img src="${o}" alt="" loading="lazy"></span>
+    const o = z0.foto || (z0.obj ? `${OBJ}/${z0.obj}.webp` : "");
+    return `<div class="item${o ? "" : " item--sinfoto"}" style="--i:${Object.keys(bolsa).indexOf(sku)}">
+      ${o ? `<span class="item__mini"><img src="${o}" alt="" loading="lazy"></span>` : ""}
       <div>
         <p class="item__nom">${esc(tit)}${sub?`<small>${esc(sub)}</small>`:""}</p>
         <span class="cant">
@@ -883,12 +885,12 @@ function pintaAyuda(){
   } else {
     const {tit, sub} = titulo(p);
     const z0 = PIEZAS[sku]||PIEZAS.KIT1;
-    const o = z0.foto ? z0.foto : `${OBJ}/${z0.obj}.webp`;
+    const o = z0.foto || (z0.obj ? `${OBJ}/${z0.obj}.webp` : "");
     c.innerHTML = `<div class="reco">
       <span class="ced">Nosotros te diríamos</span>
       <h3 id="tituloAyuda">Empieza por aquí.</h3>
       <div class="reco__prod">
-        <span class="lam"><img src="${o}" alt="" loading="lazy"></span>
+        ${o ? `<span class="lam"><img src="${o}" alt="" loading="lazy"></span>` : ""}
         <b>${esc(tit)}${sub?`<small>${esc(sub)}</small>`:""}</b>
         <span class="precio">${money(p.precio)}</span>
       </div>

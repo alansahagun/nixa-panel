@@ -108,6 +108,33 @@
     escribir("nixa.medicion.pedidos", enviados.slice(-20));
   }
 
+  /* ---------- llegada a la sección de tienda ----------
+     Un solo evento por visita, cuando la vitrina ya se ve de verdad: al menos
+     35 % de la ventana o la mitad de la sección, lo que sea menor. Así también
+     funciona con secciones más altas que la pantalla. */
+  function verTienda() {
+    try {
+      var s = document.getElementById("tienda");
+      if (!s || !("IntersectionObserver" in window)) return;
+      var visto = false;
+      var io = new IntersectionObserver(function (entradas) {
+        entradas.forEach(function (e) {
+          if (visto) return;
+          var visible = e.intersectionRect ? e.intersectionRect.height : 0;
+          var ventana = window.innerHeight || 800;
+          var seccion = e.boundingClientRect ? e.boundingClientRect.height : 0;
+          var minimo = Math.min(ventana * 0.35, seccion * 0.5);
+          if (e.isIntersecting && visible >= minimo) {
+            visto = true;
+            ga("ver_tienda", { seccion: "tienda" });
+            io.disconnect();
+          }
+        });
+      }, { threshold: [0, 0.1, 0.25, 0.5, 0.75, 1] });
+      io.observe(s);
+    } catch (e) {}
+  }
+
   /* ---------- lo que pasa mientras se navega ---------- */
   function escuchar() {
     document.addEventListener("click", function (ev) {
@@ -160,9 +187,14 @@
   }
 
   if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", function () { escuchar(); cerrarCompra(); });
+    document.addEventListener("DOMContentLoaded", function () {
+      escuchar();
+      cerrarCompra();
+      verTienda();
+    });
   } else {
     escuchar();
     cerrarCompra();
+    verTienda();
   }
 })();

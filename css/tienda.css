@@ -266,6 +266,11 @@ body.arriba .bolsa-btn .chip{background:var(--marfil-noche);color:var(--noche)}
 .placa-p .placa__cab{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;position:relative;z-index:2}
 .placa__no{font:400 var(--micro)/1 var(--label);letter-spacing:.24em;text-transform:uppercase;color:currentColor}
 .placa__esc{flex:1;position:relative;display:block;width:100%;min-height:120px}
+/* producto sin foto propia: la tarjeta no finge una imagen, se queda en el rótulo */
+.placa--sinfoto .placa__esc{display:none}
+/* sin foto: la placa se encoge al texto en vez de dejar un hueco del tamaño de una foto */
+.placa-p.placa--sinfoto{min-height:0;align-self:start}
+.placa--sinfoto .placa__txt{padding-top:clamp(26px,3vw,44px)}
 /* Producto sin presentación propia: marca centrada, sin foto de otro producto */
 .placa__vacia{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:12px;color:var(--cafe);opacity:.85}
 .placa__vacia svg{width:clamp(52px,6vw,84px);height:auto;opacity:.5}
@@ -686,6 +691,8 @@ section[id]{scroll-margin-top:96px}
 .volver svg{width:15px;height:10px;stroke:currentColor;stroke-width:1.5;fill:none}
 .modal__cuerpo{padding:clamp(36px,5vw,72px) 0 120px}
 .f-grid{display:grid;gap:40px}
+/* ficha de un producto sin foto propia: el texto ocupa todo el ancho */
+.f-grid--sinfoto{max-width:64ch}
 .f-escena{position:relative;padding:10px 10px 0}
 .f-info{display:flex;flex-direction:column;gap:22px}
 .f-info h2{font-size:var(--d2)}
@@ -712,6 +719,7 @@ section[id]{scroll-margin-top:96px}
 .diez small{color:var(--tenue);font:400 var(--micro)/1 var(--label);letter-spacing:.22em;text-transform:uppercase}
 @media(min-width:900px){
   .f-grid{grid-template-columns:.9fr 1.1fr;gap:clamp(40px,6vw,100px);align-items:start}
+  .f-grid--sinfoto{grid-template-columns:1fr;max-width:64ch}
   .f-escena{position:sticky;top:100px}
   .f-bloques{grid-template-columns:repeat(3,1fr)}
   .f-bloques .diez{grid-column:1/-1}
@@ -855,3 +863,7 @@ h2.rev.lineas{opacity:1;transform:none}
 .placa-p .placa__foto img{transition:transform var(--m-4) var(--e-salida)}
 .placa-p:hover .placa__foto img{transform:scale(1.035)}
 @media (prefers-reduced-motion:reduce){.placa-p:hover .placa__foto img{transform:none}}
+
+/* sin foto: la placa se encoge al texto. Va al final y con una clase mas para
+   ganarle a `.placas--2 .placa-p{min-height:...}` del escritorio. */
+.placas .placa-p.placa--sinfoto{min-height:0;align-self:start}
