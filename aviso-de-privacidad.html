@@ -26,6 +26,9 @@
   .legal p,.legal li{font-size:1.03rem;line-height:1.65}
   .legal p{margin:0 0 1em}
   .legal ul,.legal ol{margin:0 0 1em;padding-left:1.3em}
+  .legal ol{list-style:none;counter-reset:nxitem;padding-left:0}
+  .legal ol>li{counter-increment:nxitem;padding-left:1.9em;position:relative}
+  .legal ol>li::before{content:counter(nxitem) ".";position:absolute;left:0;font-weight:600}
   .legal li{margin:.35em 0}
   .legal__fecha{opacity:.75;font-size:.95rem;margin-bottom:2em}
   .legal a{color:inherit}
