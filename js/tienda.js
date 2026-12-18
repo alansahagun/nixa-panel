@@ -19,7 +19,6 @@ let ENVIO = {gratis_desde:599, gdl:69, nacional:129};
 
 const IMG = `${SB_URL}/storage/v1/object/public/panel/img`;
 const OBJ = `${IMG}/obj`;
-const FN_PAGO = `${SB_URL}/functions/v1/crear-pago`;
 
 /* ---------- 2. DATOS ---------- */
 const PIEZAS = {
@@ -763,7 +762,7 @@ async function pagar(){
   $("#pagar").disabled = true;
   msj.className = "msj"; msj.textContent = "Preparando tu pedido…";
 
-  // 1. queda registrado antes de mandarte a pagar
+  // 1. queda registrado en el panel. No se le promete nada al cliente por esto.
   let pedidoId = null;
   try {
     const {data} = await sb.from("pedidos").insert({
@@ -779,30 +778,30 @@ async function pagar(){
     guarda.escribir("nixa.hist", hist);
   } catch {}
 
-  // 2. Mercado Pago arma la pantalla de cobro
-  try {
-    const r = await fetch(FN_PAGO, {
-      method:"POST",
-      headers:{"Content-Type":"application/json", apikey:SB_KEY, Authorization:`Bearer ${SB_KEY}`},
-      body: JSON.stringify({pedido_id:pedidoId, items:lineas, envio:e.costo,
-        comprador:{nombre:d.nom, correo:d.mail, telefono:d.tel, cp:d.cp, direccion:d.dir},
-        origen: location.origin + location.pathname})
-    });
-    const j = await r.json().catch(() => ({}));
-    if (j.init_point){
-      guarda.escribir("nixa.pendiente", {id:pedidoId, total});
-      location.href = j.init_point;
-      return;
-    }
-    throw new Error(j.error || "sin respuesta");
-  } catch (err) {
-    $("#pagar").disabled = false;
-    msj.className = "msj mal";
-    msj.innerHTML = `Tu pedido quedó apartado${pedidoId ? " con el folio " + pedidoId : ""}.
-      <a class="link" style="margin-top:10px" href="https://wa.me/${WA}?text=${encodeURIComponent(
-        `Hola NIXA, quiero cerrar mi pedido${pedidoId ? " (folio " + pedidoId + ")" : ""} de ${money(total)}. No me abrió el pago en la página.`)}"
-        target="_blank" rel="noopener">Ciérralo por WhatsApp</a>`;
-  }
+  // 2. El pedido se cierra por WhatsApp: es el unico paso que hoy pasa de verdad.
+  //    No hay cobro en linea, asi que aqui no se promete apartado ni folio: se
+  //    manda el resumen y el cliente decide si lo cierra por ahi.
+  const renglones = lineas.map(l => `- ${l.cantidad} x ${l.titulo}: ${money(l.precio * l.cantidad)}`).join("\n");
+  const texto = [
+    "Hola NIXA, quiero cerrar mi pedido:",
+    renglones,
+    `Envio: ${e.costo ? money(e.costo) : "gratis"}`,
+    `Total: ${money(total)}`,
+    "",
+    `Nombre: ${d.nom}`,
+    `Direccion: ${d.dir}`,
+    `CP: ${d.cp}`,
+    `Telefono: ${d.tel}`,
+    `Correo: ${d.mail}`,
+    pedidoId ? `Folio: ${pedidoId}` : ""
+  ].filter(Boolean).join("\n");
+  const enlace = `https://wa.me/${WA}?text=${encodeURIComponent(texto)}`;
+
+  $("#pagar").disabled = false;
+  msj.className = "msj";
+  msj.innerHTML = `Te abrimos WhatsApp con el resumen de tu pedido. El pago y la entrega se cierran ahi.
+    <a class="link" style="margin-top:10px" href="${enlace}" target="_blank" rel="noopener">Abrir WhatsApp</a>`;
+  window.open(enlace, "_blank", "noopener");
 }
 
 /* vuelta de Mercado Pago */
