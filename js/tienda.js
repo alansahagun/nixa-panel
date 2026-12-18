@@ -77,7 +77,7 @@ const BROCHAS = [
 window.NX_BROCHAS = BROCHAS;
 
 const FAQ = [
-  {c:"Pagos", q:"¿Cómo pago?", r:"Por ahora se cierra por WhatsApp: nos escribes y acordamos el pago contigo. La compra en la página todavía no está abierta; cuando lo esté, el cobro lo procesará Mercado Pago en su pantalla segura y nosotros nunca vemos ni guardamos los datos de tu tarjeta."},
+  {c:"Pagos", q:"¿Cómo pago?", r:"Por ahora se cierra por WhatsApp: nos escribes y acordamos el pago contigo. La compra en la página todavía no está abierta."},
   {c:"Pagos", q:"¿Puedo pagar en efectivo al recibir?", r:"En Guadalajara sí, si nos lo pides por WhatsApp antes de cerrar el pedido. Fuera de la ciudad no, porque la paquetería no cobra por nosotros."},
   {c:"Pagos", q:"¿Dan factura?", r:"Sí. Escríbenos con tus datos fiscales el mismo día de la compra y te la mandamos por correo."},
   {c:"Envíos", q:"¿Cuánto tarda en llegar?", r:"En Guadalajara y su zona metropolitana, el mismo día si pides antes de las dos de la tarde. Al resto del país, de dos a cuatro días hábiles por paquetería, con guía para que lo rastrees."},
@@ -761,7 +761,7 @@ async function pagar(){
   const total = subtotal() + e.costo;
 
   $("#pagar").disabled = true;
-  msj.className = "msj"; msj.textContent = "Preparando tu pago…";
+  msj.className = "msj"; msj.textContent = "Preparando tu pedido…";
 
   // 1. queda registrado antes de mandarte a pagar
   let pedidoId = null;
@@ -798,7 +798,7 @@ async function pagar(){
   } catch (err) {
     $("#pagar").disabled = false;
     msj.className = "msj mal";
-    msj.innerHTML = `No pudimos abrir el pago en línea en este momento. Tu pedido quedó apartado${pedidoId ? " con el folio " + pedidoId : ""}.
+    msj.innerHTML = `Tu pedido quedó apartado${pedidoId ? " con el folio " + pedidoId : ""}.
       <a class="link" style="margin-top:10px" href="https://wa.me/${WA}?text=${encodeURIComponent(
         `Hola NIXA, quiero cerrar mi pedido${pedidoId ? " (folio " + pedidoId + ")" : ""} de ${money(total)}. No me abrió el pago en la página.`)}"
         target="_blank" rel="noopener">Ciérralo por WhatsApp</a>`;
