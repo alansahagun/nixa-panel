@@ -666,7 +666,7 @@ section[id]{scroll-margin-top:96px}
 .pie .grande{font-family:var(--sans);font-weight:400;font-size:var(--body);line-height:1.6;
   color:var(--marfil-noche);max-width:30ch;letter-spacing:.004em}
 .pie__bajo{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;margin-top:60px;padding-top:24px;border-top:1px solid var(--filete-noche);font-size:var(--small);color:var(--gris-noche)}
-@media(min-width:760px){.pie__grid{grid-template-columns:1.4fr 1fr 1fr 1fr}}
+@media(min-width:760px){.pie__grid{grid-template-columns:1.4fr 1fr 1fr}}
 
 /* ---------- barra móvil ---------- */
 .barra-mov{display:none}
